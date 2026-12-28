@@ -1,6 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/MultiTenantPlatform.Api/MultiTenantPlatform.Api.csproj" />
+    <Project Path="src/MultiTenantPlatform.Application/MultiTenantPlatform.Application.csproj" />
+    <Project Path="src/MultiTenantPlatform.Domain/MultiTenantPlatform.Domain.csproj" />
+    <Project Path="src/MultiTenantPlatform.Infrastructure/MultiTenantPlatform.Infrastructure.csproj" />
+    <Project Path="src/MultiTenantPlatform.Shared/MultiTenantPlatform.Shared.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MultiTenantPlatform.IntegrationTests/MultiTenantPlatform.IntegrationTests.csproj" />
