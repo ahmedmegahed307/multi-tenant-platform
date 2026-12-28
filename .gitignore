@@ -1,0 +1,92 @@
+﻿
+# ==========================
+# .NET
+# ==========================
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.trx
+**/appsettings.Local.json
+
+# ==========================
+# React / Node.js
+# ==========================
+node_modules/
+dist/
+coverage/
+.npm/
+npm-debug.log*
+*.tsbuildinfo
+
+# ==========================
+# Flutter / Dart
+# ==========================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+**/android/local.properties
+**/android/key.properties
+*.jks
+*.keystore
+
+# ==========================
+# Terraform
+# ==========================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.example.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ==========================
+# Kubernetes
+# ==========================
+*.kubeconfig
+kubeconfig
+**/secrets.local.yaml
+
+# ==========================
+# Secrets and Environment
+# ==========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# ==========================
+# IDE
+# ==========================
+.vscode/
+.idea/
+
+# ==========================
+# Logs and Temporary Files
+# ==========================
+*.log
+*.tmp
+*.temp
+
+# ==========================
+# Operating System
+# ==========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
