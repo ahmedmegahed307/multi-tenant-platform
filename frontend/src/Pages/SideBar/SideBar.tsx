@@ -29,9 +29,6 @@ import ArrowCollapseLeft from "../../assets/icons/sidemenu/ArrowCollapseLeft";
 import { SideBarStore } from "../../store/SideBarStore";
 import LogoBackground from "../../assets/icons/sidemenu/LogoBackground";
 import AfsgoLogo from "../../assets/img/branding/AfsgoLogo";
-import { isAfsgoHost } from "../../statics/brand";
-import { SUPPORT_TICKETS_ENABLED } from "../../statics/features";
-import { EJoyrideClassNames } from "../../enums/EJoyrideClassNames";
 
 const SideBar = () => {
   const { setIsSideBarCollapsed } = SideBarStore();
@@ -102,9 +99,7 @@ const SideBar = () => {
                   }}
                   _hover={{ bg: "none" }}
                   bg="none"
-                  icon={
-                    isAfsgoHost ? <AfsgoLogo height={28} onDark /> : <LogoSVG />
-                  }
+                  icon={<LogoSVG />}
                   onClick={() => navigate("/dashboard")}
                   cursor="pointer"
                   aria-label="Navigate to dashboard"
@@ -145,14 +140,8 @@ const SideBar = () => {
                 icon={<IconDashboard />}
                 text="Dashboard"
                 url="/dashboard"
-                className={EJoyrideClassNames.JOYRIDE_DASHBOARD}
               />
-              <SideBarItem
-                icon={<Briefcase />}
-                text="Jobs"
-                url="/jobs"
-                className={EJoyrideClassNames.JOYRIDE_JOBS_TAB}
-              />
+              <SideBarItem icon={<Briefcase />} text="Jobs" url="/jobs" />
 
               <SideBarItem
                 icon={<Calendar />}
@@ -175,14 +164,6 @@ const SideBar = () => {
                   },
                 ]}
               />
-
-              {SUPPORT_TICKETS_ENABLED && (
-                <SideBarItem
-                  icon={<ChatIcon boxSize="18px" />}
-                  text="Support"
-                  url="/support"
-                />
-              )}
 
               <Divider></Divider>
 
@@ -243,9 +224,7 @@ const SideBar = () => {
               icon={<ReportsIcon />}
               url="/reports/jobQuery"
             />
-            {SUPPORT_TICKETS_ENABLED && (
-              <SideBarCollapsedItem icon={<ChatIcon boxSize="18px" />} url="/support" />
-            )}
+
             <Divider></Divider>
             <SideBarCollapsedItem
               icon={<Setting />}
@@ -344,13 +323,6 @@ const SideBarItem = ({
         </>
       ) : (
         <ChakraLink
-          className={
-            className === EJoyrideClassNames.JOYRIDE_JOBS_TAB
-              ? EJoyrideClassNames.JOYRIDE_JOBS_TAB
-              : className === EJoyrideClassNames.JOYRIDE_DASHBOARD
-                ? EJoyrideClassNames.JOYRIDE_DASHBOARD
-                : ""
-          }
           w="full"
           as={NavLink}
           fontWeight="normal"

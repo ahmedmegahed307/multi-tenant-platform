@@ -32,7 +32,6 @@ import calender from "../../../assets/icons/homepage/calendartick_contact.svg";
 import email from "../../../assets/icons/homepage/email_contact.svg";
 import chat from "../../../assets/icons/homepage/messages_contact.svg";
 import { useEffect } from "react";
-import { brandName, isAfsgoHost } from "../../../statics/brand";
 
 function AboutUs() {
   useEffect(() => {
@@ -42,7 +41,7 @@ function AboutUs() {
     <MarketingPageShell>
       <PageHero
         title="About us"
-        subtitle={`We're building the operating system for ${isAfsgoHost ? "" : "UK "}field service — one job, one engineer, one Assist at a time.`}
+        subtitle={`We're building the operating system for UK field service — one job, one engineer, one Assist at a time.`}
       />
 
       <Flex
@@ -79,9 +78,9 @@ function AboutUs() {
               fontFamily="Plus Jakarta Sans, sans-serif"
               textAlign="justify"
             >
-              {brandName} is led by Field Service Management solution
-              experts with over 15 years of success delivering solutions for
-              some of Europe’s largest Service Companies.
+              UK Field Service Solutions is led by Field Service Management
+              solution experts with over 15 years of success delivering
+              solutions for some of Europe’s largest Service Companies.
             </Text>
 
             <HStack mt={20}>
@@ -138,7 +137,7 @@ function AboutUs() {
                 fontWeight="400"
                 fontFamily="Plus Jakarta Sans, sans-serif"
               >
-                {isAfsgoHost ? brandName : "UK Field Service Solutions"}
+                UK Field Service Solutions
               </Heading>
 
               <Text

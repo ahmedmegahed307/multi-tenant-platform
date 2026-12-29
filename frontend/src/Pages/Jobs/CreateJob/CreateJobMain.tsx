@@ -47,7 +47,6 @@ import Address from "./Address";
 import { FaExclamationCircle } from "react-icons/fa";
 import { AddIcon } from "@chakra-ui/icons";
 import CreateClientContact from "./CreateClientContact";
-import { EJoyrideClassNames } from "../../../enums/EJoyrideClassNames";
 import LinkedJobs from "./Tabs/LinkedJobs/LinkedJobs";
 
 const schema = z.object({
@@ -390,7 +389,6 @@ const CreateJobMain = () => {
             <Tab
               color={activeTab === "Issues" ? "Primary.700" : "gray.500"}
               onClick={() => setActiveTab("Issues")}
-              className={EJoyrideClassNames.JOYRIDE_ISSUES_TAB}
             >
               Issues <span style={{ color: "red" }}> *</span>
             </Tab>
@@ -398,7 +396,6 @@ const CreateJobMain = () => {
             <Tab
               color={activeTab === "Assign" ? "Primary.700" : "gray.500"}
               onClick={() => setActiveTab("Assign")}
-              className={EJoyrideClassNames.JOYRIDE_ASSIGN_TAB}
             >
               Assign
             </Tab>
@@ -439,11 +436,7 @@ const CreateJobMain = () => {
           </TabPanels>
         </Tabs>
 
-        <Box
-          position={"absolute"}
-          bottom={4}
-          className={EJoyrideClassNames.JOYRIDE_SAVE_BUTTONS}
-        >
+        <Box position={"absolute"} bottom={4}>
           {assignList?.[0]?.leadEngineerId === undefined ||
           assignList?.[0]?.leadEngineerId === null ||
           assignList?.[0]?.leadEngineerId === 0 ? (

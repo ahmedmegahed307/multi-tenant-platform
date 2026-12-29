@@ -34,7 +34,6 @@ import whiteLogo from "../../../../../../assets/icons/shared/whitelogo.png";
 // import signature from "../../../../../../assets/img/shared/signature.png";
 import { FaFilePdf } from "react-icons/fa";
 import { SendWorkDocketToClient } from "../../../../../../services/pdfService";
-import { brandCompactName } from "../../../../../../statics/brand";
 import { formatDateToIrishDate } from "../../../../../../utilities/formatDateToIrishDate";
 interface WorkDocketPDF {
   clientId: number;
@@ -395,7 +394,7 @@ const WorkDocketPDF = ({ job, logo }: Props) => {
           );
 
           pdf.text(
-            brandCompactName,
+            "Your Company Name",
             pdfWidth / 2 + 10,
             pdf.internal.pageSize.height - 7,
             { align: "center" },

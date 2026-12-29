@@ -35,7 +35,6 @@ import hamerImage from "../../assets/img/authentication/judge.png";
 import { ECompanySize } from "../../enums/ECompanySize";
 import mainLogowithText from "../../assets/icons/shared/mainLogowithText";
 import AfsgoLogo from "../../assets/img/branding/AfsgoLogo";
-import { isAfsgoHost, brandName, brandShortName } from "../../statics/brand";
 import LeftArrow from "../../assets/icons/shared/LeftArrow";
 import useInitialSignUpValidation from "../../hooks/Authentication/useInitialSignUpValidation";
 import Carousel from "./Carousel";
@@ -192,16 +191,12 @@ const SignUp = () => {
           }}
           display={{ base: "none", sm: "flex" }}
         >
-          {isAfsgoHost ? (
-            <AfsgoLogo height={40} />
-          ) : (
-            <>
-              <Image as={mainLogowithText} h={10} />
-              <Text fontSize={20} fontWeight={700}>
-                UK Field Service
-              </Text>
-            </>
-          )}
+          <>
+            <Image as={mainLogowithText} h={10} />
+            <Text fontSize={20} fontWeight={700}>
+              UK Field Service
+            </Text>
+          </>
         </Box>
         <Box
           position="absolute"
@@ -254,19 +249,13 @@ const SignUp = () => {
               mt={6}
               mb={4}
             >
-              {isAfsgoHost ? (
-                <Box mb={2}>
-                  <AfsgoLogo height={48} />
-                </Box>
-              ) : (
-                <Image as={mainLogowithText} h={12} mb={2} />
-              )}
+              <Image as={mainLogowithText} h={12} mb={2} />
             </Box>
             <Text fontSize="4xl" fontWeight="bold">
-              Welcome To {brandName}
+              Welcome To UK Field Service
             </Text>
             <Text color="gray.500">
-              Create your account to get started with {brandName}.
+              Create your account to get started with UK Field Service.
             </Text>
           </VStack>
 
@@ -453,7 +442,7 @@ const SignUp = () => {
               <GridItem>
                 <FormControl isInvalid={!!errors.companySize}>
                   <RequiredFormLabel
-                    label={`How many people will be using ${brandShortName}?`}
+                    label={`How many people will be using UK Field Service?`}
                   />
                   <Select
                     h={12}

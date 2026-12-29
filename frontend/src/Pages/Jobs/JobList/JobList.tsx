@@ -38,7 +38,6 @@ import ExportToExcel from "../../GeneralComponents/ExportToExcel";
 import AllJobsTable from "./AllJobsTable";
 import PaginationServer from "../../GeneralComponents/PaginationServer";
 import useGetJobCounts from "../../../hooks/Jobs/useGetJobCounts";
-import { EJoyrideClassNames } from "../../../enums/EJoyrideClassNames";
 import ExportAll from "../../GeneralComponents/ExportAll";
 
 const JobList = () => {
@@ -141,10 +140,7 @@ const JobList = () => {
             flexWrap="wrap"
             alignItems={{ base: "flex-start", md: "center" }}
           >
-            <Wrap
-              spacing={4}
-              className={EJoyrideClassNames.JOYRIDE_JOBSTATUSFILTERS}
-            >
+            <Wrap spacing={4}>
               {filterOptions.map((option) => {
                 const isActive = selectedStatus === option.value;
 
@@ -227,7 +223,6 @@ const JobList = () => {
                 _hover={{
                   bgColor: "#00ABB6",
                 }}
-                className={EJoyrideClassNames.JOYRIDE_NEW_JOB_BUTTON}
               >
                 New Job
               </Button>
@@ -238,7 +233,6 @@ const JobList = () => {
             width={{ base: "100%", md: "50%", lg: "30%" }}
             mb={4}
             mt={2}
-            className={EJoyrideClassNames.JOYRIDE_JOBLIST}
           >
             <InputLeftElement pointerEvents="none" pt={2} pl={5}>
               <MainSearchIcon />

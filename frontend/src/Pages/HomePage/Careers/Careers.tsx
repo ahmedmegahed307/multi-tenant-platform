@@ -22,7 +22,6 @@ import chat from "../../../assets/icons/homepage/messages_contact.svg";
 import MarketingPageShell from "../branding/MarketingPageShell";
 import PageHero from "../branding/PageHero";
 import { useEffect } from "react";
-import { isAfsgoHost } from "../../../statics/brand";
 
 function Careers() {
   useEffect(() => {
@@ -33,7 +32,7 @@ function Careers() {
     <MarketingPageShell>
       <PageHero
         title="Careers"
-        subtitle={`Join the team building AI-powered field service for ${isAfsgoHost ? "the" : "UK"} trades.`}
+        subtitle={`Join the team building AI-powered field service for trades.`}
       />
 
       <Flex

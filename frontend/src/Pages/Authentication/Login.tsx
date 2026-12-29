@@ -1,14 +1,12 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Button,
-  Checkbox,
   Flex,
   FormControl,
   FormLabel,
   Heading,
   Input,
-  Stack,
   Text,
   Image,
   HStack,
@@ -27,10 +25,9 @@ import passwordOpen from "../../assets/icons/authentication/PasswordOpen.svg";
 import passwordClose from "../../assets/icons/authentication/PasswordClose.svg";
 import whiteLogoBig from "../../assets/icons/shared/whiteLogoBig.tsx";
 import LeftArrow from "../../assets/icons/shared/LeftArrow.tsx";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import mainLogowithText from "../../assets/icons/shared/mainLogowithText.tsx";
 import AfsgoLogo from "../../assets/img/branding/AfsgoLogo";
-import { isAfsgoHost } from "../../statics/brand";
 import { getCurrentUser } from "../../services/authService.ts";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -132,13 +129,8 @@ const Login = () => {
         mt={6}
         mb={4}
       >
-        {isAfsgoHost ? (
-          <Box mb={2}>
-            <AfsgoLogo height={48} />
-          </Box>
-        ) : (
-          <Image as={mainLogowithText} h={12} mb={2} />
-        )}
+        <Image as={mainLogowithText} h={12} mb={2} />
+
         <Heading size="md" fontWeight={700} my={4}>
           Welcome Back
         </Heading>
@@ -158,16 +150,12 @@ const Login = () => {
         }}
         display={{ base: "none", sm: "flex" }}
       >
-        {isAfsgoHost ? (
-          <AfsgoLogo height={44} />
-        ) : (
-          <>
-            <Image as={whiteLogoBig} h={20} />
-            <Text fontSize={20} fontWeight={700} color={"white"}>
-              UK Field Service
-            </Text>
-          </>
-        )}
+        <>
+          <Image as={whiteLogoBig} h={20} />
+          <Text fontSize={20} fontWeight={700} color={"white"}>
+            UK Field Service
+          </Text>
+        </>
       </Box>
 
       <Box

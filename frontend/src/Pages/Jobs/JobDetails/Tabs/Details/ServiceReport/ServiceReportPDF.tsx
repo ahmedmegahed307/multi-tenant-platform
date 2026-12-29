@@ -16,7 +16,6 @@ import ServiceReportDocket from "./ServiceReportDocket";
 import ServiceReportMS from "./ServiceReportMS";
 import ServiceReportPhotos from "./ServiceReportPhotos";
 import ServiceReportTermsAndConditions from "./ServiceReportTermsAndConditions";
-import { brandCompactName } from "../../../../../../statics/brand";
 
 interface Props {
   job: IJob;
@@ -144,7 +143,7 @@ const ServiceReportPDF = ({ job, logo }: Props) => {
 
     pdf.setTextColor("#FCFCFC");
 
-    pdf.text(brandCompactName, PDF_WIDTH_MM / 2 + 11, pageHeight - 7, {
+    pdf.text("Your Company Name", PDF_WIDTH_MM / 2 + 11, pageHeight - 7, {
       align: "center",
     });
   };

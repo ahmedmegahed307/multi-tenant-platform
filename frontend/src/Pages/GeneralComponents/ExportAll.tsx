@@ -8,9 +8,7 @@ import {
 } from "../../interfaces/IExportInterfaces";
 import { IClient } from "../../interfaces/IClient";
 import { IUser } from "../../interfaces/IUser";
-import { IContract } from "../../interfaces/IContract";
-import { IReminder } from "../../interfaces/IReminder";
-import { IVisit } from "../../interfaces/IVisit";
+
 import { IJobSession } from "../../interfaces/IJobSession";
 import { IAsset } from "../../interfaces/IAsset";
 import { IJobType } from "../../interfaces/IJobType";
@@ -25,9 +23,6 @@ export interface ExportToExcelProps {
     | ExportJob[]
     | IClient[]
     | IUser[]
-    | IContract[]
-    | IReminder[]
-    | IVisit[]
     | IJobSession[]
     | IAsset[]
     | AssetModel[]

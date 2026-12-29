@@ -9,18 +9,8 @@ import theme from "./Theme.tsx";
 import { getCurrentUser } from "./services/authService.ts";
 import IsLoading from "./Pages/GeneralComponents/IsLoading.tsx";
 import router from "./Routes/Routes.tsx";
-import { isAfsgoHost } from "./statics/brand.ts";
 import afsgoFavicon from "./assets/img/branding/afsgo-favicon.png";
 import useAuthStore from "./store/AuthStore.ts";
-
-if (isAfsgoHost) {
-  document.title = "AFSGO";
-  const favicon = document.querySelector<HTMLLinkElement>("link[rel='icon']");
-  if (favicon) {
-    favicon.type = "image/png";
-    favicon.href = afsgoFavicon;
-  }
-}
 
 const queryClient = new QueryClient();
 const userStore = useAuthStore();

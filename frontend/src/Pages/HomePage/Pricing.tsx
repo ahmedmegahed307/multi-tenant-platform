@@ -10,7 +10,6 @@ import {
 } from "@chakra-ui/react";
 import EnquiryFormModal from "./EnquiryFormModal";
 import { BRAND } from "./branding/tokens";
-import { brandShortName, showPricing } from "../../statics/brand";
 
 type BillingPeriod = "monthly" | "yearly";
 
@@ -68,15 +67,23 @@ const PLANS: Plan[] = [
     audience: "For teams of 1 to 5 engineers",
     icon: planIcon(
       "#2f6fb0",
-      <path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0112 8a3.9 3.9 0 017 2.6c0 4.8-7 9.4-7 9.4z" />
+      <path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0112 8a3.9 3.9 0 017 2.6c0 4.8-7 9.4-7 9.4z" />,
     ),
     price: { monthly: 39, yearly: 31, billedYearly: 372 },
     features: [
-      <><strong>AI Voice</strong> and <strong>AI Proximity</strong></>,
+      <>
+        <strong>AI Voice</strong> and <strong>AI Proximity</strong>
+      </>,
       <strong>AI call sheet complete</strong>,
       <>AI answer level provenance</>,
-      <><strong>AI Assist</strong> <Soft>20 diagnoses per engineer per month</Soft></>,
-      <><strong>AI Asset Assist</strong> <Soft>10 photo lookups per engineer per month</Soft></>,
+      <>
+        <strong>AI Assist</strong>{" "}
+        <Soft>20 diagnoses per engineer per month</Soft>
+      </>,
+      <>
+        <strong>AI Asset Assist</strong>{" "}
+        <Soft>10 photo lookups per engineer per month</Soft>
+      </>,
       <>
         <strong>Certificate completion</strong>{" "}
         <Soft>10 per engineer per month, core certificates</Soft>
@@ -91,12 +98,23 @@ const PLANS: Plan[] = [
   {
     name: "Professional",
     audience: "For teams of 3 to 15 engineers",
-    icon: planIcon("#d99a10", <path d="M13 2L4.5 13.5H11l-1 8.5 9-11.5h-6.5z" />),
+    icon: planIcon(
+      "#d99a10",
+      <path d="M13 2L4.5 13.5H11l-1 8.5 9-11.5h-6.5z" />,
+    ),
     price: { monthly: 49, yearly: 39, billedYearly: 468 },
     features: [
-      <><strong>Everything in Essential</strong>, with more AI usage</>,
-      <><strong>AI Assist</strong> <Soft>100 diagnoses per engineer per month</Soft></>,
-      <><strong>AI Asset Assist</strong> <Soft>100 photo lookups per engineer per month</Soft></>,
+      <>
+        <strong>Everything in Essential</strong>, with more AI usage
+      </>,
+      <>
+        <strong>AI Assist</strong>{" "}
+        <Soft>100 diagnoses per engineer per month</Soft>
+      </>,
+      <>
+        <strong>AI Asset Assist</strong>{" "}
+        <Soft>100 photo lookups per engineer per month</Soft>
+      </>,
       <>
         <strong>Certificate completion</strong>{" "}
         <Soft>100 per engineer per month, full library</Soft>
@@ -118,10 +136,11 @@ const PLANS: Plan[] = [
       <>
         <path d="M3 21V7l7-4v18M10 21h11V11l-7-3" />
         <path d="M14 13h3M14 17h3M6 11h1M6 15h1" />
-      </>
+      </>,
     ),
     price: null,
-    quotedSub: "From £45 per engineer, per month, quoted. Office users are free.",
+    quotedSub:
+      "From £45 per engineer, per month, quoted. Office users are free.",
     features: [
       <strong>Everything in Professional</strong>,
       <>AI allowances agreed per contract</>,
@@ -138,12 +157,36 @@ const PLANS: Plan[] = [
 ];
 
 const TRIAL_STEPS = [
-  { when: "On the drive in", feature: "AI Proximity", detail: "Get a job briefing on the way." },
-  { when: "At the unit", feature: "AI Voice", detail: "Ask questions about the job by voice." },
-  { when: "On the fault", feature: "AI Assist", detail: "Get fault finding help from the manual." },
-  { when: "New kit on site", feature: "AI Asset Assist", detail: "Add equipment with a photo." },
-  { when: "Before you leave", feature: "AI call sheet complete", detail: "Check all job sheets are complete." },
-  { when: "Paperwork", feature: "Certificate completion", detail: "Fill in certificates ready to sign." },
+  {
+    when: "On the drive in",
+    feature: "AI Proximity",
+    detail: "Get a job briefing on the way.",
+  },
+  {
+    when: "At the unit",
+    feature: "AI Voice",
+    detail: "Ask questions about the job by voice.",
+  },
+  {
+    when: "On the fault",
+    feature: "AI Assist",
+    detail: "Get fault finding help from the manual.",
+  },
+  {
+    when: "New kit on site",
+    feature: "AI Asset Assist",
+    detail: "Add equipment with a photo.",
+  },
+  {
+    when: "Before you leave",
+    feature: "AI call sheet complete",
+    detail: "Check all job sheets are complete.",
+  },
+  {
+    when: "Paperwork",
+    feature: "Certificate completion",
+    detail: "Fill in certificates ready to sign.",
+  },
 ];
 
 const INCLUDED = "Included";
@@ -151,24 +194,46 @@ const NOT_INCLUDED = "Not included";
 const PER_CONTRACT = "Per contract";
 
 /** Essential, Professional, Enterprise; numbers are monthly per engineer allowances */
-const COMPARE_ROWS: { feature: string; cells: [ReactNode, ReactNode, ReactNode] }[] = [
+const COMPARE_ROWS: {
+  feature: string;
+  cells: [ReactNode, ReactNode, ReactNode];
+}[] = [
   { feature: "AI Voice", cells: [INCLUDED, INCLUDED, INCLUDED] },
   { feature: "AI Proximity", cells: [INCLUDED, INCLUDED, INCLUDED] },
   { feature: "AI call sheet complete", cells: [INCLUDED, INCLUDED, INCLUDED] },
-  { feature: "AI answer level provenance", cells: [INCLUDED, INCLUDED, INCLUDED] },
-  { feature: "AI Assist diagnoses", cells: [<strong>20</strong>, <strong>100</strong>, PER_CONTRACT] },
-  { feature: "AI Asset Assist photo lookups", cells: [<strong>10</strong>, <strong>100</strong>, PER_CONTRACT] },
+  {
+    feature: "AI answer level provenance",
+    cells: [INCLUDED, INCLUDED, INCLUDED],
+  },
+  {
+    feature: "AI Assist diagnoses",
+    cells: [<strong>20</strong>, <strong>100</strong>, PER_CONTRACT],
+  },
+  {
+    feature: "AI Asset Assist photo lookups",
+    cells: [<strong>10</strong>, <strong>100</strong>, PER_CONTRACT],
+  },
   {
     feature: "Certificate completion",
     cells: [
-      <><strong>10</strong>, core certificates</>,
-      <><strong>100</strong>, full library</>,
+      <>
+        <strong>10</strong>, core certificates
+      </>,
+      <>
+        <strong>100</strong>, full library
+      </>,
       "Per contract, plus custom forms",
     ],
   },
-  { feature: "Jobs, scheduling, quotes, invoicing", cells: [INCLUDED, INCLUDED, INCLUDED] },
+  {
+    feature: "Jobs, scheduling, quotes, invoicing",
+    cells: [INCLUDED, INCLUDED, INCLUDED],
+  },
   { feature: "Xero and QuickBooks", cells: [INCLUDED, INCLUDED, INCLUDED] },
-  { feature: "Assets, PPM and service contracts", cells: [NOT_INCLUDED, INCLUDED, INCLUDED] },
+  {
+    feature: "Assets, PPM and service contracts",
+    cells: [NOT_INCLUDED, INCLUDED, INCLUDED],
+  },
   { feature: "Customer portal", cells: [NOT_INCLUDED, INCLUDED, INCLUDED] },
   { feature: "Reporting", cells: [NOT_INCLUDED, INCLUDED, INCLUDED] },
   { feature: "API and SSO", cells: [NOT_INCLUDED, NOT_INCLUDED, INCLUDED] },
@@ -210,10 +275,11 @@ const FAQS = [
     quotesPrices: true,
     a: (
       <>
-        AI Boost adds <strong>50 Assist answers and 30 photo validations</strong>{" "}
-        per company per month. It is a stepping stone before committing to a
-        full Professional upgrade: use it if a small team is hitting limits but
-        is not ready to upgrade everyone yet. It is <strong>£25 a month</strong>,
+        AI Boost adds{" "}
+        <strong>50 Assist answers and 30 photo validations</strong> per company
+        per month. It is a stepping stone before committing to a full
+        Professional upgrade: use it if a small team is hitting limits but is
+        not ready to upgrade everyone yet. It is <strong>£25 a month</strong>,
         credited against Professional if you upgrade within 90 days.
       </>
     ),
@@ -239,8 +305,7 @@ const FAQS = [
         Yes. Switch to yearly billing for <strong>20% off</strong>: Essential
         drops to <strong>£31 per engineer per month</strong>, billed yearly at
         £372, and Professional drops to <strong>£39</strong>, billed yearly at
-        £468.
-        Annual plans renew automatically, and you can cancel anytime.
+        £468. Annual plans renew automatically, and you can cancel anytime.
       </>
     ),
   },
@@ -255,7 +320,6 @@ const FAQS = [
 ];
 
 // FAQs that quote prices only make sense where prices are shown
-const VISIBLE_FAQS = showPricing ? FAQS : FAQS.filter((faq) => !faq.quotesPrices);
 
 function Tick() {
   return (
@@ -268,11 +332,15 @@ function Tick() {
 const CTA_STYLES = {
   outline: { bg: "white", color: TEAL_INK, border: `1.5px solid ${TEAL_INK}` },
   fill: { bg: TEAL_INK, color: "white", border: `1px solid ${TEAL_INK}` },
-  ghost: { bg: "white", color: "#111", border: `1px solid ${BRAND.colors.line}` },
+  ghost: {
+    bg: "white",
+    color: "#111",
+    border: `1px solid ${BRAND.colors.line}`,
+  },
 } as const;
 
 function priceSub(plan: Plan, period: BillingPeriod) {
-  if (!showPricing) return "Contact us for pricing in your region";
+  if (!plan) return "Contact us for pricing in your region";
   if (!plan.price) return plan.quotedSub;
   return period === "yearly"
     ? `Per engineer, per month, billed yearly at £${plan.price.billedYearly} ex VAT. Office users are free.`
@@ -295,7 +363,9 @@ function PlanCard({
       bg="white"
       borderRadius="20px"
       p="26px 26px 28px"
-      border={plan.featured ? `1.5px solid ${TEAL}` : `1px solid ${BRAND.colors.line}`}
+      border={
+        plan.featured ? `1.5px solid ${TEAL}` : `1px solid ${BRAND.colors.line}`
+      }
       boxShadow={plan.featured ? "0 10px 34px rgba(58,169,160,.10)" : undefined}
       color={BRAND.colors.ink}
     >
@@ -328,16 +398,38 @@ function PlanCard({
         {plan.audience}
       </Text>
 
-      <Flex direction="column" justify="flex-end" minH={{ base: 0, lg: "104px" }} pt="22px" pb="6px">
-        {plan.price && showPricing ? (
-          <Text fontSize="42px" fontWeight="600" letterSpacing="-0.03em" lineHeight="1.05">
+      <Flex
+        direction="column"
+        justify="flex-end"
+        minH={{ base: 0, lg: "104px" }}
+        pt="22px"
+        pb="6px"
+      >
+        {plan.price ? (
+          <Text
+            fontSize="42px"
+            fontWeight="600"
+            letterSpacing="-0.03em"
+            lineHeight="1.05"
+          >
             £{plan.price[period]}
-            <Box as="span" fontSize="16px" fontWeight="500" color={SOFT} letterSpacing={0}>
+            <Box
+              as="span"
+              fontSize="16px"
+              fontWeight="500"
+              color={SOFT}
+              letterSpacing={0}
+            >
               /engineer
             </Box>
           </Text>
         ) : (
-          <Text fontSize="36px" fontWeight="600" letterSpacing="-0.03em" lineHeight="1.225">
+          <Text
+            fontSize="36px"
+            fontWeight="600"
+            letterSpacing="-0.03em"
+            lineHeight="1.225"
+          >
             {plan.price ? "Get a quote" : "Custom"}
           </Text>
         )}
@@ -359,7 +451,14 @@ function PlanCard({
         sx={{ strong: { fontWeight: 600 } }}
       >
         {plan.features.map((feature, index) => (
-          <Flex as="li" key={index} gap="10px" align="flex-start" fontSize="14px" lineHeight="1.5">
+          <Flex
+            as="li"
+            key={index}
+            gap="10px"
+            align="flex-start"
+            fontSize="14px"
+            lineHeight="1.5"
+          >
             <Tick />
             <Box as="span">{feature}</Box>
           </Flex>
@@ -379,10 +478,10 @@ function PlanCard({
           {...CTA_STYLES[plan.ctaVariant]}
           _hover={{ opacity: 0.85 }}
         >
-          {showPricing ? plan.cta : "Contact us"}
+          {"Contact us"}
         </Button>
         <Text fontSize="12.5px" color={SOFT} textAlign="center" mt="10px">
-          {showPricing ? plan.ctaNote : "Talk to our sales team"}
+          {"Talk to our sales team"}
         </Text>
       </Box>
     </Flex>
@@ -424,7 +523,10 @@ function TrialJourney() {
         Use them on real jobs with your own engineers, then choose a plan.
       </Text>
       <Grid
-        templateColumns={{ base: "repeat(2, minmax(0, 1fr))", sm: "repeat(3, minmax(0, 1fr))" }}
+        templateColumns={{
+          base: "repeat(2, minmax(0, 1fr))",
+          sm: "repeat(3, minmax(0, 1fr))",
+        }}
         gap="16px 14px"
         mt="18px"
       >
@@ -478,7 +580,13 @@ function CompareTable() {
         gap="12px"
         fontFamily={BRAND.fontFamily}
       >
-        <Text as="span" fontSize="21px" fontWeight="600" letterSpacing="-0.015em" color={BRAND.colors.ink}>
+        <Text
+          as="span"
+          fontSize="21px"
+          fontWeight="600"
+          letterSpacing="-0.015em"
+          color={BRAND.colors.ink}
+        >
           Compare all features
         </Text>
         <Text
@@ -496,8 +604,8 @@ function CompareTable() {
       {open && (
         <>
           <Text fontSize="14px" color={BODY} mt="14px">
-            AI allowances are per engineer, per month, and shared across your team. Five
-            engineers on Essential share 100 AI Assist diagnoses.
+            AI allowances are per engineer, per month, and shared across your
+            team. Five engineers on Essential share 100 AI Assist diagnoses.
           </Text>
           <Box overflowX="auto" mt="16px">
             <Box
@@ -513,7 +621,11 @@ function CompareTable() {
                   fontSize: "14px",
                   verticalAlign: "top",
                 },
-                "thead th": { fontSize: "12.5px", fontWeight: 600, color: SOFT },
+                "thead th": {
+                  fontSize: "12.5px",
+                  fontWeight: 600,
+                  color: SOFT,
+                },
                 "tbody th": { fontWeight: 500 },
                 strong: { fontWeight: 600 },
               }}
@@ -581,7 +693,10 @@ export default function ThreeTierPricing() {
       >
         <Box maxW={BRAND.contentMaxW} mx="auto" px={{ base: "18px", md: 8 }}>
           <Grid
-            templateColumns={{ base: "1fr", lg: "minmax(0, .85fr) minmax(0, 1.15fr)" }}
+            templateColumns={{
+              base: "1fr",
+              lg: "minmax(0, .85fr) minmax(0, 1.15fr)",
+            }}
             gap={{ base: "24px", lg: "36px" }}
             alignItems="center"
             mb="40px"
@@ -599,11 +714,11 @@ export default function ThreeTierPricing() {
                 AI pricing that scales with you.
               </Heading>
               <Text fontSize="16.5px" color={BODY} maxW="440px">
-                All plans include all AI features. Higher plans give your team more usage each
-                month.
+                All plans include all AI features. Higher plans give your team
+                more usage each month.
               </Text>
 
-              {showPricing && (
+              {true && (
                 <Flex
                   role="group"
                   aria-label="Billing period"
@@ -688,13 +803,13 @@ export default function ThreeTierPricing() {
             <Box as="b" color={BRAND.colors.ink}>
               Reaching a limit won't stop work.
             </Box>{" "}
-            We alert your office at 80% of the allowance, and engineers can always finish the job
-            they're on.
+            We alert your office at 80% of the allowance, and engineers can
+            always finish the job they're on.
           </Box>
 
           <CompareTable />
 
-          {showPricing && (
+          {true && (
             <Text fontSize="13px" color={SOFT} textAlign="center" mt="18px">
               Prices exclude VAT. UK VAT at 20% is added at checkout.
             </Text>
@@ -723,47 +838,20 @@ export default function ThreeTierPricing() {
             >
               Questions?
             </Heading>
-            <Text fontSize="16px" color={BRAND.colors.inkSoft} mt="16px" lineHeight="1.6">
-              Everything you need to know about {brandShortName} AI pricing.
+            <Text
+              fontSize="16px"
+              color={BRAND.colors.inkSoft}
+              mt="16px"
+              lineHeight="1.6"
+            >
+              Everything you need to know about UK Field Service AI pricing.
             </Text>
           </Box>
 
           <Grid
             templateColumns={{ base: "1fr", lg: "repeat(2, 1fr)" }}
             gap={{ base: "14px", lg: "20px" }}
-          >
-            {VISIBLE_FAQS.map((faq) => (
-              <Box
-                key={faq.q}
-                bg={BRAND.colors.bgSoft}
-                border="1px solid"
-                borderColor={BRAND.colors.line}
-                borderRadius="20px"
-                p={{ base: "22px", md: "26px 28px" }}
-              >
-                <Heading
-                  as="h3"
-                  fontFamily={BRAND.fontFamily}
-                  fontSize="16px"
-                  fontWeight="600"
-                  lineHeight="1.4"
-                  color={BRAND.colors.ink}
-                >
-                  {faq.q}
-                </Heading>
-                <Text
-                  as="div"
-                  mt="10px"
-                  fontSize="14px"
-                  color={BRAND.colors.inkSoft}
-                  lineHeight="1.68"
-                  sx={{ strong: { color: BRAND.colors.ink, fontWeight: 600 } }}
-                >
-                  {faq.a}
-                </Text>
-              </Box>
-            ))}
-          </Grid>
+          ></Grid>
         </Box>
       </Box>
 

@@ -1,4 +1,3 @@
-import { brandShortName, isAfsgoHost } from "../../../statics/brand";
 /** Placeholder marketing copy — content to be updated by stakeholders */
 
 export const PRODUCT_FEATURES = [
@@ -54,17 +53,20 @@ export const INTEGRATION_CATEGORIES = [
   {
     title: "Accounting",
     tools: ["Xero", "Sage", "QuickBooks"],
-    description: "Sync invoices, payments, and customer records without double entry.",
+    description:
+      "Sync invoices, payments, and customer records without double entry.",
   },
   {
     title: "Communication",
     tools: ["Microsoft Teams", "Email", "SMS"],
-    description: "Keep office and field teams aligned with automated job updates.",
+    description:
+      "Keep office and field teams aligned with automated job updates.",
   },
   {
     title: "Operations",
     tools: ["CRM", "Asset registers", "PPM schedules"],
-    description: "Bring contracts, assets, and recurring work into one workflow.",
+    description:
+      "Bring contracts, assets, and recurring work into one workflow.",
   },
 ] as const;
 
@@ -105,13 +107,12 @@ export const BLOG_POSTS = [
   },
   {
     title: "Dispatch smarter: proximity and SLA in one view",
-    excerpt:
-      `Why real-time job boards matter for ${isAfsgoHost ? "" : "UK "}trades teams managing mixed reactive and PPM work.`,
+    excerpt: `Why real-time job boards matter for UK trades teams managing mixed reactive and PPM work.`,
     date: "Coming soon",
     category: "Operations",
   },
   {
-    title: `Integrating ${brandShortName} with Xero and Sage`,
+    title: `Integrating Assist with Xero and Sage`,
     excerpt:
       "What syncs out of the box and what your office team should configure on day one.",
     date: "Coming soon",
@@ -126,15 +127,13 @@ export const BLOG_POSTS = [
   },
   {
     title: "Field service compliance without the paperwork pile",
-    excerpt:
-      `Audit trails, certificates, and photo validation — built for ${isAfsgoHost ? "" : "UK "}regulatory expectations.`,
+    excerpt: `Audit trails, certificates, and photo validation — built for UK regulatory expectations.`,
     date: "Coming soon",
     category: "Compliance",
   },
   {
     title: "Onboarding your first five engineers",
-    excerpt:
-      `A starter checklist for office managers rolling out ${brandShortName} to a small crew.`,
+    excerpt: `A starter checklist for office managers rolling out Assist to a small crew.`,
     date: "Coming soon",
     category: "Getting started",
   },
@@ -144,16 +143,19 @@ export const PRODUCT_WORKFLOW = [
   {
     step: "01",
     title: "Capture the job",
-    detail: "Create from the office or client portal — assets and history travel with the work order.",
+    detail:
+      "Create from the office or client portal — assets and history travel with the work order.",
   },
   {
     step: "02",
     title: "Assist on site",
-    detail: "Engineers use voice and photos; Assist suggests next steps and drafts notes.",
+    detail:
+      "Engineers use voice and photos; Assist suggests next steps and drafts notes.",
   },
   {
     step: "03",
     title: "Close with confidence",
-    detail: "Certificates, invoices, and audit trail export without chasing paperwork.",
+    detail:
+      "Certificates, invoices, and audit trail export without chasing paperwork.",
   },
 ] as const;

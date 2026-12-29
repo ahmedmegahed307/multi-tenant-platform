@@ -225,7 +225,7 @@ const PMVisitList = ({
       emptyMessage="No planned visits found."
       actions={
         <ExportToExcel
-          data={dataToExport}
+          data={dataToExport as any}
           headers={[
             "Visit No.",
             "Occurrence Date",

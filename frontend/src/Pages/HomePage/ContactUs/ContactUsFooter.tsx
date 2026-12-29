@@ -10,7 +10,6 @@ import {
 } from "@chakra-ui/react";
 import { EmailIcon } from "@chakra-ui/icons";
 import HomePageLogo from "../../../assets/icons/homepage/HomePageLogo";
-import { brandName, supportEmail } from "../../../statics/brand";
 
 export default function ContactUsFooter() {
   return (
@@ -36,7 +35,7 @@ export default function ContactUsFooter() {
             }}
           >
             <EmailIcon color="#E7E7E7" />
-            <Text color="#E7E7E7">{supportEmail}</Text>
+            <Text color="#E7E7E7">test@gmail.com</Text>
           </HStack>
         </Flex>
       </Flex>
@@ -182,7 +181,7 @@ export default function ContactUsFooter() {
 
       <Flex justifyContent={"center"} marginY="41px">
         <Text fontSize="14px" fontWeight="400" color="#FFFFFF">
-          © {brandName} 2024 - All Rights Reserved
+          © {"test"} 2024 - All Rights Reserved
         </Text>
       </Flex>
     </Flex>

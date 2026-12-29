@@ -2,13 +2,12 @@ import { Box, Grid, GridItem, Spinner, VStack } from "@chakra-ui/react";
 
 import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
-import TopNav from "../NavBar/TopNav";
 import GlobalSettingsSideBar from "./GlobalSettingsSideBar";
 import useAuthStore from "../../store/AuthStore";
 import { getCurrentUser } from "../../services/authService";
 import Login from "../Authentication/Login";
-import TopNavWithOpenAI from "../NavBar/TopNavWithOpenAI";
 import { SideBarStore } from "../../store/SideBarStore";
+import Navbar from "../NavBar/Navbar";
 
 function GlobalSettingsMain() {
   const user = useAuthStore();
@@ -72,7 +71,7 @@ function GlobalSettingsMain() {
           </GridItem>
           <GridItem>
             <VStack w={"full"}>
-              <TopNavWithOpenAI />
+              <Navbar />
 
               <Box w={"full"} overflowX="hidden">
                 <Outlet />

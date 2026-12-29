@@ -4,15 +4,24 @@ import MarketingPageShell from "../branding/MarketingPageShell";
 import PageHero from "../branding/PageHero";
 import { BLOG_POSTS } from "../branding/marketingContent";
 import { BRAND } from "../branding/tokens";
-import { isAfsgoHost } from "../../../statics/brand";
 
 function PostMeta({ category, date }: { category: string; date: string }) {
   return (
     <Box display="flex" gap={2} flexWrap="wrap">
-      <Tag size="sm" borderRadius="full" bg="blackAlpha.50" fontFamily={BRAND.fontFamily}>
+      <Tag
+        size="sm"
+        borderRadius="full"
+        bg="blackAlpha.50"
+        fontFamily={BRAND.fontFamily}
+      >
         {category}
       </Tag>
-      <Tag size="sm" borderRadius="full" variant="outline" fontFamily={BRAND.fontFamily}>
+      <Tag
+        size="sm"
+        borderRadius="full"
+        variant="outline"
+        fontFamily={BRAND.fontFamily}
+      >
         {date}
       </Tag>
     </Box>
@@ -28,13 +37,17 @@ export default function Blogs() {
     <MarketingPageShell>
       <PageHero
         title="Blog"
-        subtitle={`Insights, product updates, and field service tips for ${isAfsgoHost ? "the" : "UK"} trades.`}
+        subtitle={`Insights, product updates, and field service tips for UK trades.`}
       />
 
       <Box as="section" bg="white" pb={{ base: 16, md: 24 }}>
         <Box maxW={BRAND.containerMaxW} mx="auto" px={{ base: 4, md: 6 }}>
           <Grid
-            templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }}
+            templateColumns={{
+              base: "1fr",
+              md: "repeat(2, 1fr)",
+              lg: "repeat(3, 1fr)",
+            }}
             gap={6}
           >
             {BLOG_POSTS.map((post) => (

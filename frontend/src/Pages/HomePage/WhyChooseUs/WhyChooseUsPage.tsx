@@ -26,7 +26,6 @@ import money from "../../../assets/icons/homepage/money-send-1.svg";
 import cpu from "../../../assets/icons/homepage/cpu-setting-1.svg";
 import share from "../../../assets/icons/homepage/share-1.svg";
 import { useEffect } from "react";
-import { brandName, isAfsgoHost } from "../../../statics/brand";
 function WhyChooseUsPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -35,7 +34,7 @@ function WhyChooseUsPage() {
     <MarketingPageShell>
       <PageHero
         title="Why choose us?"
-        subtitle={`AI-first field service management built for ${isAfsgoHost ? "the" : "UK"} trades — not adapted from a generic CRM.`}
+        subtitle={`AI-first field service management built for UK trades — not adapted from a generic CRM.`}
       />
 
       <Flex
@@ -61,7 +60,7 @@ function WhyChooseUsPage() {
               borderLeft="8px solid #00ABB6"
               paddingLeft={5}
             >
-              Why {brandName}?
+              Why UK Field Service?
             </Heading>
 
             <Text
@@ -72,7 +71,7 @@ function WhyChooseUsPage() {
               fontFamily="Plus Jakarta Sans, sans-serif"
               textAlign="justify"
             >
-              Watch AI become your new favourite assistant. {brandName}
+              Watch AI become your new favourite assistant. UK Field Service
               allows you to use AI for practical use, in the real world. You can
               now view and manage your company's operations all within one
               system.
@@ -86,10 +85,10 @@ function WhyChooseUsPage() {
               textAlign="justify"
             >
               Our software will suggest the best technicians for the job based
-              on their location, availability and experience. {brandName}
-              gives real time insights on the priority, progress and job types
-              and allows you to receive monthly customer satisfaction scores
-              based on your technician's performance.
+              based on their location, availability and experience. UK Field
+              Service gives real time insights on the priority, progress and job
+              types and allows you to receive monthly customer satisfaction
+              scores based on your technician's performance.
             </Text>
           </GridItem>
 

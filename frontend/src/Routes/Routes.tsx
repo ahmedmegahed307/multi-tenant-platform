@@ -17,17 +17,10 @@ import ProductCategoryMain from "../Pages/Settings/Product/ProductCategory/Produ
 import ProductMain from "../Pages/Settings/Product/MainProduct/ProductMain";
 import JobInfo from "../Pages/Jobs/JobDetails/JobInfo";
 import ClientInfo from "../Pages/Settings/Clients/ClientInfo/ClientInfo";
-import ClientContactsMain from "../Pages/Settings/Clients/ClientInfo/ClientContacts/ClientContactsMain";
 import ClientAssetsMain from "../Pages/Settings/Clients/ClientInfo/ClientAssets/ClientAssetsMain";
 import JobSubTypesMain from "../Pages/Settings/JobSubTypes/JobSubTypesMain";
 import JobQuery from "../Pages/Reports/JobQuery/JobQuery";
-import PPMMain from "../Pages/PPM/PPMMain";
-import AddContract from "../Pages/PPM/Contracts/AddContract";
-import EditContract from "../Pages/PPM/Contracts/EditContract/EditContract";
 import AllNotifications from "../Pages/NavBar/Notification/AllNotifications";
-import SupportMain from "../Pages/Support/SupportMain";
-import SupportTicketDetail from "../Pages/Support/SupportTicketDetail";
-import { SUPPORT_TICKETS_ENABLED } from "../statics/features";
 import TimeSheet from "../Pages/Reports/TimeSheet/TimeSheet";
 import Dashboard from "../Pages/Dashboard/Dashboard";
 import HomePageMain from "../Pages/HomePage/HomePageMain";
@@ -36,19 +29,7 @@ import ContactUs from "../Pages/HomePage/ContactUs/ContactUsPage";
 import WhyChooseUsPage from "../Pages/HomePage/WhyChooseUs/WhyChooseUsPage";
 import GetStarted from "../Pages/HomePage/GetStarted/GetStarted";
 import BookADemoPage from "../Pages/HomePage/BookADemo/BookADemoPage";
-import ClientPortalApp from "../Pages/ClientPortal/ClientPortalApp";
-import PortalOpenJobs from "../Pages/ClientPortal/PortalJobs/PortalOpenJobs";
-import PortalAssignedJobs from "../Pages/ClientPortal/PortalJobs/PortalAssignedJobs";
-import PortalResolvedJobs from "../Pages/ClientPortal/PortalJobs/PortalResolvedJobs";
-import PortalClosedJobs from "../Pages/ClientPortal/PortalJobs/PortalClosedJobs";
-import PortalCancelledJobs from "../Pages/ClientPortal/PortalJobs/PortalCancelledJobs";
-import PortalPendingJobs from "../Pages/ClientPortal/PortalJobs/PortalPendingJobs";
-import PortalCalendar from "../Pages/ClientPortal/PortalScheduler/PortalCalendar";
-import ClientPortalContactsMain from "../Pages/ClientPortal/PortalSettings/Contacts/ClientPortalContactsMain";
-import ClientPortalInfo from "../Pages/ClientPortal/PortalSettings/Account/ClientPortalInfo";
-import ClientPortalNewRequest from "../Pages/ClientPortal/PortalNewRequest/ClientPortalNewRequest";
-import ClientPortalLogin from "../Pages/ClientPortal/PortalAuth/ClientPortalLogin";
-import PortalAllJobs from "../Pages/ClientPortal/PortalJobs/PortalAllJobs";
+
 import MaintenanceSheetMain from "../Pages/Settings/MaintenanceSheet/MaintenanceSheetMain";
 import UpdateMaintenanceSheet from "../Pages/Settings/MaintenanceSheet/UpdateMaintenanceSheet/UpdateMaintenanceSheet";
 import JobMaintenanceSheetDetails from "../Pages/Jobs/JobDetails/Tabs/MaintenanceSheet/JobMaintenanceSheetDetails";
@@ -61,8 +42,7 @@ import WorkDocketMain from "../Pages/Jobs/JobDetails/Tabs/Details/WorkDocket/Wor
 import ServiceReportMain from "../Pages/Jobs/JobDetails/Tabs/Details/ServiceReport/ServiceReportMain";
 import ClientsMain from "../Pages/Settings/Clients/ClientsMain";
 import GlobalSettingsMain from "../Pages/GlobalSettings/GlobalSettingsMain";
-import DynamicTable from "../Pages/GeneralComponents/DynamicTable";
-import AIReportMain from "../Pages/Settings/AIReport/AIReportMain";
+
 import ConfirmRegistration from "../Pages/Authentication/ConfirmRegistration";
 import SignupConfirmation from "../Pages/Authentication/SignupConfirmation";
 import ForgotPassword from "../Pages/Authentication/ForgotPassword";
@@ -118,26 +98,12 @@ const router = createBrowserRouter([
         path: "/reports/timeSheet",
         element: <TimeSheet />,
       },
-      {
-        path: "/reports/dynamic",
-        element: <DynamicTable />,
-      },
+
       {
         path: "/notifications",
         element: <AllNotifications />,
       },
-      ...(SUPPORT_TICKETS_ENABLED
-        ? [
-            {
-              path: "/support",
-              element: <SupportMain />,
-            },
-            {
-              path: "/support/:id",
-              element: <SupportTicketDetail />,
-            },
-          ]
-        : []),
+
       {
         path: "/jobs/:id/workDocket",
         element: <WorkDocketMain />,
@@ -312,10 +278,6 @@ const router = createBrowserRouter([
         path: "/globalSettings/notificationGroups",
         element: <NotificationGroupMain />,
       },
-      {
-        path: "/globalSettings/aiReports",
-        element: <AIReportMain />,
-      },
     ],
   },
   {
@@ -341,63 +303,5 @@ const router = createBrowserRouter([
     element: <SignupConfirmation />,
   },
   //client portal
-
-  {
-    path: "/clientPortal",
-    element: <ClientPortalApp />,
-    children: [
-      { index: true, element: <PortalOpenJobs /> },
-
-      {
-        path: "/clientPortal/newRequest",
-        element: <ClientPortalNewRequest />,
-      },
-      {
-        path: "/clientPortal/jobs/all",
-        element: <PortalAllJobs />,
-      },
-      {
-        path: "/clientPortal/jobs/pending",
-        element: <PortalPendingJobs />,
-      },
-      {
-        path: "/clientPortal/jobs/open",
-        element: <PortalOpenJobs />,
-      },
-      {
-        path: "/clientPortal/jobs/assigned",
-        element: <PortalAssignedJobs />,
-      },
-      {
-        path: "/clientPortal/jobs/resolved",
-        element: <PortalResolvedJobs />,
-      },
-      {
-        path: "/clientPortal/jobs/closed",
-        element: <PortalClosedJobs />,
-      },
-      {
-        path: "/clientPortal/jobs/cancelled",
-        element: <PortalCancelledJobs />,
-      },
-      {
-        path: "/clientPortal/scheduler",
-        element: <PortalCalendar />,
-      },
-      {
-        path: "/clientPortal/settings/account",
-        element: <ClientPortalInfo />,
-      },
-
-      {
-        path: "/clientPortal/settings/contacts",
-        element: <ClientPortalContactsMain />,
-      },
-    ],
-  },
-  {
-    path: "/clientPortal/login",
-    element: <ClientPortalLogin />,
-  },
 ]);
 export default router;

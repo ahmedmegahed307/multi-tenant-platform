@@ -1,6 +1,5 @@
 import { useId } from "react";
 import AfsgoLogo from "../../img/branding/AfsgoLogo";
-import { isAfsgoHost } from "../../../statics/brand";
 
 interface HomePageLogoProps {
   variant?: "light" | "dark";
@@ -22,8 +21,6 @@ const HomePageLogo = ({
   // Several copies can be on one page (nav sizes, footer), so ids must differ.
   const clipId = `logo-clip-${useId().replace(/:/g, "")}`;
   const textFill = variant === "dark" ? "#000000" : "white";
-
-  if (isAfsgoHost) return <AfsgoLogo height={height} onDark={variant === "light"} />;
 
   return (
     <svg

@@ -1,4 +1,3 @@
-import { brandShortName, supportEmail, isAfsgoHost } from "../../../statics/brand";
 /** Product + Contact page copy — sourced from PM HTML (ukfs-product, ukfs-contact 2) */
 
 export type FlowIcon =
@@ -32,7 +31,7 @@ export type ProductFeatureBlock = {
 export const PRODUCT_HERO = {
   chip: "Product",
   titleLines: ["You arrive", "already briefed."],
-  subtitle: `Pick an AI feature inside ${brandShortName} and see how it performs on a real job.`,
+  subtitle: `Pick an AI feature inside ${"UK Field Service"} and see how it performs on a real job.`,
 } as const;
 
 export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
@@ -41,10 +40,16 @@ export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
     chip: "AI Voice",
     chipDot: "green",
     titleLines: ["Ask out loud.", "Your day, and every job in it."],
-    body: `Talk to Dave, the voice assistant inside ${brandShortName}, the way you would talk to the office. Ask what jobs you have today, who to call at the site, what the asset is, what issues are still open, what the last engineer wrote. He answers out of the live job and asset records, so what you hear is the state of the job right now, not somebody's best guess. No screen, no typing, no glove coming off.`,
+    body: `Talk to Dave, the voice assistant inside ${"UK Field Service"}, the way you would talk to the office. Ask what jobs you have today, who to call at the site, what the asset is, what issues are still open, what the last engineer wrote. He answers out of the live job and asset records, so what you hear is the state of the job right now, not somebody's best guess. No screen, no typing, no glove coming off.`,
     stats: [
-      { num: "8", label: "Kinds of job question, from today's queue to the tech comments" },
-      { num: "Hands free", label: "Ask out loud, hear it back. Both hands stay on the work." },
+      {
+        num: "8",
+        label: "Kinds of job question, from today's queue to the tech comments",
+      },
+      {
+        num: "Hands free",
+        label: "Ask out loud, hear it back. Both hands stay on the work.",
+      },
     ],
     reverse: false,
     visual: "chat",
@@ -72,7 +77,10 @@ export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
     body: "Put the phone in the cradle and drive. Ten kilometres from the job, Travelling Mode wakes Dave on its own and the briefing starts: the job and who logged it, what is still open, what the last engineer wrote. Nothing to pick, unlock or type. Ask him anything else on the way in, hands on the wheel. You walk in knowing the site, which is the part the customer notices. Set the wake radius your patch needs, and one tap ends it.",
     stats: [
       { num: "10 km", label: "Default wake radius. You can change it." },
-      { num: "One tap", label: "Ends it. He is not listening the rest of the day." },
+      {
+        num: "One tap",
+        label: "Ends it. He is not listening the rest of the day.",
+      },
     ],
     reverse: true,
     visual: "flow",
@@ -102,7 +110,10 @@ export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
     id: "ai-assist",
     chip: "AI Assist",
     chipDot: "green",
-    titleLines: ["Describe the fault out loud.", "Get an answer that shows its working."],
+    titleLines: [
+      "Describe the fault out loud.",
+      "Get an answer that shows its working.",
+    ],
     body: "Same voice, same conversation, one step further on: AI Voice answers what happened at this site, Assist answers what to do about it now. Describe the fault in your own words instead of scrolling forty pages with the customer waiting. It reads the manual for this exact unit alongside every call out logged against it, gives you the next check to make, and names the page and the job number behind it.",
     stats: [
       { num: "3", label: "Confidence grades on every answer" },
@@ -130,7 +141,10 @@ export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
     body: "Before you pack the van, ask whether the job is finished. Dave checks the live job record against every maintenance sheet the job requires and tells you straight: all complete, or these two are still outstanding. You hear it standing next to the unit, not a week later when the office cannot invoice.",
     stats: [
       { num: "2", label: "Sheet types checked: maintenance and call out" },
-      { num: "By name", label: "It names the sheets still outstanding, not just a warning" },
+      {
+        num: "By name",
+        label: "It names the sheets still outstanding, not just a warning",
+      },
     ],
     reverse: true,
     visual: "flow",
@@ -163,8 +177,14 @@ export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
     titleLines: ["A photo is enough", "to find it, or add it."],
     body: "Photograph the unit in front of you, or share a picture you already have, and we check it against your own database. If it is there, you get everything held against it: make, model, serial, location, history. If it is not, we read what we can off the plate, ask your permission to add it, and put the missing questions to you one at a time. Confirm, and it is on your system. No model number hunt on a rusted plate, and no kit running on a contract nobody recorded.",
     stats: [
-      { num: "1 photo", label: "Camera to asset record. No model number typed out." },
-      { num: "Your say so", label: "Nothing is added to your database until you have confirmed it." },
+      {
+        num: "1 photo",
+        label: "Camera to asset record. No model number typed out.",
+      },
+      {
+        num: "Your say so",
+        label: "Nothing is added to your database until you have confirmed it.",
+      },
     ],
     reverse: false,
     visual: "chat",
@@ -188,7 +208,10 @@ export const PRODUCT_BLOCKS: ProductFeatureBlock[] = [
     body: "Every field rollout dies the same way: the engineers will not open the new app. So Dave goes where they already are. The question is asked in WhatsApp, answered in the same thread off the same live job data, and kept on the job record. Nothing lives in a chat nobody can find later.",
     stats: [
       { num: "0", label: "New apps to install" },
-      { num: "Logged", label: "The question, the answer and who asked, on the job record" },
+      {
+        num: "Logged",
+        label: "The question, the answer and who asked, on the job record",
+      },
     ],
     reverse: true,
     visual: "flow",
@@ -307,8 +330,8 @@ export const CONTACT_CARDS = [
   {
     title: "Email us",
     body: "Got a question? Send it over and we will come back within one working day.",
-    value: supportEmail,
-    href: `mailto:${supportEmail}`,
+    value: "test@gmail.com",
+    href: `mailto:test@gmail.com`,
     type: "email" as const,
   },
   {
@@ -342,13 +365,11 @@ export const CONTACT_FAQ = {
     },
     {
       q: "Where are you based?",
-      a: isAfsgoHost
-        ? "Dublin, Ireland. The people who answer the phone are the same team that builds the software."
-        : "Warwick in the UK, with a second office in Dublin. The software is built for UK paperwork and the people who answer the phone are here.",
+      a: "Warwick in the UK, with a second office in Dublin. The software is built for UK paperwork and the people who answer the phone are here.",
     },
     {
       q: "Do you work with companies our size?",
-      a: `We are built for ${isAfsgoHost ? "" : "UK "}contractors who run their own engineers, from a few vans up to fifty plus. If you are a sole trader, or you run several hundred, say so in the form and we will tell you early whether it is a fit.`,
+      a: `We are built for  "UK "contractors who run their own engineers, from a few vans up to fifty plus. If you are a sole trader, or you run several hundred, say so in the form and we will tell you early whether it is a fit.`,
     },
   ],
 };

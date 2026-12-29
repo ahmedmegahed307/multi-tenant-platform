@@ -17,7 +17,6 @@ import {
   useToast,
   VStack,
 } from "@chakra-ui/react";
-import { brandKey } from "../../statics/brand";
 
 export interface EnquiryFormModalProps {
   isOpen: boolean;

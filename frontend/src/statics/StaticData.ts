@@ -87,20 +87,7 @@ export const Priority: Option[] = [
   { value: "3", label: "High" },
   { value: "4", label: "None" },
 ];
-export const DateType: Option[] = [
-  { value: "NONE", label: "NONE " },
-  { value: "LOGGED", label: "Logged Date " },
-  { value: "SCHEDULED", label: "Scheduled Date" },
-  { value: "RESOLVED", label: "Resolved Date" },
-  { value: "ASSIGNED", label: "Assigned Date" },
-  { value: "CLOSED", label: "Closed Date" },
-  { value: "CANCELLED", label: "Cancelled Date" },
-];
-export const InvoiceDateType: Option[] = [
-  { value: "issuedDate", label: "Invoice Issued Date" },
-  { value: "dueDate", label: "Invoice Due Date" },
-  { value: "paidDate", label: "Invoice Paid Date" },
-];
+
 export const Status: Option[] = [
   { value: "1", label: "Open" },
   { value: "2", label: "Assigned" },
@@ -109,15 +96,6 @@ export const Status: Option[] = [
   { value: "5", label: "Cancelled" },
   { value: "6", label: "Closed" },
 ];
-export const InvoiceStatus: Option[] = [
-  { value: "Draft", label: "Draft" },
-  { value: "DraftAndOverdue", label: "Draft and OverDue" },
-  { value: "Overdue", label: "Overdue" },
-  { value: "Paid", label: "Paid" },
-  { value: "PartiallyPaid", label: "Partially Paid" },
-  { value: "Sent", label: "Sent" },
-];
-
 //job
 export type JobStatusStatic =
   | "Open"

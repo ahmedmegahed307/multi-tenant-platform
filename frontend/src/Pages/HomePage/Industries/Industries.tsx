@@ -43,7 +43,6 @@ import Careers from "../../../assets/icons/industries/Careers.svg";
 import FAQ from "../../../assets/icons/industries/FAQ.svg";
 import TestimonialCarousel from "../TestimonialCarousel";
 import { useEffect } from "react";
-import { brandName, brandShortName } from "../../../statics/brand";
 
 function Industries() {
   useEffect(() => {
@@ -53,7 +52,7 @@ function Industries() {
     <MarketingPageShell>
       <PageHero
         title="Industries"
-        subtitle={`From gas and plumbing to facilities management — ${brandShortName} adapts to how your trade works.`}
+        subtitle={`From gas and plumbing to facilities management — test adapts to how your trade works.`}
       />
 
       <Flex
@@ -78,7 +77,7 @@ function Industries() {
                 <IndustryItem
                   logo={electricalLogo}
                   title="Electrical"
-                  description={`Allow ${brandName} to deal with scheduling and despatching, workflow management, risk assessments, checklists and invoicing while you focus on the job.`}
+                  description={`Allow test to deal with scheduling and despatching, workflow management, risk assessments, checklists and invoicing while you focus on the job.`}
                 />
               </GridItem>
               <GridItem w="100%">
@@ -178,9 +177,7 @@ function Industries() {
             >
               <Image src={actionIcon} h={"72px"} w={"72px"} />
               <VStack alignItems={"start"}>
-                <Heading>
-                  See {brandName} in Action at Your Organization
-                </Heading>
+                <Heading>See {"test"} in Action at Your Organization</Heading>
                 <Text>Get in touch with us!</Text>
               </VStack>
               <Spacer />
@@ -237,7 +234,7 @@ function Industries() {
               fontFamily="Plus Jakarta Sans, sans-serif"
               fontWeight="700"
             >
-              Explore {brandName}
+              Explore {"test"}
             </Heading>
           </VStack>
         </HStack>

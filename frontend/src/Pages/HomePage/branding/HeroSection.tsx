@@ -16,7 +16,6 @@ import { fadeIn, fadeUp, staggerContainer } from "./animations";
 import { BRAND, HERO_PROMPTS } from "./tokens";
 import useHeroAnchor, { useElementHeight } from "./useHeroAnchor";
 import "./branding.css";
-import { brandShortName, isAfsgoHost } from "../../../statics/brand";
 
 const MotionBox = motion(Box);
 const MotionFlex = motion(Flex);
@@ -45,7 +44,7 @@ function TypewriterPrompt() {
           }
         }
       },
-      isDeleting ? 28 : 42
+      isDeleting ? 28 : 42,
     );
     return () => clearTimeout(timeout);
   }, [displayed, isDeleting, promptIndex]);
@@ -69,7 +68,8 @@ function TypewriterPrompt() {
 export default function HeroSection() {
   const enquiryModal = useDisclosure();
   const { ref: canvasRef, anchor } = useHeroAnchor<HTMLDivElement>();
-  const { ref: copyRef, height: copyHeight } = useElementHeight<HTMLDivElement>();
+  const { ref: copyRef, height: copyHeight } =
+    useElementHeight<HTMLDivElement>();
 
   /*
    * The strapline rests just above the hard hat and the buttons flank the face
@@ -114,7 +114,7 @@ export default function HeroSection() {
             <Box
               as="img"
               src={BRAND.assets.heroImage}
-              alt={`Field service engineer using ${brandShortName}`}
+              alt={`Field service engineer using UK Field Service Solutions`}
               position="absolute"
               inset={0}
               w="full"
@@ -163,7 +163,7 @@ export default function HeroSection() {
                   <Box as="span" fontWeight="700" color={BRAND.colors.text}>
                     AI-Powered Field Service Software
                   </Box>{" "}
-                  built for {isAfsgoHost ? "the" : "UK"} trades.
+                  built for UK trades.
                 </Heading>
                 <Text
                   mt="10px"
@@ -178,8 +178,6 @@ export default function HeroSection() {
                   Less guessing in the van. Less chasing in the office.
                 </Text>
               </MotionBox>
-
-
             </MotionFlex>
 
             {/* CTAs sit either side of the engineer so his face stays clear */}
@@ -234,7 +232,6 @@ export default function HeroSection() {
                 </Button>
               </Link>
             </MotionFlex>
-
 
             <MotionBox
               position="absolute"

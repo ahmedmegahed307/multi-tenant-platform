@@ -20,7 +20,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import IsLoading from "../../GeneralComponents/IsLoading";
 import IsError from "../../GeneralComponents/IsError";
 import { GetJobQueryData } from "../../../services/reportService";
-import { useJobQueryStore } from "../../../store/AIJobQueryStore";
 import { format } from "date-fns";
 export interface JobQueryFormData {
   dateFrom: Date | string | undefined;
@@ -90,16 +89,9 @@ const JobQuery = () => {
 
     setMergedData(mergedData);
     queryClient.invalidateQueries(queryKey);
-    setIsAISearch(false);
     setIsSearchClicked(true);
   };
 
-  const { jobsList, isAISearch, setIsAISearch } = useJobQueryStore();
-  useEffect(() => {
-    if (isAISearch) {
-      setIsSearchClicked(false);
-    }
-  }, [isAISearch]);
   return (
     <Card mr={12} mb={5} p={10} pr={0} borderRadius={8} boxShadow={"none"}>
       <Heading size={"md"} mb={4} ml={4}>
@@ -150,11 +142,7 @@ const JobQuery = () => {
           </Button>
         </Grid>
       </form>
-      {isAISearch ? (
-        <Box mt={5}>
-          <FilterResult filterResult={jobsList} />
-        </Box>
-      ) : isSearchClicked && isLoading ? (
+      {isSearchClicked && isLoading ? (
         <IsLoading />
       ) : isSearchClicked && isError ? (
         <IsError />

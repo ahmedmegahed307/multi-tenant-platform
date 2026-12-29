@@ -10,18 +10,10 @@ import {
 import { Link } from "react-router-dom";
 import { HOME_INTEGRATIONS } from "./homeContent";
 import { BRAND } from "./tokens";
-import { brandShortName } from "../../../statics/brand";
 
 function PlayIcon() {
   return (
-    <Box
-      as="svg"
-      viewBox="0 0 24 24"
-      w="22px"
-      h="22px"
-      fill="white"
-      ml="2px"
-    >
+    <Box as="svg" viewBox="0 0 24 24" w="22px" h="22px" fill="white" ml="2px">
       <path d="M8 5v14l11-7z" />
     </Box>
   );
@@ -29,7 +21,13 @@ function PlayIcon() {
 
 export default function IntegrationsSection() {
   return (
-    <Box as="section" id="integration" position="relative" overflow="hidden" py={{ base: 10, md: 16 }}>
+    <Box
+      as="section"
+      id="integration"
+      position="relative"
+      overflow="hidden"
+      py={{ base: 10, md: 16 }}
+    >
       <Box maxW={BRAND.containerMaxW} mx="auto" px={{ base: 4, md: 6 }}>
         <Box
           position="relative"
@@ -149,7 +147,7 @@ export default function IntegrationsSection() {
                 <Box
                   as="img"
                   src={HOME_INTEGRATIONS.dashboardImage}
-                  alt={`${brandShortName} dashboard`}
+                  alt={`dashboard`}
                   w="full"
                   h="auto"
                   display="block"

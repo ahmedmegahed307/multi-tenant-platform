@@ -8,9 +8,7 @@ import {
 } from "../../interfaces/IExportInterfaces";
 import { IClient } from "../../interfaces/IClient";
 import { IUser } from "../../interfaces/IUser";
-import { IContract } from "../../interfaces/IContract";
-import { IReminder } from "../../interfaces/IReminder";
-import { IVisit } from "../../interfaces/IVisit";
+
 import { IJobSession } from "../../interfaces/IJobSession";
 import { IAsset } from "../../interfaces/IAsset";
 import { IJobType } from "../../interfaces/IJobType";
@@ -19,15 +17,13 @@ import { IProduct } from "../../interfaces/IProduct";
 import { IProductCategory } from "../../interfaces/IProductCategory";
 import AssetModel from "../../interfaces/IAssetModel";
 import AssetType from "../../interfaces/IAssetType";
+import { IPMVisit } from "../../interfaces/IPMVisit";
 
 export interface ExportToExcelProps {
   data:
     | ExportJob[]
     | IClient[]
     | IUser[]
-    | IContract[]
-    | IReminder[]
-    | IVisit[]
     | IJobSession[]
     | IAsset[]
     | AssetModel[]
@@ -37,6 +33,7 @@ export interface ExportToExcelProps {
     | ExportJobType[]
     | IMaintenanceSheet[]
     | IProduct[]
+    | IPMVisit[]
     | IProductCategory[];
 
   headers: string[];

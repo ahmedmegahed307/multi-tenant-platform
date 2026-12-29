@@ -12,7 +12,6 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 import { FaTwitter, FaYoutube, FaInstagram } from "react-icons/fa";
-import { brandShortName } from "../../statics/brand";
 
 const ListHeader = ({ children }: { children: ReactNode }) => {
   return (
@@ -116,7 +115,7 @@ export default function LargeWithAppLinksAndSocial() {
           justify={{ md: "space-between" }}
           align={{ md: "center" }}
         >
-          <Text>© {brandShortName}. All rights reserved</Text>
+          <Text>© {"test"}. All rights reserved</Text>
           <Stack direction={"row"} spacing={6}>
             <SocialButton label={"Twitter"} href={"#"}>
               <FaTwitter />

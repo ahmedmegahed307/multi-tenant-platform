@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Select } from "chakra-react-select";
 import { IContact } from "../../interfaces/IContact";
 import { FormValidation } from "../Jobs/CreateJob/FormValidation";
-import { EJoyrideClassNames } from "../../enums/EJoyrideClassNames";
 interface Props extends FormValidation {
   contacts: IContact[];
   selectedClientId: string;
@@ -36,7 +35,6 @@ const CombinedContactSelect = ({
 
   return (
     <Select
-      className={EJoyrideClassNames.JOYRIDE_CONTACT_DROPDOWN}
       size={{
         base: "md",
         md: "md",

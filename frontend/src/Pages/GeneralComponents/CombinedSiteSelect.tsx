@@ -3,7 +3,6 @@ import { FormControl, FormErrorMessage } from "@chakra-ui/react";
 import { Select } from "chakra-react-select";
 import { IClient } from "../../interfaces/IClient";
 import RequiredFormLabel from "./RequiredFormLabel";
-import { EJoyrideClassNames } from "../../enums/EJoyrideClassNames";
 
 interface CombinedSiteSelectProps {
   label: string;
@@ -55,7 +54,6 @@ const CombinedSiteSelect = ({
       <RequiredFormLabel label={label} />
 
       <Select
-        className={EJoyrideClassNames.JOYRIDE_CLIENT_SITE_DROPDOWN}
         size={{
           base: "md",
           md: "md",

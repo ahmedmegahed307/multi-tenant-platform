@@ -40,7 +40,6 @@ import passwordOpen from "../../assets/icons/authentication/PasswordOpen.svg";
 import passwordClose from "../../assets/icons/authentication/PasswordClose.svg";
 import whiteLogoBig from "../../assets/icons/shared/whiteLogoBig.tsx";
 import AfsgoLogo from "../../assets/img/branding/AfsgoLogo";
-import { isAfsgoHost } from "../../statics/brand";
 const ForgotPassword = () => {
   const navigate = useNavigate();
   const { activeStep, setActiveStep } = useSteps({
@@ -174,16 +173,12 @@ const ForgotPassword = () => {
         }}
         display={{ base: "none", sm: "flex" }}
       >
-        {isAfsgoHost ? (
-          <AfsgoLogo height={44} />
-        ) : (
-          <>
-            <Image as={whiteLogoBig} h={20} />
-            <Text fontSize={20} fontWeight={700} color={"white"}>
-              UK Field Service
-            </Text>
-          </>
-        )}
+        <>
+          <Image as={whiteLogoBig} h={20} />
+          <Text fontSize={20} fontWeight={700} color={"white"}>
+            UK Field Service
+          </Text>
+        </>
       </Box>
       <Box
         position="absolute"

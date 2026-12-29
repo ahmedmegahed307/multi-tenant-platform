@@ -14,7 +14,6 @@ import { useSamePageNav } from "./scrollTo";
 import { BRAND } from "./tokens";
 
 import { FOOTER_LEGAL, FOOTER_PLATFORM, FOOTER_RESOURCES } from "./navConfig";
-import { brandName, supportEmail, isAfsgoHost } from "../../../statics/brand";
 
 const OFFICES = [
   {
@@ -35,15 +34,19 @@ const OFFICES = [
   },
 ];
 
-const VISIBLE_OFFICES = isAfsgoHost
-  ? OFFICES.filter((office) => office.country !== "United Kingdom")
-  : OFFICES;
+const VISIBLE_OFFICES = OFFICES;
 
 export default function MarketingFooter() {
   const handleNavClick = useSamePageNav();
 
   return (
-    <Box as="footer" bg="#0a0a0a" color="white" pt={{ base: 12, md: 16 }} pb={8}>
+    <Box
+      as="footer"
+      bg="#0a0a0a"
+      color="white"
+      pt={{ base: 12, md: 16 }}
+      pb={8}
+    >
       <Box maxW={BRAND.containerMaxW} mx="auto" px={{ base: 4, md: 6 }}>
         <Grid
           templateColumns={{
@@ -68,8 +71,13 @@ export default function MarketingFooter() {
             >
               AI for the engineer standing at the unit.
             </Text>
-            <Text pt={2} fontSize="17px" color="#f5f5f5" overflowWrap="anywhere">
-              {supportEmail}
+            <Text
+              pt={2}
+              fontSize="17px"
+              color="#f5f5f5"
+              overflowWrap="anywhere"
+            >
+              {"test@gmail.com"}
             </Text>
           </VStack>
 
@@ -119,7 +127,7 @@ export default function MarketingFooter() {
           gap={3}
         >
           <Text fontSize="15px" color="#b5b5b5">
-            © {brandName} {new Date().getFullYear()} — All rights reserved
+            © {"test"} {new Date().getFullYear()} — All rights reserved
           </Text>
         </Flex>
       </Box>

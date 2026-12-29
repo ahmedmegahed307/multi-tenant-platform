@@ -11,7 +11,6 @@ import {
   Spacer,
 } from "@chakra-ui/react";
 import { InfoOutlineIcon } from "@chakra-ui/icons";
-import { EJoyrideClassNames } from "../../../enums/EJoyrideClassNames";
 
 interface Props {
   clientAddress: string;
@@ -30,7 +29,7 @@ const Address = ({ clientAddress, clientId }: Props) => {
   };
 
   return (
-    <FormControl className={EJoyrideClassNames.JOYRIDE_ADDRESS}>
+    <FormControl>
       <HStack mb={1}>
         <FormLabel mb={0}>
           Address{" "}

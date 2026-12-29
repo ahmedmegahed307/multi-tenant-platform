@@ -1,13 +1,6 @@
 import MarketingPageShell from "../branding/MarketingPageShell";
 import PageHero from "../branding/PageHero";
 import { Flex, Heading, Text, VStack } from "@chakra-ui/react";
-import {
-  brandName,
-  brandShortName,
-  brandWebsite,
-  isAfsgoHost,
-  supportEmail,
-} from "../../../statics/brand";
 
 function Privacy() {
   return (
@@ -33,12 +26,12 @@ function Privacy() {
             1. Introduction
           </Heading>
           <Text>
-            At {brandName} ({brandShortName}), we are committed to safeguarding
-            your privacy and ensuring transparency in how we collect, use, and
-            protect your personal information. This Privacy Policy outlines our
-            practices regarding the collection and use of personal data, with a
-            particular focus on the geolocation tracking of engineers during
-            service operations.
+            At UK Field Service , we are committed to safeguarding your privacy
+            and ensuring transparency in how we collect, use, and protect your
+            personal information. This Privacy Policy outlines our practices
+            regarding the collection and use of personal data, with a particular
+            focus on the geolocation tracking of engineers during service
+            operations.
           </Text>
 
           <Heading as="h2" size="md">
@@ -116,8 +109,7 @@ function Privacy() {
             7. Your Rights
           </Heading>
           <Text>
-            Under {isAfsgoHost ? "applicable" : "UK"} data protection laws, you
-            have the right to:
+            Under UK data protection laws, you have the right to:
             <br />
             <strong>Access:</strong> Request copies of your personal data.
             <br />
@@ -133,7 +125,7 @@ function Privacy() {
             <strong>Data Portability:</strong> Receive your data in a
             structured, commonly used format.
             <br />
-            To exercise these rights, please contact us at {supportEmail}
+            To exercise these rights, please contact us at test@gmail.com
           </Text>
 
           <Heading as="h2" size="md">
@@ -160,21 +152,21 @@ function Privacy() {
             For any questions or concerns regarding this Privacy Policy or our
             data practices, please contact us at:
             <br />
-            {brandName}
+            UK Field Service
             <br />
             Email:{" "}
-            <a href={`mailto:${supportEmail}`} style={{ color: "#3182ce" }}>
-              {supportEmail}
+            <a href="mailto:test@gmail.com" style={{ color: "#3182ce" }}>
+              test@gmail.com
             </a>
             <br />
             Website:{" "}
             <a
-              href={brandWebsite}
+              href="https://ukfieldservice.com"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "#3182ce" }}
             >
-              {brandWebsite}
+              https://ukfieldservice.com
             </a>
           </Text>
         </VStack>

@@ -4,7 +4,6 @@ import { Select } from "chakra-react-select";
 import { IJobType } from "../../interfaces/IJobType";
 import { IJobSubType } from "../../interfaces/IJobSubType";
 import RequiredFormLabel from "./RequiredFormLabel";
-import { EJoyrideClassNames } from "../../enums/EJoyrideClassNames";
 
 interface JobTypeSelectProps {
   label: string;
@@ -56,7 +55,6 @@ const CombinedJobTypeSelect = ({
       <RequiredFormLabel label={label} />
 
       <Select
-        className={EJoyrideClassNames.JOYRIDE_JOB_TYPE_DROPDOWN}
         size={{
           base: "md",
           md: "md",

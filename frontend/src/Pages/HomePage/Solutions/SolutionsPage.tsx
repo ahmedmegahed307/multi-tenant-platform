@@ -1,12 +1,19 @@
 import { useEffect } from "react";
-import { Box, Button, Grid, Heading, Tag, Text, VStack } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Grid,
+  Heading,
+  Tag,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 import MarketingPageShell from "../branding/MarketingPageShell";
 import MarketingPageCta from "../branding/MarketingPageCta";
 import PageHero from "../branding/PageHero";
 import { SOLUTIONS } from "../branding/marketingContent";
 import { BRAND } from "../branding/tokens";
-import { brandShortName, isAfsgoHost } from "../../../statics/brand";
 
 export default function SolutionsPage() {
   useEffect(() => {
@@ -17,7 +24,7 @@ export default function SolutionsPage() {
     <MarketingPageShell>
       <PageHero
         title="Solutions"
-        subtitle={`Whether you're a solo gas engineer or a multi-trade contractor, ${brandShortName} adapts to how ${isAfsgoHost ? "field teams" : "UK field teams"} actually work.`}
+        subtitle={`Whether you're a solo gas engineer or a multi-trade contractor, UK Field Service adapts to how UK field teams actually work.`}
       />
 
       <Box as="section" bg="white" py={{ base: 12, md: 20 }}>

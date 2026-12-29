@@ -15,7 +15,6 @@ import closedJobs from "../../assets/icons/dashbord/closedJobs.svg";
 import pendingJobs from "../../assets/icons/dashbord/pendingJobs.svg";
 import engineerCount from "../../assets/icons/dashbord/engineerCount.svg";
 import { NavLink, useNavigate } from "react-router-dom";
-import { EJoyrideClassNames } from "../../enums/EJoyrideClassNames";
 import { AddIcon } from "@chakra-ui/icons";
 
 const JobInfoCards = () => {
@@ -33,7 +32,6 @@ const JobInfoCards = () => {
           xl: "repeat(5,1fr)",
         }}
         gap={4}
-        className={EJoyrideClassNames.JOYRIDE_JOBINFOCARDS}
       >
         <Card
           borderRadius={10}

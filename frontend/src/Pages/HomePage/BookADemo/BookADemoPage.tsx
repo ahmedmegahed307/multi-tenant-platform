@@ -17,7 +17,6 @@ import {
 import MarketingPageShell from "../branding/MarketingPageShell";
 import PageHero from "../branding/PageHero";
 import { useEffect, useState } from "react";
-import { brandKey, brandName } from "../../../statics/brand";
 
 const INDUSTRIES = [
   "Fire and security",
@@ -99,7 +98,7 @@ function BookADemoPage() {
     <MarketingPageShell>
       <PageHero
         title="Book a demo"
-        subtitle={`Talk with our onboarding team and see how ${brandName} fits your operation.`}
+        subtitle={`Talk with our onboarding team and see how UK Field Service Solutions fits your operation.`}
       />
 
       <Flex

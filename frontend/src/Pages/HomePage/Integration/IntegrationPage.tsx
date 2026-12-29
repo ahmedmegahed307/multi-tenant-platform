@@ -18,7 +18,6 @@ import {
   INTEGRATION_STEPS,
 } from "../branding/marketingContent";
 import { BRAND } from "../branding/tokens";
-import { brandShortName } from "../../../statics/brand";
 
 export default function IntegrationPage() {
   useEffect(() => {
@@ -29,7 +28,7 @@ export default function IntegrationPage() {
     <MarketingPageShell>
       <PageHero
         title="Integration"
-        subtitle={`${brandShortName} plugs into the tools your office already uses — no rip-and-replace migration required.`}
+        subtitle={`test plugs into the tools your office already uses — no rip-and-replace migration required.`}
       />
 
       <Box as="section" bg="white" py={{ base: 12, md: 20 }}>
@@ -103,7 +102,7 @@ export default function IntegrationPage() {
             <Box
               as="img"
               src="https://framerusercontent.com/images/RpPzk7y869q0E3wAV5v25QFy64.png?width=2880&height=1920"
-              alt={`${brandShortName} dashboard preview`}
+              alt={`test dashboard preview`}
               w="full"
               h="auto"
               display="block"
