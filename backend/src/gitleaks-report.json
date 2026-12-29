@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 8,
+  "EndLine": 8,
+  "StartColumn": 7,
+  "EndColumn": 104,
+  "Match": "Token\": \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "MultiTenantPlatform.Api/bin/Debug/net10.0/appsettings.json",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 5.4534163,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "MultiTenantPlatform.Api/bin/Debug/net10.0/appsettings.json:generic-api-key:8"
+ }
+]
