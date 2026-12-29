@@ -14,12 +14,12 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         }
         public async Task<IEnumerable<User>> GetAllUsers(bool isActive, int companyId)
         {
-           return await AppDbContext.Users.Where(x => x.IsActive == isActive && x.CompanyId == companyId && (x.UserRoleId ==1 || x.UserRoleId == 5)).ToListAsync();
+           return await AppDbContext.Users.Where(x => x.IsActive == isActive && x.CompanyId == companyId && (x.UserRoleId ==1 || x.UserRoleId == 3)).ToListAsync();
         }
         public async Task<IEnumerable<User>> GetEngineers(bool isActive, int companyId)
         {
             //TODO: enum to be used
-            return await AppDbContext.Users.Where(x => x.UserRole.Id == 5&& x.IsActive == isActive && x.CompanyId == companyId).ToListAsync();
+            return await AppDbContext.Users.Where(x => x.UserRole.Id ==3&& x.IsActive == isActive && x.CompanyId == companyId).ToListAsync();
         }
 
         
@@ -32,7 +32,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             var exactMatch = await AppDbContext?.Users.FirstOrDefaultAsync(c =>
              (c.FirstName.ToLower() == name.ToLower() || c.LastName.ToLower() == name.ToLower()) &&
           c.CompanyId == companyId &&
-          c.UserRoleId ==5);
+          c.UserRoleId ==3);
 
             if (exactMatch != null)
             {
@@ -43,7 +43,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             var partialMatch = await AppDbContext?.Users.FirstOrDefaultAsync(c =>
          (c.FirstName.ToLower().Contains(name.ToLower()) || c.LastName.ToLower().Contains(name.ToLower())) &&
          c.CompanyId == companyId &&
-         c.UserRoleId == 5);
+         c.UserRoleId == 3);
 
             if (partialMatch != null)
             {
@@ -55,7 +55,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
          (AppDbContext.SoundsLike(c.FirstName.ToLower()) == AppDbContext.SoundsLike(name.ToLower()) ||
           AppDbContext.SoundsLike(c.LastName.ToLower()) == AppDbContext.SoundsLike(name.ToLower())) &&
           c.CompanyId == companyId &&
-         c.UserRoleId == 5);
+         c.UserRoleId == 3);
 
             if (similarUser != null)
             {

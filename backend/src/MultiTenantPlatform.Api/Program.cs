@@ -15,6 +15,8 @@ using MultiTenantPlatform.Infrastructure;
 using MultiTenantPlatform.Infrastructure.Repositories;
 using MultiTenantPlatform.Infrastructure.UnitOfWorks;
 using Serilog;
+using Serilog.Events;
+using Serilog.Sinks.MSSqlServer;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -99,7 +101,24 @@ builder.Services.AddAuthentication(x =>
         ClockSkew = TimeSpan.Zero,
     };
 });
+var dbConnection = builder.Configuration.GetConnectionString("DefaultConnection");
 
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Error()
+    .Enrich.FromLogContext()
+    .WriteTo.MSSqlServer(
+        connectionString: dbConnection,
+        sinkOptions: new MSSqlServerSinkOptions
+        {
+            TableName = "Logs",
+            SchemaName = "dbo",
+            AutoCreateSqlTable = true
+        },
+        restrictedToMinimumLevel: LogEventLevel.Error
+    )
+    .CreateLogger();
+
+builder.Host.UseSerilog();
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(Policies.AdminOnly, policy =>
@@ -127,7 +146,6 @@ builder.Services.AddAuthorization(options =>
               .RequireRole(Roles.Engineer, Roles.Client));
 });
 
-var dbConnection = builder.Configuration.GetConnectionString("DefaultConnection");
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddHealthChecks();
 builder.Services.Configure<ApiBehaviorOptions>(options => { options.SuppressModelStateInvalidFilter = true; });

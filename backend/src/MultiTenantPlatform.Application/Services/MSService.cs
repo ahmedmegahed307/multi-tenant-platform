@@ -39,7 +39,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     await _msJobSubtypeService.AddAsync(msCreateDto, createdMS.Id);
                 }
-                await _msFieldService.CreateMSTitleField(createdMS);
+             //   await _msFieldService.CreateMSTitleField(createdMS);
 
                 return _mapper.Map<MaintenanceSheetDto>(createdMS);
             }
