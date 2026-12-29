@@ -1,11 +1,12 @@
 ﻿using DocumentFormat.OpenXml.Vml.Office;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MultiTenantPlatform.Application.DTOs;
 using MultiTenantPlatform.Application.IServices;
 using MultiTenantPlatform.Application.Services;
+using MultiTenantPlatform.Domain.Constants;
 using MultiTenantPlatform.Domain.Models.Entities;
-using MultiTenantPlatform.Shared.Constants;
-using MultiTenantPlatform.Shared.DTOs;
+
 using System.Net;
 
 namespace MultiTenantPlatform.API.Controllers

@@ -1,5 +1,5 @@
-﻿using MultiTenantPlatform.Domain.Models;
-using MultiTenantPlatform.Shared.DTOs;
+﻿using MultiTenantPlatform.Application.DTOs;
+using MultiTenantPlatform.Domain.Models;
 
 namespace MultiTenantPlatform.Application.IServices
 {

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using MultiTenantPlatform.Shared.DTOs;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.IServices
 {

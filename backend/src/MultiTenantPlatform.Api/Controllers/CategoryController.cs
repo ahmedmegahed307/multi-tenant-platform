@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
+using MultiTenantPlatform.Application.DTOs;
 using MultiTenantPlatform.Application.IServices;
 using MultiTenantPlatform.Domain.Models.Entities;
-using MultiTenantPlatform.Shared.DTOs;
 
 namespace MultiTenantPlatform.API.Controllers
 {

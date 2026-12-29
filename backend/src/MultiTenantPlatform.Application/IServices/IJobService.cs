@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MultiTenantPlatform.Application.DTOs;
+using MultiTenantPlatform.Domain.Enums;
 using MultiTenantPlatform.Domain.Models.Entities;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Enums;
 
 namespace MultiTenantPlatform.Application.IServices
 {

@@ -4,8 +4,8 @@ using MultiTenantPlatform.Application.IServices;
 using System.Net;
 using MultiTenantPlatform.Domain.Repositories;
 using MultiTenantPlatform.Domain.UnitOfWork;
-using MultiTenantPlatform.Shared.DTOs;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

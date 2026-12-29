@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using MultiTenantPlatform.Application.IServices;
-using MultiTenantPlatform.Shared.DTOs;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Application.DTOs;
 
 
 namespace MultiTenantPlatform.API.Controllers

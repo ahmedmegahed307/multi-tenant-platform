@@ -2,8 +2,8 @@
 using SendGrid;
 using SendGrid.Helpers.Mail;
 using Azure;
-using MultiTenantPlatform.Shared.Entities.Email;
 using MultiTenantPlatform.Application.IServices;
+using MultiTenantPlatform.Domain.Models.Common;
 
 namespace MultiTenantPlatform.Application.Services
 {

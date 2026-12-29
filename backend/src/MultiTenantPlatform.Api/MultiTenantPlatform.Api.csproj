@@ -27,7 +27,6 @@
     <ProjectReference Include="..\MultiTenantPlatform.Application\MultiTenantPlatform.Application.csproj" />
     <ProjectReference Include="..\MultiTenantPlatform.Domain\MultiTenantPlatform.Domain.csproj" />
     <ProjectReference Include="..\MultiTenantPlatform.Infrastructure\MultiTenantPlatform.Infrastructure.csproj" />
-    <ProjectReference Include="..\MultiTenantPlatform.Shared\MultiTenantPlatform.Shared.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
+using MultiTenantPlatform.Application.DTOs;
 using MultiTenantPlatform.Application.IServices;
+using MultiTenantPlatform.Domain.Enums;
 using MultiTenantPlatform.Domain.Models.Entities;
 using MultiTenantPlatform.Domain.UnitOfWork;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Enums;
 
 namespace MultiTenantPlatform.Application.Services
 {

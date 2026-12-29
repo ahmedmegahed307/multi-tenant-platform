@@ -6,9 +6,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MultiTenantPlatform.Domain.UnitOfWork;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Enums;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Domain.Enums;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

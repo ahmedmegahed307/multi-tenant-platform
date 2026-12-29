@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using MultiTenantPlatform.Data.Seeds;
 using MultiTenantPlatform.Domain.Models.Entities;
 using MultiTenantPlatform.Infrastructure.Configurations;
+using MultiTenantPlatform.Infrastructure.Seeds;
 
 
 namespace MultiTenantPlatform.Infrastructure

@@ -3,15 +3,14 @@ using Microsoft.IdentityModel.Tokens;
 using MultiTenantPlatform.Application.IServices;
 using System.Security.Claims;
 using System.Text;
-using MultiTenantPlatform.Domain.Repositories;
 using MultiTenantPlatform.Domain.UnitOfWork;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Enums;
-using MultiTenantPlatform.Shared.Helper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using System.IdentityModel.Tokens.Jwt;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Domain.Enums;
+using MultiTenantPlatform.Application.DTOs;
+using MultiTenantPlatform.Application.Security;
 
 namespace MultiTenantPlatform.Application.Services
 {

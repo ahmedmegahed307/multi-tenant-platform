@@ -1,5 +1,4 @@
-﻿using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Enums;
+﻿using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.IServices
 {

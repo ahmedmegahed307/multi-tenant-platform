@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MultiTenantPlatform.Application.DTOs;
 using MultiTenantPlatform.Application.IServices;
 using System.Net;
-using MultiTenantPlatform.Shared.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

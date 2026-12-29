@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MultiTenantPlatform.Shared.Entities.Email;
+using MultiTenantPlatform.Domain.Models.Common;
 
 namespace MultiTenantPlatform.Application.IServices
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using MultiTenantPlatform.Domain.Models.Entities;
 
-namespace MultiTenantPlatform.Data.Seeds
+namespace MultiTenantPlatform.Infrastructure.Seeds
 {
     public class JobActionStatusSeed : IEntityTypeConfiguration<JobActionStatus>
     {

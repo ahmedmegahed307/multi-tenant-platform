@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
+using MultiTenantPlatform.Application.DTOs;
 using MultiTenantPlatform.Domain.Models.Entities;
-using MultiTenantPlatform.Shared.DTOs;
 
 namespace MultiTenantPlatform.Application.IServices
 {

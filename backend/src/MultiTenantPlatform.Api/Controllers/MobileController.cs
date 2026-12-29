@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using System.Security.Claims;
 using MultiTenantPlatform.Application.IServices;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Entities.CurrentUser;
+using MultiTenantPlatform.Domain.Models.Common;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.API.Controllers
 {

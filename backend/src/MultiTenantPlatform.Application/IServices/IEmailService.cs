@@ -1,4 +1,4 @@
-﻿using MultiTenantPlatform.Shared.Entities.Email;
+﻿using MultiTenantPlatform.Domain.Models.Common;
 
 namespace MultiTenantPlatform.Application.IServices
 {

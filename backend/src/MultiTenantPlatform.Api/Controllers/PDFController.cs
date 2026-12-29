@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using MultiTenantPlatform.Application.IServices;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Entities.Email;
+using MultiTenantPlatform.Domain.Models.Common;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.API.Controllers
 {

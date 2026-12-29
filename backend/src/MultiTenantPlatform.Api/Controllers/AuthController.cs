@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Authorization;
 using System.Net;
 using MultiTenantPlatform.Application.IServices;
-using MultiTenantPlatform.Shared.DTOs;
 using System.Security.Claims;
-using MultiTenantPlatform.Shared.Entities.CurrentUser;
+using MultiTenantPlatform.Domain.Models.Common;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.API.Controllers
 {

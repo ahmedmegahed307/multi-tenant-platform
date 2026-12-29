@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
 using MultiTenantPlatform.Domain.Repositories;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Enums;
 using MultiTenantPlatform.Domain.UnitOfWork;
 using Microsoft.AspNetCore.Http;
 using MultiTenantPlatform.Application.IServices;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Domain.Enums;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

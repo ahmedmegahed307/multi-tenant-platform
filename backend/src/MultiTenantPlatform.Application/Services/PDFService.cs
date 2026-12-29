@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MultiTenantPlatform.Domain.Models;
-using MultiTenantPlatform.Shared.DTOs;
-using MultiTenantPlatform.Shared.Entities.Email;
+using MultiTenantPlatform.Domain.Models.Common;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

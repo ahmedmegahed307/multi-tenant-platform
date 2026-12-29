@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MultiTenantPlatform.Domain.Models.Entities;
 
-namespace MultiTenantPlatform.Data.Seeds
+namespace MultiTenantPlatform.Infrastructure.Seeds
 
 
 

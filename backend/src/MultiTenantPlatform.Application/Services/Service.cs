@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 using MultiTenantPlatform.Application.IServices;
 using MultiTenantPlatform.Domain.UnitOfWork;
 using MultiTenantPlatform.Domain.Repositories;
-using MultiTenantPlatform.Shared.DTOs;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

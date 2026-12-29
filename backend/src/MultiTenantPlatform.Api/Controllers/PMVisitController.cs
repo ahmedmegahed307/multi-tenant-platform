@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using MultiTenantPlatform.Application.IServices;
-using MultiTenantPlatform.Shared.DTOs;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.API.Controllers
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using MultiTenantPlatform.Domain.Models.Entities;
 
 
-namespace MultiTenantPlatform.Data.Seeds
+namespace MultiTenantPlatform.Infrastructure.Seeds
 
 {
  

@@ -4,8 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MultiTenantPlatform.Domain.UnitOfWork;
-using MultiTenantPlatform.Shared.DTOs;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

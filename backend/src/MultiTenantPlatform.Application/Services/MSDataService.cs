@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
 using MultiTenantPlatform.Domain.Repositories;
 using MultiTenantPlatform.Domain.UnitOfWork;
-using MultiTenantPlatform.Shared.DTOs;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MultiTenantPlatform.Application.IServices;
 using MultiTenantPlatform.Domain.Models.Entities;
+using MultiTenantPlatform.Application.DTOs;
 
 namespace MultiTenantPlatform.Application.Services
 {

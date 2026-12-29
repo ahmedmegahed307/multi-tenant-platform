@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
+using MultiTenantPlatform.Application.DTOs;
 using Newtonsoft.Json;
 using Serilog;
-using MultiTenantPlatform.Shared.DTOs;
+
 using System;
 using System.Net;
 using System.Threading.Tasks;
