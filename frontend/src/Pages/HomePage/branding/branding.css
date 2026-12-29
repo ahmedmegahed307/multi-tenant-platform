@@ -1,0 +1,48 @@
+.branding-hero-bg {
+  background-color: #ffffff;
+}
+
+.branding-page-hero-bg {
+  background-color: #ffffff;
+}
+
+.branding-dot-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.branding-dot-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #e9e9e9 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 70% at 50% 42%,
+    #000 30%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 70% at 50% 42%,
+    #000 30%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+@keyframes branding-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.branding-typewriter-cursor {
+  animation: branding-blink 1s step-end infinite;
+}
+

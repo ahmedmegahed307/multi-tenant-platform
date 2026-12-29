@@ -1,0 +1,20 @@
+<svg width="81" height="83" viewBox="0 0 81 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle opacity="0.65" cx="39.693" cy="40.5289" r="39.6227" fill="white"/>
+<g opacity="0.99" filter="url(#filter0_d_1_70037)">
+<circle cx="39.6928" cy="40.5268" r="24.0541" fill="white"/>
+</g>
+<path d="M36.2781 31.604C38.4294 30.354 41.0737 30.3759 43.2048 31.6613C45.315 32.9728 46.5975 35.3135 46.5856 37.8315C46.5364 40.333 45.1612 42.6844 43.4422 44.5021C42.4501 45.556 41.3402 46.4879 40.1352 47.2787C40.0111 47.3505 39.8752 47.3985 39.7341 47.4205C39.5983 47.4147 39.4661 47.3746 39.3494 47.3037C37.5097 46.1154 35.8958 44.5985 34.5853 42.8261C33.4886 41.3466 32.8656 39.5591 32.8008 37.7065L32.8057 37.4369C32.8952 35.0186 34.2037 32.8094 36.2781 31.604ZM40.5866 35.6391C39.712 35.2673 38.7037 35.4693 38.0325 36.1507C37.3612 36.832 37.1594 37.8584 37.5213 38.7505C37.8832 39.6427 38.7373 40.2246 39.685 40.2246C40.3058 40.2291 40.9026 39.9804 41.3423 39.534C41.7821 39.0876 42.0283 38.4806 42.0261 37.8482C42.0294 36.8829 41.4611 36.0108 40.5866 35.6391Z" fill="#00ABB6"/>
+<path opacity="0.4" d="M39.6927 50.3736C42.4117 50.3736 44.6159 49.9327 44.6159 49.3889C44.6159 48.8451 42.4117 48.4043 39.6927 48.4043C36.9737 48.4043 34.7695 48.8451 34.7695 49.3889C34.7695 49.9327 36.9737 50.3736 39.6927 50.3736Z" fill="#00ABB6"/>
+<defs>
+<filter id="filter0_d_1_70037" x="2.55931" y="4.76452" width="77.6415" height="77.6415" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1.68766" dy="3.05888"/>
+<feGaussianBlur stdDeviation="7.38351"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.807408 0 0 0 0 0.801892 0 0 0 0 0.870833 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_70037"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_70037" result="shape"/>
+</filter>
+</defs>
+</svg>
