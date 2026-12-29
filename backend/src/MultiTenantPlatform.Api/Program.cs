@@ -23,13 +23,19 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 //Handle reference loop
-builder.Services.AddControllers()
+builder.Services.AddControllers(options =>
+{
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+})
     .AddJsonOptions(options =>
     {
-        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-        options.JsonSerializerOptions.WriteIndented = true;
-        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        options.JsonSerializerOptions.ReferenceHandler =
+            ReferenceHandler.IgnoreCycles;
 
+        options.JsonSerializerOptions.WriteIndented = true;
+
+        options.JsonSerializerOptions.DefaultIgnoreCondition =
+            JsonIgnoreCondition.WhenWritingNull;
     });
 
 builder.Services.AddCors(o =>
@@ -124,6 +130,8 @@ builder.Services.AddAuthorization(options =>
 var dbConnection = builder.Configuration.GetConnectionString("DefaultConnection");
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddHealthChecks();
+builder.Services.Configure<ApiBehaviorOptions>(options => { options.SuppressModelStateInvalidFilter = true; });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -142,10 +150,12 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.UseCustomException();
 app.MapGet("/", () => Results.Ok(new
 {
     Application = "MultiTenantPlatform API",
