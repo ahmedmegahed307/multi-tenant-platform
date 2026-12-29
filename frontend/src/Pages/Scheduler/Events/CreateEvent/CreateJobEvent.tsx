@@ -15,6 +15,7 @@ import useAuthStore from "../../../../store/AuthStore";
 import Swal from "sweetalert2";
 import moment from "moment";
 import RequiredFormLabel from "../../../GeneralComponents/RequiredFormLabel";
+import { EJobStatus } from "../../../../enums/EJobStatus";
 interface Props {
   startDateDefault: any;
   createEventModal: any;
@@ -111,7 +112,7 @@ const CreateJobEvent = ({ createEventModal, startDateDefault }: Props) => {
         job?.jobSubTypeId !== "0" ? parseInt(job.jobSubTypeId) : null,
       description: job.description,
       leadEngineerId: parseInt(job.engineerId),
-      jobStatusId: job.engineerId ? 2 : 1,
+      jobStatusId: job.engineerId ? EJobStatus.ASSIGNED : EJobStatus.OPEN,
       scheduleDateEnd: moment(job.startDate).format("YYYY-MM-DDTHH:mm"),
       estimatedDuration: 120,
       createdByUserId: user?.id,

@@ -41,7 +41,7 @@ const schema = z.object({
       errorMap: () => ({
         message: "Visibility is required",
       }),
-    }
+    },
   ),
   jobSubtypesId: z.array(z.number()).optional(),
   isMandatory: z.boolean().optional(),
@@ -219,11 +219,7 @@ const UpdateMaintenanceSheet = () => {
         <Divider borderColor="gray.300" borderWidth="1px" />
 
         <FieldList
-          msFields={
-            maintenanceSheet.msFields.filter(
-              (a) => a.isActive && a.msFieldTypeId != 8
-            ) ?? []
-          }
+          msFields={maintenanceSheet.msFields.filter((a) => a.isActive) ?? []}
           msId={parseInt(id)}
           updateModal={updateModal}
           deleteModal={deleteModal}

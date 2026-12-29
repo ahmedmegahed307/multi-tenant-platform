@@ -57,21 +57,18 @@ const useCreateJob = (isAttachmentAdded?: boolean, isPendingJob?: boolean) => {
           queryKey: ["scheduler", { companyId: user?.companyId }],
         });
 
-        
-
         // Redirect to the newly created job's URL
         if (isPendingJob) {
           setTimeout(() => {
             toast({
               title: "Success",
-              description:
-              `Your request has been sent. Here is your call number: ${responseData.data.id}`,
+              description: `Your request has been sent. Here is your call number: ${responseData.data.id}`,
               status: "success",
               duration: 5000,
               position: "top",
               isClosable: true,
             });
-            
+
             navigate("/clientPortal/jobs/pending");
           }, 2000);
         } else if (!isAttachmentAdded) {
@@ -93,7 +90,7 @@ const useCreateJob = (isAttachmentAdded?: boolean, isPendingJob?: boolean) => {
           isClosable: true,
         });
       },
-    }
+    },
   );
 };
 

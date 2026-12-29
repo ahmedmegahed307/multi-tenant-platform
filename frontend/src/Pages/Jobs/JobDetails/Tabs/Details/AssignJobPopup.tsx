@@ -138,7 +138,7 @@ const AssignJobPopup = ({ job, assignEngineerModal }: AssignJobsProps) => {
     const jobAction: IJobAction = {
       source: "Admin",
       actionDate: new Date(),
-      comments: `${EJobActionComments.ASSIGNED} to ${
+      comments: `${EJobActionComments.ASSIGNED}  ${
         engineersList?.find((e) => e.id === leadEngineerToSend)?.firstName
       } ${engineersList?.find((e) => e.id === leadEngineerToSend)?.lastName}`,
       jobActionTypeId: EJobActionType.Assigned,

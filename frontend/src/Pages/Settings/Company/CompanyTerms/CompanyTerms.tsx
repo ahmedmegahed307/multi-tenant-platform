@@ -100,7 +100,7 @@ const CompanyTerms = ({ maxLines = 20, company }: CompanyTermsProps) => {
           >
             <option value="2">Small</option>
             <option value="3">Normal</option>
-            <option value="5">Large</option>
+            <option value="3">Large</option>
             <option value="6">Huge</option>
           </Select>
 

@@ -29,7 +29,7 @@ const schema = z.object({
     .min(3, { message: "Last Name must be at least 3 characters" }),
   email: z.string().email({ message: "Invalid email" }),
   phoneNumber: z.string().optional(),
-  role: z.enum(["1", "5"], {
+  role: z.enum(["1", "3"], {
     errorMap: () => ({
       message: "Role is required",
     }),
@@ -149,7 +149,7 @@ const CreateUser = ({ onSubmit }: UserFormProps) => {
                 <RequiredFormLabel label={"Role"} />{" "}
                 <Select {...register("role")} placeholder="Select role">
                   <option value="1">Admin</option>
-                  <option value="5">Engineer</option>
+                  <option value="3">Engineer</option>
                 </Select>
                 {errors.role && (
                   <FormErrorMessage>{errors.role.message}</FormErrorMessage>

@@ -62,16 +62,6 @@ const columns = [
     header: "Role",
     cell: (info) => info.getValue(),
   }),
-  // columnHelper.accessor("userRoleId", {
-  //   header: "Role",
-
-  //   cell: (info) =>
-  //     info.getValue() === 1
-  //       ? "Admin"
-  //       : info.getValue() === 5
-  //       ? "Engineer"
-  //       : "Dispatcher",
-  // }),
 ];
 interface UsersListProps {
   data: IUser[];
@@ -96,7 +86,7 @@ const UsersList = ({
         ...item,
         roleText: item.userRoleId == 1 ? "Admin" : "Engineer",
       })),
-    [data]
+    [data],
   );
   const table = useReactTable({
     data: transformedData || [],
@@ -187,7 +177,7 @@ const UsersList = ({
                     >
                       {flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                     </Flex>
                   </Th>
@@ -218,7 +208,7 @@ const UsersList = ({
                     <Link to={`/globalSettings/userInfo/${row.original.id}`}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </Link>
                   </Td>

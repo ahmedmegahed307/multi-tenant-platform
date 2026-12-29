@@ -48,6 +48,7 @@ import { FaExclamationCircle } from "react-icons/fa";
 import { AddIcon } from "@chakra-ui/icons";
 import CreateClientContact from "./CreateClientContact";
 import LinkedJobs from "./Tabs/LinkedJobs/LinkedJobs";
+import { EJobStatus } from "../../../enums/EJobStatus";
 
 const schema = z.object({
   clientId: z.string().nonempty({ message: "Client is required" }),
@@ -214,7 +215,9 @@ const CreateJobMain = () => {
         leadEngineerId: parseInt(data.leadEngineerId),
         engineerIds: data.engineerIds,
         techComments: data.commentsToTech,
-        jobStatusId: data.leadEngineerId ? 2 : 1,
+        jobStatusId: data.leadEngineerId
+          ? EJobStatus.ASSIGNED
+          : EJobStatus.OPEN,
         scheduleDateEnd: data.scheduleDate,
         estimatedDuration: parseInt(data.estimationDuration),
         createdByUserId: user?.id,

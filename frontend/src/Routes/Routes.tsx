@@ -59,6 +59,7 @@ import ClientContractMain from "../Pages/Settings/ClientContract/ClientContractM
 
 import ClientContractDetails from "../Pages/Settings/ClientContract/ClientContractDetails/ClientContractDetails";
 import PMGeneratorMain from "../Pages/Settings/PMGenerator/PMGeneratorMain";
+import ClientContactsMain from "../Pages/Settings/Clients/ClientInfo/ClientContacts/ClientContactsMain";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -196,6 +197,10 @@ const router = createBrowserRouter([
       {
         path: "/globalSettings/clientContracts",
         element: <ClientContractMain />,
+      },
+      {
+        path: "/globalSettings/clients/:id/contacts",
+        element: <ClientContactsMain />,
       },
       {
         path: "/globalSettings/clientContracts/:id",
