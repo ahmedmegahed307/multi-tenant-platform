@@ -2,10 +2,10 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class Asset : EntityBase, IMustHaveCompany, IActiveEntity
+    public class Asset : EntityBase, IMustHaveTenant, IActiveEntity
     {
         public required string SerialNo { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? ClientId { get; set; }
         public int? AssetModelId { get; set; }
         public int? AssetManufacturerId { get; set; }

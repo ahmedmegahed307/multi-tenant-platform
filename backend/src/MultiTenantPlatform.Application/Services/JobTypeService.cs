@@ -17,18 +17,18 @@ namespace MultiTenantPlatform.Application.Services
             _mapper = mapper;
         }
 
-        public Task<JobType> GetByName(string name, int companyId)
+        public Task<JobType> GetByName(string name, int tenantId)
         {
 
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Name cannot be null or whitespace.", nameof(name));
 
-            if (companyId <= 0)
-                throw new ArgumentOutOfRangeException(nameof(companyId), "CompanyId must be greater than 0.");
+            if (tenantId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(tenantId), "TenantId must be greater than 0.");
 
             try
             {
-                return _unitOfWork.JobTypeRepository.GetByName(name, companyId);
+                return _unitOfWork.JobTypeRepository.GetByName(name, tenantId);
             }
             catch (Exception ex)
             {

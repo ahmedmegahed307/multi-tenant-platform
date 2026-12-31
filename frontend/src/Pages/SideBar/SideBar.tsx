@@ -41,7 +41,7 @@ const SideBar = () => {
   }, [isLargerThan800]);
   const { user } = useAuthStore();
   const navigate = useNavigate();
-  console.log("", user?.company?.logoUrl);
+  console.log("", user?.tenant?.logoUrl);
   return (
     <Box
       borderRight="1px solid"
@@ -62,12 +62,12 @@ const SideBar = () => {
             h="100%"
             direction="column"
             alignItems="center"
-            pt={user?.company?.logoUrl ? 0 : 20}
+            pt={user?.tenant?.logoUrl ? 0 : 20}
           >
-            {user?.company?.logoUrl ? (
+            {user?.tenant?.logoUrl ? (
               <Box mb={5}>
                 <Image
-                  src={user.company.logoUrl}
+                  src={user.tenant.logoUrl}
                   h={20}
                   maxW={{
                     base: "auto",
@@ -80,7 +80,7 @@ const SideBar = () => {
                   objectFit="contain"
                   cursor="pointer"
                   onClick={() => navigate("/dashboard")}
-                  alt="Company Logo"
+                  alt="Tenant Logo"
                 />
               </Box>
             ) : (

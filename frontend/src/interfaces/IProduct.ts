@@ -9,6 +9,6 @@ export interface IProduct extends IEntityBase {
   serialControlled?: boolean;
   categoryId?: number;
   brand?: string;
-  companyId?: number;
+  tenantId?: number;
   quantity?: number;
 }

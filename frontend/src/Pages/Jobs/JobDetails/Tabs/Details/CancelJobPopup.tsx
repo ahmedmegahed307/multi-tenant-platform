@@ -57,7 +57,7 @@ const CancelJobPopup = ({
         cancelReason: cancelReason,
       });
       queryClient.invalidateQueries({
-        queryKey: ["scheduler", { companyId: user?.companyId }],
+        queryKey: ["scheduler", { tenantId: user?.tenantId }],
       });
       cancelReasonModal.onClose();
       const jobAction: IJobAction = {
@@ -73,7 +73,7 @@ const CancelJobPopup = ({
       const notification: INotification = {
         message: `${ENotification.JOBCANCEL} ${externalId}`,
         createdByUserId: user?.id,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       };
       notificationQuery.mutateAsync(notification);
     } catch (error) {

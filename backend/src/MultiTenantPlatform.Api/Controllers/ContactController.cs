@@ -20,9 +20,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllByClientId(int clientId, int companyId)
+        public async Task<IActionResult> GetAllByClientId(int clientId, int tenantId)
         {
-                var data = await _contactService.GetAllByClientId(clientId, companyId);
+                var data = await _contactService.GetAllByClientId(clientId, tenantId);
                 return Execute(new ResponseDataDto
                 {
                     Code = HttpStatusCode.OK,

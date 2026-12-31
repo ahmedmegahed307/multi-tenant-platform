@@ -50,7 +50,7 @@ const ClientAssetsMain = () => {
       description: data.description,
       location: data.location ?? "",
       areaServing: data.areaServing ?? "",
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       clientId: client?.id,
       assetTypeId: parseInt(data.assetTypeId),
       assetModelId: parseInt(data.assetModelId),
@@ -71,7 +71,7 @@ const ClientAssetsMain = () => {
     const updatedAsset: IAsset = {
       id: editAsset?.id,
       serialNo: data.serialNo,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
       clientId: client?.id,
       tagNo: data.tagNo ?? "",
       description: data.description ?? "",

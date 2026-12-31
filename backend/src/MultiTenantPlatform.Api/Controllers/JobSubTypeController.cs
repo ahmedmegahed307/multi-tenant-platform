@@ -23,9 +23,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public override async Task<IActionResult> GetAll(bool? isActive = null, int? companyId = null)
+        public override async Task<IActionResult> GetAll(bool? isActive = null, int? tenantId = null)
         {
-            var data = await _jobSubTypeService.GetAllAsync(isActive, companyId, "JobType");
+            var data = await _jobSubTypeService.GetAllAsync(isActive, tenantId, "JobType");
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,

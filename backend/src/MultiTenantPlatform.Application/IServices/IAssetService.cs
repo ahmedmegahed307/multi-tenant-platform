@@ -5,7 +5,7 @@ namespace MultiTenantPlatform.Application.IServices
 {
     public interface IAssetService : IService<Asset, AssetDto>
     {
-        Task<IEnumerable<AssetDto>> GetAllByClientId(int clientId, int companyId);
+        Task<IEnumerable<AssetDto>> GetAllByClientId(int clientId, int tenantId);
 
     }
 }

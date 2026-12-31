@@ -18,10 +18,10 @@ namespace MultiTenantPlatform.API.Controllers
             _msAssetTypeService = msAssetTypeService;
             _responseService = responseService;
         }
-        public override async Task<IActionResult> GetAll(bool? isActive = null, int? companyId = null)
+        public override async Task<IActionResult> GetAll(bool? isActive = null, int? tenantId = null)
         {
 
-            var data = await _assetTypeService.GetAllAsync(isActive, companyId, "MSAssetTypes");
+            var data = await _assetTypeService.GetAllAsync(isActive, tenantId, "MSAssetTypes");
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,

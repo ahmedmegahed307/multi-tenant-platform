@@ -18,22 +18,20 @@ const useCreateEvent = () => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: ["scheduler", { companyId: user?.companyId }],
+          queryKey: ["scheduler", { tenantId: user?.tenantId }],
         });
 
         toast({
           title: "Success",
-          description:
-            "Event has been Created successfully!",
+          description: "Event has been Created successfully!",
           status: "success",
           duration: 5000,
           position: "top",
           isClosable: true,
         });
-
       },
       onError: (error: any) => {
-       toast({
+        toast({
           title: "Error",
           description: error?.response?.data?.Message || error.message,
           status: "error",
@@ -42,7 +40,7 @@ const useCreateEvent = () => {
           isClosable: true,
         });
       },
-    }
+    },
   );
 };
 

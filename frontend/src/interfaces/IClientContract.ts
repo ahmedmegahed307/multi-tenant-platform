@@ -1,7 +1,7 @@
 import { IEntityBase } from "./IEntityBase";
 
 export interface IClientContract extends IEntityBase {
-  companyId?: number;
+  tenantId?: number;
   clientId: number;
   clientName?: string | null;
   contractRef: string;

@@ -28,7 +28,7 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
 
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.CompanyId)
+            builder.Property(x => x.TenantId)
                 .IsRequired();
 
             builder.Property(x => x.PMLineId)
@@ -78,21 +78,21 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
             // Used by the monthly PPM Generator.
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.PlannedDate
             });
 
-            // PM Line relationship, including company validation.
+            // PM Line relationship, including tenant validation.
             builder.HasOne(x => x.PMLine)
                 .WithMany(x => x.PMVisits)
                 .HasForeignKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.PMLineId
                 })
                 .HasPrincipalKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.Id
                 })
                 .OnDelete(DeleteBehavior.Restrict);

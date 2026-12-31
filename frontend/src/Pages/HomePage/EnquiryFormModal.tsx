@@ -28,7 +28,7 @@ export interface EnquiryFormModalProps {
 
 interface FormState {
   fullName: string;
-  companyName: string;
+  tenantName: string;
   email: string;
   phone: string;
   teamSize: string;
@@ -39,7 +39,7 @@ interface FormState {
 
 const emptyForm: FormState = {
   fullName: "",
-  companyName: "",
+  tenantName: "",
   email: "",
   phone: "",
   teamSize: "",
@@ -72,8 +72,8 @@ export default function EnquiryFormModal({
   const validate = () => {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (!form.fullName.trim()) next.fullName = "Please enter your name.";
-    if (!form.companyName.trim())
-      next.companyName = "Please enter your company name.";
+    if (!form.tenantName.trim())
+      next.tenantName = "Please enter your tenant name.";
     if (!form.email.trim()) next.email = "Please enter your email address.";
     else if (!emailPattern.test(form.email.trim()))
       next.email = "Please enter a valid email address.";
@@ -132,14 +132,14 @@ export default function EnquiryFormModal({
               <FormErrorMessage>{errors.fullName}</FormErrorMessage>
             </FormControl>
 
-            <FormControl isRequired isInvalid={!!errors.companyName}>
-              <FormLabel fontSize="14px">Company</FormLabel>
+            <FormControl isRequired isInvalid={!!errors.tenantName}>
+              <FormLabel fontSize="14px">Tenant</FormLabel>
               <Input
-                value={form.companyName}
-                onChange={(e) => setField("companyName", e.target.value)}
+                value={form.tenantName}
+                onChange={(e) => setField("tenantName", e.target.value)}
                 placeholder="Smith Field Services Ltd"
               />
-              <FormErrorMessage>{errors.companyName}</FormErrorMessage>
+              <FormErrorMessage>{errors.tenantName}</FormErrorMessage>
             </FormControl>
 
             <FormControl isRequired isInvalid={!!errors.email}>

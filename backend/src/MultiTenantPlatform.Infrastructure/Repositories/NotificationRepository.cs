@@ -12,10 +12,10 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         {
         }
 
-        public async Task<IEnumerable<Notification>> GetAllAsync(int? companyId = null, bool? seen = false)
+        public async Task<IEnumerable<Notification>> GetAllAsync(int? tenantId = null, bool? seen = false)
         {
             var notifications = await AppDbContext!.Notifications
-                .Where(a => a.CompanyId == companyId && a.IsDeleted == false
+                .Where(a => a.TenantId == tenantId && a.IsDeleted == false
                     && (a.Seen.HasValue && a.Seen == seen || !a.Seen.HasValue && seen == false))
                 .Include(a => a.CreatedByUser)
                 .ToListAsync();

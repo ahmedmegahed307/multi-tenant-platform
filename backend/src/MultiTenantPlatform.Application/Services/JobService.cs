@@ -42,15 +42,15 @@ namespace MultiTenantPlatform.Application.Services
 
         public async Task<Job> AddAsync(JobDto jobDto)
         {
-            var allJobsForCurrentCompany = await _unitOfWork.JobRepository.Where(j => j.CompanyId == jobDto.CompanyId);
-            jobDto.ExternalId = allJobsForCurrentCompany.Count() + 1;
+            var allJobsForCurrentTenant = await _unitOfWork.JobRepository.Where(j => j.TenantId == jobDto.TenantId);
+            jobDto.ExternalId = allJobsForCurrentTenant.Count() + 1;
             var externalIds = jobDto.LinkedJobExternalIds?
                 .Distinct()
                 .ToList() ?? new List<int>();
 
             var linkedJobs = (await _unitOfWork.JobRepository.Where(
                 j => externalIds.Contains(j.ExternalId ?? 0) &&
-                     j.CompanyId == jobDto.CompanyId
+                     j.TenantId == jobDto.TenantId
             )).ToList();
 
             var invalidIds = externalIds
@@ -70,8 +70,8 @@ namespace MultiTenantPlatform.Application.Services
                 .ToList();
             var job = _mapper.Map<Job>(jobDto);
             job.JobIssues = null;
-            job.Company = null;
-            job.CompanyId = jobDto.CompanyId;
+            job.Tenant = null;
+            job.TenantId = jobDto.TenantId;
             var createdJob = await _unitOfWork.JobRepository.AddAsync(job);
             await _unitOfWork.CommitAsync();
             var jobSubType = createdJob?.JobSubTypeId != null ? await _unitOfWork.JobSubTypeRepository.GetByIdAsync((int)createdJob?.JobSubTypeId) : null;
@@ -167,7 +167,7 @@ namespace MultiTenantPlatform.Application.Services
                     var closingDelay = (await _unitOfWork
                         .JobClosingDelayRepository.Where(
                             x => x.Id == jobDto.JobClosingDelayId.Value &&
-                                 x.CompanyId == jobDB.CompanyId &&
+                                 x.TenantId == jobDB.TenantId &&
                                  x.IsActive
                         )).FirstOrDefault();
 
@@ -195,7 +195,7 @@ namespace MultiTenantPlatform.Application.Services
                     .ToList();
 
                 var linkedJobs = (await _unitOfWork.JobRepository.Where(
-                    j => j.CompanyId == jobDB.CompanyId &&
+                    j => j.TenantId == jobDB.TenantId &&
                          j.ExternalId.HasValue &&
                          externalIds.Contains(j.ExternalId.Value)
                 )).ToList();
@@ -506,7 +506,7 @@ namespace MultiTenantPlatform.Application.Services
                             {
                                 newIssue.JobIssueAssets.Add(new JobIssueAsset
                                 {
-                                    CompanyId = job.CompanyId,
+                                    TenantId = job.TenantId,
                                     AssetId = assetId,
                                     IsActive = true,
                                     IsDeleted = false
@@ -637,16 +637,16 @@ namespace MultiTenantPlatform.Application.Services
             return job;
         }
 
-        public async Task<(int, IReadOnlyList<JobDto>)> GetAllJobsPagedAsync(bool isActive, int companyId, string keyword, string statusIds, int page, int size)
+        public async Task<(int, IReadOnlyList<JobDto>)> GetAllJobsPagedAsync(bool isActive, int tenantId, string keyword, string statusIds, int page, int size)
         {
-            var jobs = await _repository.GetAllJobPagedAsync(isActive, companyId, keyword, statusIds, page, size);
+            var jobs = await _repository.GetAllJobPagedAsync(isActive, tenantId, keyword, statusIds, page, size);
 
             return (jobs.Item1, _mapper.Map<IReadOnlyList<JobDto>>(jobs.Item2));
         }
 
-        public async Task<IReadOnlyList<JobDto>> GetAllJobsAsync(bool isActive, int companyId, string keyword, string statusIds)
+        public async Task<IReadOnlyList<JobDto>> GetAllJobsAsync(bool isActive, int tenantId, string keyword, string statusIds)
         {
-            var jobs = await _repository.GetAllJobAsync(isActive, companyId, keyword, statusIds);
+            var jobs = await _repository.GetAllJobAsync(isActive, tenantId, keyword, statusIds);
 
             return _mapper.Map<IReadOnlyList<JobDto>>(jobs);
         }
@@ -659,9 +659,9 @@ namespace MultiTenantPlatform.Application.Services
         }
 
 
-        public async Task<Dictionary<JobStatusEnum, int>> GetJobCountsByStatusAsync(int companyId)
+        public async Task<Dictionary<JobStatusEnum, int>> GetJobCountsByStatusAsync(int tenantId)
         {
-            var jobCounts = await _unitOfWork.JobRepository.GetJobCountsByStatusAsync(companyId);
+            var jobCounts = await _unitOfWork.JobRepository.GetJobCountsByStatusAsync(tenantId);
             return jobCounts.ToDictionary(j => (JobStatusEnum)j.Key, j => j.Value);
         }
 
@@ -720,13 +720,13 @@ namespace MultiTenantPlatform.Application.Services
 
 
 
-        public async Task<JobDto> GetDetails(int jobId, int? companyId)
+        public async Task<JobDto> GetDetails(int jobId, int? tenantId)
         {
-            var job = await _unitOfWork.JobRepository.GetDetails(jobId, companyId);
+            var job = await _unitOfWork.JobRepository.GetDetails(jobId, tenantId);
             // All directly and indirectly connected jobs
             var linkedJobs = await GetAllLinkedJobsAsync(
                 job.Id,
-                job.CompanyId
+                job.TenantId
             );
 
             // Keep the original direct links separately
@@ -739,7 +739,7 @@ namespace MultiTenantPlatform.Application.Services
             var jobDto = new JobDto
             {
                 Id = job.Id,
-                CompanyId = job.CompanyId,
+                TenantId = job.TenantId,
                 ExternalId = job.ExternalId,
                 ScheduleDateEnd = job.ScheduleDateEnd,
                 TechComments = job.TechComments,
@@ -783,7 +783,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     Id = job.JobClosingDelay.Id,
                     Reason = job.JobClosingDelay.Reason,
-                    CompanyId = job.JobClosingDelay.CompanyId,
+                    TenantId = job.JobClosingDelay.TenantId,
                     IsActive = job.JobClosingDelay.IsActive
                 },
 
@@ -798,7 +798,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 Id = job.Id,
                 ExternalId = job.ExternalId,
-                CompanyId = job.CompanyId,
+                TenantId = job.TenantId,
                 EngineerSignature = job?.EngineerSignature,
                 EngineerNameOnSignature = job?.EngineerNameOnSignature,
                 ClientSignature = job?.ClientSignature,
@@ -830,8 +830,8 @@ namespace MultiTenantPlatform.Application.Services
             {
                 Id = job.Id,
                 ExternalId = job.ExternalId,
-                CompanyId = job.CompanyId,
-                CompanyTermsAndConditions = job.Company.TermsAndConditions,
+                TenantId = job.TenantId,
+                TenantTermsAndConditions = job.Tenant.TermsAndConditions,
                 Client = new ClientDto
                 {
                     Id = job.Client.Id,
@@ -869,20 +869,20 @@ namespace MultiTenantPlatform.Application.Services
         {
             var currentUser = _currentUserService.GetCurrentUser();
 
-            if (currentUser.CompanyId == null)
+            if (currentUser.TenantId == null)
                 throw new UnauthorizedAccessException(
-                    "Current user is not associated with a company.");
+                    "Current user is not associated with a tenant.");
 
-            int companyId = currentUser.CompanyId.Value;
+            int tenantId = currentUser.TenantId.Value;
 
             take = Math.Clamp(take, 1, 50);
 
             // 1. Get unfinished jobs
-            var jobs = await _repository.GetSLAMonitorCandidatesAsync(companyId);
+            var jobs = await _repository.GetSLAMonitorCandidatesAsync(tenantId);
 
-            // 2. Get company SLA settings
+            // 2. Get tenant SLA settings
             var slas = await _unitOfWork.SLARepository.Where(s =>
-                s.CompanyId == companyId &&
+                s.TenantId == tenantId &&
                 s.IsActive &&
                 !s.IsDeleted &&
                 s.CompletionTimeTarget.HasValue &&
@@ -957,10 +957,10 @@ namespace MultiTenantPlatform.Application.Services
             var result = new JobImportResultDto();
 
             var currentUser = _currentUserService.GetCurrentUser();
-            if (currentUser.CompanyId == null)
-                throw new InvalidOperationException("Current user is not associated with a company.");
+            if (currentUser.TenantId == null)
+                throw new InvalidOperationException("Current user is not associated with a tenant.");
 
-            var companyId = currentUser.CompanyId.Value;
+            var tenantId = currentUser.TenantId.Value;
 
             using var workbook = new XLWorkbook(stream);
             var worksheet = workbook.Worksheet(1);
@@ -971,7 +971,7 @@ namespace MultiTenantPlatform.Application.Services
             // 1. Load parents and existing sites. Sites are Client records.
             // ------------------------------------------------------------
             var allClients = (await _unitOfWork.ClientRepository
-                .GetAllAsync(companyId: companyId)).ToList();
+                .GetAllAsync(tenantId: tenantId)).ToList();
 
             var parents = allClients
                 .Where(c => c.ParentClientId == null)
@@ -1038,7 +1038,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     Name = siteName,
                     ParentClientId = parent.Id,
-                    CompanyId = companyId,
+                    TenantId = tenantId,
                     // Code intentionally left null: the Excel has no site code.
                     AddressLine1 = row.Cell(9).GetString().Trim(),
                     AddressLine2 = row.Cell(10).GetString().Trim(),
@@ -1067,7 +1067,7 @@ namespace MultiTenantPlatform.Application.Services
             //    exactly the same name as each Excel job type.
             // ------------------------------------------------------------
             var jobTypes = (await _unitOfWork.JobTypeRepository
-                .GetAllAsync(companyId: companyId)).ToList();
+                .GetAllAsync(tenantId: tenantId)).ToList();
 
             var jobTypesByName = jobTypes
                 .Where(t => !string.IsNullOrWhiteSpace(t.Name))
@@ -1089,7 +1089,7 @@ namespace MultiTenantPlatform.Application.Services
                 var jobType = new JobType
                 {
                     Name = typeName,
-                    CompanyId = companyId,
+                    TenantId = tenantId,
                     IsActive = true,
                     IsDeleted = false,
                     CreatedAt = DateTimeOffset.UtcNow
@@ -1105,7 +1105,7 @@ namespace MultiTenantPlatform.Application.Services
                 await _unitOfWork.CommitAsync();
 
             var jobSubTypes = (await _unitOfWork.JobSubTypeRepository
-                .GetAllAsync(companyId: companyId)).ToList();
+                .GetAllAsync(tenantId: tenantId)).ToList();
 
             // Keyed by Excel JobType name because one matching subtype is
             // required per JobType for this import.
@@ -1127,7 +1127,7 @@ namespace MultiTenantPlatform.Application.Services
                     {
                         Name = typeName,
                         JobTypeId = jobType.Id,
-                        CompanyId = companyId,
+                        TenantId = tenantId,
                         IsActive = true,
                         IsDeleted = false,
                         CreatedAt = DateTimeOffset.UtcNow
@@ -1147,7 +1147,7 @@ namespace MultiTenantPlatform.Application.Services
             // 4. PHASE THREE: Resolve or create engineers, as before.
             // ------------------------------------------------------------
             var engineers = (await _unitOfWork.UserRepository
-                .GetAllAsync(companyId: companyId))
+                .GetAllAsync(tenantId: tenantId))
                 .Where(u => u.UserRoleId == (int)UserRoleEnum.Engineer)
                 .ToList();
 
@@ -1168,7 +1168,7 @@ namespace MultiTenantPlatform.Application.Services
                 var nameParts = engineerName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 var engineer = new User
                 {
-                    CompanyId = companyId,
+                    TenantId = tenantId,
                     FirstName = nameParts.FirstOrDefault() ?? engineerName,
                     LastName = nameParts.Length > 1
                         ? string.Join(" ", nameParts.Skip(1))
@@ -1198,7 +1198,7 @@ namespace MultiTenantPlatform.Application.Services
             //    a SINGLE CommitAsync per row (one EF SaveChanges transaction).
             // ------------------------------------------------------------
             var existingJobs = (await _unitOfWork.JobRepository
-                .GetAllAsync(companyId: companyId)).ToList();
+                .GetAllAsync(tenantId: tenantId)).ToList();
 
             var nextExternalId = existingJobs
                 .Where(j => j.ExternalId.HasValue)
@@ -1270,7 +1270,7 @@ namespace MultiTenantPlatform.Application.Services
 
                     var job = new Job
                     {
-                        CompanyId = companyId,
+                        TenantId = tenantId,
                         ExternalId = nextExternalId,
                         ClientId = targetClient.Id, // site Id if site name was present
                         JobStatusId = engineer != null
@@ -1472,7 +1472,7 @@ namespace MultiTenantPlatform.Application.Services
         {
             List<JobDto> generatedJobs = new List<JobDto>();
 
-            var companies = await _unitOfWork.CompanyRepository.GetAllAsync();
+            var companies = await _unitOfWork.TenantRepository.GetAllAsync();
             List<int> jobPriorities = new List<int> { 1, 2, 3 };
             List<int> jobStatuses = new List<int> { 1, 2 };
             List<string> jobIssuePriorities = new List<string> { "Low", "Medium", "High" };
@@ -1519,9 +1519,9 @@ namespace MultiTenantPlatform.Application.Services
             };
             List<int> estimationDurations = new List<int> { 0, 60, 120 };
 
-            foreach (var company in companies)
+            foreach (var tenant in companies)
             {
-                var clients = await _unitOfWork.ClientRepository.GetAllAsync(isActive: true, companyId: company.Id);
+                var clients = await _unitOfWork.ClientRepository.GetAllAsync(isActive: true, tenantId: tenant.Id);
                 int jobsPerSite = clients.Count() < 10 ? 4 : 1;
 
 
@@ -1529,14 +1529,14 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     if (clients.Any())
                     {
-                        var jobSubTypes = await _unitOfWork.JobSubTypeRepository.GetAllAsync(companyId: company.Id);
-                        var contacts = await _unitOfWork.ContactRepository.GetAllAsync(companyId: company.Id);
-                        var products = await _unitOfWork.ProductRepository.GetAllAsync(companyId: company.Id);
-                        var engineers = await _unitOfWork.UserRepository.GetEngineers(true, company.Id);
+                        var jobSubTypes = await _unitOfWork.JobSubTypeRepository.GetAllAsync(tenantId: tenant.Id);
+                        var contacts = await _unitOfWork.ContactRepository.GetAllAsync(tenantId: tenant.Id);
+                        var products = await _unitOfWork.ProductRepository.GetAllAsync(tenantId: tenant.Id);
+                        var engineers = await _unitOfWork.UserRepository.GetEngineers(true, tenant.Id);
 
                         foreach (var client in clients)
                         {
-                            var assets = await _unitOfWork.AssetRepository.GetAllByClientId(client.Id, company.Id);
+                            var assets = await _unitOfWork.AssetRepository.GetAllByClientId(client.Id, tenant.Id);
 
                             int tempContactId = 0;
                             int tempJobStatusId = 1;
@@ -1626,7 +1626,7 @@ namespace MultiTenantPlatform.Application.Services
                             var newJob = new JobDto
                             {
                                 IsActive = true,
-                                CompanyId = company.Id,
+                                TenantId = tenant.Id,
                                 ClientId = (int)client.Id,
                                 ContactId = tempContactId,
                                 CreatedByUserId = 2,
@@ -1654,29 +1654,29 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task<List<LinkedJobDto>> GetAllLinkedJobsAsync(
             int jobId,
-            int companyId)
+            int tenantId)
         {
-            // Get all jobs belonging to the same company
-            var companyJobs = (await _unitOfWork.JobRepository.Where(
-                j => j.CompanyId == companyId
+            // Get all jobs belonging to the same tenant
+            var tenantJobs = (await _unitOfWork.JobRepository.Where(
+                j => j.TenantId == tenantId
             )).ToList();
 
-            var jobsById = companyJobs.ToDictionary(j => j.Id);
+            var jobsById = tenantJobs.ToDictionary(j => j.Id);
 
             if (!jobsById.ContainsKey(jobId))
                 return new List<LinkedJobDto>();
 
             // Build a graph of job relationships
-            var graph = companyJobs.ToDictionary(
+            var graph = tenantJobs.ToDictionary(
                 j => j.Id,
                 j => new HashSet<int>()
             );
 
-            foreach (var job in companyJobs)
+            foreach (var job in tenantJobs)
             {
                 foreach (var linkedId in job.LinkedJobIds ?? new List<int>())
                 {
-                    // Ignore self-links and invalid/cross-company links
+                    // Ignore self-links and invalid/cross-tenant links
                     if (linkedId == job.Id || !jobsById.ContainsKey(linkedId))
                         continue;
 

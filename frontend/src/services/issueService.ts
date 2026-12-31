@@ -5,8 +5,8 @@ import Api from "./api-fetch";
 const issueApi = new Api<any>("/JobIssue");
 
 export const getAllIssues = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const response = await issueApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const response = await issueApi.getAll(isActive, tenantId);
   return response.data;
 };
 

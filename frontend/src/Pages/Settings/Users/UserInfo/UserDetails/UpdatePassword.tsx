@@ -20,9 +20,7 @@ interface props {
 }
 
 const schema = z.object({
-  currentPassword: z
-    .string()
-    .min(1, "Current Password is required"),
+  currentPassword: z.string().min(1, "Current Password is required"),
   newPassword: z
     .string()
     .min(5, "Password is required and must be at least 5 characters"),
@@ -52,7 +50,7 @@ const UpdatePassword = ({ user }: props) => {
           user.email,
           data.currentPassword,
           data.newPassword,
-          user.companyId
+          user.tenantId,
         );
         reset();
 

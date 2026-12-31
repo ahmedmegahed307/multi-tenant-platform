@@ -4,7 +4,7 @@ export interface IAssetType extends IEntityBase {
   code?: string;
   name?: string;
   description?: string;
-  companyId?: number;
+  tenantId?: number;
   maintenanceSheetsId?: number[];
   isMSIncluded?: boolean;
 }

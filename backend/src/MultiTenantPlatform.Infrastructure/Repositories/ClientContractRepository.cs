@@ -17,7 +17,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         }
 
         public async Task<List<ClientContract>> GetContractsAsync(
-            int companyId,
+            int tenantId,
             int? clientId = null,
             bool? isActive = null)
         {
@@ -26,8 +26,8 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .AsNoTracking()
                 .Include(x => x.Client)
                 .Where(x =>
-                    x.CompanyId == companyId &&
-                    x.Client.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
+                    x.Client.TenantId == tenantId &&
                     !x.IsDeleted);
 
             if (clientId.HasValue)
@@ -49,7 +49,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<ClientContract?> GetContractAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<ClientContract>()
                 .IgnoreQueryFilters()
@@ -57,20 +57,20 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .Include(x => x.Client)
                 .FirstOrDefaultAsync(x =>
                     x.Id == id &&
-                    x.CompanyId == companyId &&
-                    x.Client.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
+                    x.Client.TenantId == tenantId &&
                     !x.IsDeleted);
         }
 
         public async Task<bool> ContractRefExistsAsync(
-            int companyId,
+            int tenantId,
             string contractRef,
             int? excludeContractId = null)
         {
             var query = _context.Set<ClientContract>()
                 .IgnoreQueryFilters()
                 .Where(x =>
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.ContractRef == contractRef);
 
             if (excludeContractId.HasValue)
@@ -84,13 +84,13 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<bool> HasPMLinesAsync(
             int clientContractId,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<PMLine>()
                 .IgnoreQueryFilters()
                 .AnyAsync(x =>
                     x.ClientContractId == clientContractId &&
-                    x.CompanyId == companyId);
+                    x.TenantId == tenantId);
         }
     }
 }

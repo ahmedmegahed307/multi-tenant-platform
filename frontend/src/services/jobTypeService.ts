@@ -7,9 +7,9 @@ const JobTypeApi = new Api<any>("/JobType");
 // Fetch all JobTypes
 
 export const getAllJobTypes = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const getAll = new Api<any>("/JobType/GetAllWithSubTypes");
-  const JobTypes = await getAll.getAll(isActive, companyId);
+  const JobTypes = await getAll.getAll(isActive, tenantId);
   return JobTypes.data;
 };
 
@@ -21,7 +21,7 @@ export const updateJobType = async (JobTypeId: number, updatedData: any) => {
 
 // Delete a JobType
 export const deleteJobType = async (
-  JobTypeId: number
+  JobTypeId: number,
 ): Promise<ResponseData> => {
   const responseData = await JobTypeApi.delete(JobTypeId);
   return responseData;

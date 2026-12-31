@@ -7,7 +7,7 @@ const useJobType = (enabled?: boolean) => {
   const { user } = useAuthStore();
 
   return useQuery<IJobType[], Error>({
-    queryKey: ["jobtypeList", { isActive: true, companyId: user?.companyId }],
+    queryKey: ["jobtypeList", { isActive: true, tenantId: user?.tenantId }],
     queryFn: getAllJobTypes,
     enabled: enabled ? enabled : true,
   });

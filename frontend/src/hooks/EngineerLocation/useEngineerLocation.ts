@@ -5,13 +5,13 @@ import useAuthStore from "../../store/AuthStore";
 
 export const useGetLatestEngineerLocationsToday = () => {
   const { user } = useAuthStore();
-  const companyId = user.companyId;
+  const tenantId = user.tenantId;
 
   return useQuery<IEngineerLocation[], Error>(
-    ["engineerLocationsToday", { companyId }],
-    () => getLatestEngineerLocationsToday(companyId),
+    ["engineerLocationsToday", { tenantId }],
+    () => getLatestEngineerLocationsToday(tenantId),
     {
-      enabled: companyId > 0,
+      enabled: tenantId > 0,
 
       refetchInterval: 30000,
     },

@@ -40,25 +40,25 @@ namespace MultiTenantPlatform.Application.Services
 
 
 
-        public async Task<Client> GetByName(string name, int companyId)
+        public async Task<Client> GetByName(string name, int tenantId)
         {
             if (string.IsNullOrEmpty(name))
             {
                 throw new ArgumentException("Client name cannot be null or empty.", nameof(name));
             }
 
-            if (companyId <= 0)
+            if (tenantId <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(companyId), "CompanyId must be greater than 0.");
+                throw new ArgumentOutOfRangeException(nameof(tenantId), "TenantId must be greater than 0.");
             }
 
-            return await _unitOfWork.ClientRepository.GetByName(name, companyId);
+            return await _unitOfWork.ClientRepository.GetByName(name, tenantId);
         }
 
         public async Task<ClientImportResultDto> ImportClientsAsync(Stream stream)
         {
             var result = new ClientImportResultDto();
-            var currentUserCompanyId = _currentUserService.GetCurrentUser().CompanyId;
+            var currentUserTenantId = _currentUserService.GetCurrentUser().TenantId;
 
             using var workbook = new XLWorkbook(stream);
 
@@ -75,7 +75,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     var importDto = new ClientImportDto
                     {
-                        CompanyId = currentUserCompanyId.Value,
+                        TenantId = currentUserTenantId.Value,
                         Code = row.Cell(1).GetString().Trim(),
                         Name = row.Cell(2).GetString().Trim(),
                         AddressLine1 = row.Cell(3).GetString().Trim(),

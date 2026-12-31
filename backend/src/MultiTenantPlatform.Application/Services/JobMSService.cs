@@ -36,13 +36,13 @@ namespace MultiTenantPlatform.Application.Services
 
         public async Task RemoveUnusedAssetSheetsAsync(
     int jobId,
-    int companyId)
+    int tenantId)
         {
             var job = await _unitOfWork.JobRepository
                 .GetByIdAsync(
                     jobId,
                     "JobIssues.JobIssueAssets",
-                    companyId);
+                    tenantId);
 
             if (job == null || job.IsDeleted)
             {
@@ -60,7 +60,7 @@ namespace MultiTenantPlatform.Application.Services
             // Get only asset-specific maintenance sheets.
             var assetSheets = await _unitOfWork.JobMSRepsitory.Where(
                 x => x.JobId == jobId
-                  && x.CompanyId == companyId
+                  && x.TenantId == tenantId
                   && x.AssetId != null
                   && x.IsActive
                   && !x.IsDeleted,
@@ -143,7 +143,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 var msJob = new JobMS
                 {
-                    CompanyId = createdJob.CompanyId,
+                    TenantId = createdJob.TenantId,
                     JobId = createdJob.Id,
                     MaintenanceSheetId = ms.Id,
                     AssetId = assetId,

@@ -48,18 +48,18 @@ namespace MultiTenantPlatform.Application.Services
             int year,
             int month)
         {
-            var user = GetCurrentCompanyUser();
+            var user = GetCurrentTenantUser();
 
             var period = GetPeriod(year, month);
 
             await PreparePlanningPeriodAsync(
-                user.CompanyId,
+                user.TenantId,
                 user.UserId,
                 period.EndExclusive.AddDays(-1));
 
             var visits = await _unitOfWork.PMVisitRepository
                 .GetVisitsByPeriodAsync(
-                    user.CompanyId,
+                    user.TenantId,
                     period.Start,
                     period.EndExclusive);
 
@@ -69,12 +69,12 @@ namespace MultiTenantPlatform.Application.Services
             {
                 var item = CreateHistoryItem(
                     visit,
-                    user.CompanyId,
+                    user.TenantId,
                     user.UserId);
 
                 var eligibility = CheckEligibility(
                     visit,
-                    user.CompanyId);
+                    user.TenantId);
 
                 item.Outcome = eligibility.Outcome;
                 item.Message = eligibility.Message;
@@ -100,20 +100,20 @@ namespace MultiTenantPlatform.Application.Services
             int year,
             int month)
         {
-            var user = GetCurrentCompanyUser();
+            var user = GetCurrentTenantUser();
 
             var period = GetPeriod(year, month);
 
             // Recalculate and retrieve the latest data.
             // Never trust an earlier frontend preview.
             await PreparePlanningPeriodAsync(
-                user.CompanyId,
+                user.TenantId,
                 user.UserId,
                 period.EndExclusive.AddDays(-1));
 
             var visits = await _unitOfWork.PMVisitRepository
                 .GetVisitsByPeriodAsync(
-                    user.CompanyId,
+                    user.TenantId,
                     period.Start,
                     period.EndExclusive);
 
@@ -122,7 +122,7 @@ namespace MultiTenantPlatform.Application.Services
                 year,
                 month,
                 false,
-                user.CompanyId,
+                user.TenantId,
                 user.UserId);
         }
 
@@ -133,12 +133,12 @@ namespace MultiTenantPlatform.Application.Services
         public async Task<PMGenerationRunDto> GenerateVisitAsync(
             int pmVisitId)
         {
-            var user = GetCurrentCompanyUser();
+            var user = GetCurrentTenantUser();
 
             var visit = await _unitOfWork.PMVisitRepository
                 .GetVisitAsync(
                     pmVisitId,
-                    user.CompanyId);
+                    user.TenantId);
 
             if (visit == null)
             {
@@ -151,7 +151,7 @@ namespace MultiTenantPlatform.Application.Services
                 visit.PlannedDate.Year,
                 visit.PlannedDate.Month,
                 true,
-                user.CompanyId,
+                user.TenantId,
                 user.UserId);
         }
 
@@ -164,7 +164,7 @@ namespace MultiTenantPlatform.Application.Services
             int year,
             int month,
             bool isSingleVisit,
-            int companyId,
+            int tenantId,
             int userId)
         {
             // Save the run and its pending items first.
@@ -173,7 +173,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     var generationRun = new PMGenerationRun
                     {
-                        CompanyId = companyId,
+                        TenantId = tenantId,
                         Year = year,
                         Month = month,
                         IsSingleVisit = isSingleVisit,
@@ -193,7 +193,7 @@ namespace MultiTenantPlatform.Application.Services
                     {
                         var item = CreateHistoryItem(
                             visit,
-                            companyId,
+                            tenantId,
                             userId);
 
                         item.PMGenerationRun = generationRun;
@@ -220,7 +220,7 @@ namespace MultiTenantPlatform.Application.Services
                         itemId,
                         year,
                         month,
-                        companyId,
+                        tenantId,
                         userId);
                 }
                 catch (Exception ex)
@@ -234,12 +234,12 @@ namespace MultiTenantPlatform.Application.Services
                     await RecordFailureAsync(
                         run.Id,
                         itemId,
-                        companyId,
+                        tenantId,
                         ex);
                 }
             }
 
-            await FinalizeRunAsync(run.Id, companyId);
+            await FinalizeRunAsync(run.Id, tenantId);
 
             return await GetHistoryByIdAsync(run.Id);
         }
@@ -253,7 +253,7 @@ namespace MultiTenantPlatform.Application.Services
             int itemId,
             int year,
             int month,
-            int companyId,
+            int tenantId,
             int userId)
         {
             await _unitOfWork.ExecutePPMTransactionAsync(
@@ -261,7 +261,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     var item = await _unitOfWork
                         .PMGenerationRunRepository
-                        .GetItemAsync(runId, itemId, companyId);
+                        .GetItemAsync(runId, itemId, tenantId);
 
                     if (item == null)
                     {
@@ -279,7 +279,7 @@ namespace MultiTenantPlatform.Application.Services
                         .PMVisitRepository
                         .GetGeneratedJobAsync(
                             item.PMVisitId,
-                            companyId);
+                            tenantId);
 
                     if (existingJob != null)
                     {
@@ -294,7 +294,7 @@ namespace MultiTenantPlatform.Application.Services
 
                     var visit = await _unitOfWork
                         .PMVisitRepository
-                        .GetVisitAsync(item.PMVisitId, companyId);
+                        .GetVisitAsync(item.PMVisitId, tenantId);
 
                     if (visit == null)
                     {
@@ -317,7 +317,7 @@ namespace MultiTenantPlatform.Application.Services
 
                     var eligibility = CheckEligibility(
                         visit,
-                        companyId);
+                        tenantId);
 
                     if (eligibility.Outcome != "Ready")
                     {
@@ -338,17 +338,17 @@ namespace MultiTenantPlatform.Application.Services
 
                     var jobSubType = await ValidateJobSubTypeAsync(
                         line.JobSubTypeId,
-                        companyId);
+                        tenantId);
 
                     var assetIds = await GetValidatedAssetIdsAsync(
                         line,
                         contract.ClientId,
-                        companyId);
+                        tenantId);
 
                     var expectedSheets = await GetExpectedSheetsAsync(
                         assetIds,
                         jobSubType.Id,
-                        companyId);
+                        tenantId);
 
                     var jobDescription = line.Description;
 
@@ -363,7 +363,7 @@ namespace MultiTenantPlatform.Application.Services
                     // Prepare the normal JobDto.
                     var jobDto = new JobDto
                     {
-                        CompanyId = companyId,
+                        TenantId = tenantId,
                         ClientId = contract.ClientId,
 
                         JobTypeId = jobSubType.JobTypeId,
@@ -431,7 +431,7 @@ namespace MultiTenantPlatform.Application.Services
                     // created the expected issue, assets and sheets.
                     await ValidateGeneratedJobAsync(
                         job.Id,
-                        companyId,
+                        tenantId,
                         assetIds,
                         expectedSheets);
 
@@ -472,11 +472,11 @@ namespace MultiTenantPlatform.Application.Services
         private static (string Outcome, string? Message)
             CheckEligibility(
                 PMVisit visit,
-                int companyId)
+                int tenantId)
         {
-            if (visit.CompanyId != companyId)
+            if (visit.TenantId != tenantId)
             {
-                return ("Skipped", "Invalid company.");
+                return ("Skipped", "Invalid tenant.");
             }
 
             if (visit.Job != null)
@@ -501,7 +501,7 @@ namespace MultiTenantPlatform.Application.Services
             var line = visit.PMLine;
 
             if (line == null ||
-                line.CompanyId != companyId ||
+                line.TenantId != tenantId ||
                 line.IsDeleted ||
                 !line.IsActive)
             {
@@ -513,7 +513,7 @@ namespace MultiTenantPlatform.Application.Services
             var contract = line.ClientContract;
 
             if (contract == null ||
-                contract.CompanyId != companyId ||
+                contract.TenantId != tenantId ||
                 contract.IsDeleted ||
                 !contract.IsActive)
             {
@@ -523,7 +523,7 @@ namespace MultiTenantPlatform.Application.Services
             }
 
             if (contract.Client == null ||
-                contract.Client.CompanyId != companyId ||
+                contract.Client.TenantId != tenantId ||
                 contract.Client.IsDeleted ||
                 !contract.Client.IsActive)
             {
@@ -552,13 +552,13 @@ namespace MultiTenantPlatform.Application.Services
         // ==========================================
 
         private async Task PreparePlanningPeriodAsync(
-            int companyId,
+            int tenantId,
             int userId,
             DateOnly throughDate)
         {
             var lineIds = await _unitOfWork.PMLineRepository
                 .GetPlanningLineIdsAsync(
-                    companyId,
+                    tenantId,
                     throughDate);
 
             foreach (var lineId in lineIds)
@@ -567,7 +567,7 @@ namespace MultiTenantPlatform.Application.Services
                     async () =>
                     {
                         var line = await _unitOfWork.PMLineRepository
-                            .GetLineAsync(lineId, companyId);
+                            .GetLineAsync(lineId, tenantId);
 
                         if (line == null || !line.IsActive)
                         {
@@ -578,7 +578,7 @@ namespace MultiTenantPlatform.Application.Services
                             .ClientContractRepository
                             .GetContractAsync(
                                 line.ClientContractId,
-                                companyId);
+                                tenantId);
 
                         if (contract == null ||
                             !contract.IsActive ||
@@ -593,7 +593,7 @@ namespace MultiTenantPlatform.Application.Services
                             .PMVisitRepository
                             .GetAllOccurrencesAsync(
                                 line.Id,
-                                companyId);
+                                tenantId);
 
                         var planningEndDate =
                             PMVisitPlanner.GetPlanningEndDate(
@@ -623,13 +623,13 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task<JobSubType> ValidateJobSubTypeAsync(
             int jobSubTypeId,
-            int companyId)
+            int tenantId)
         {
             var subType = (await _unitOfWork
                 .JobSubTypeRepository
                 .Where(x =>
                     x.Id == jobSubTypeId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -644,7 +644,7 @@ namespace MultiTenantPlatform.Application.Services
                 .JobTypeRepository
                 .Where(x =>
                     x.Id == subType.JobTypeId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -665,10 +665,10 @@ namespace MultiTenantPlatform.Application.Services
         private async Task<List<int>> GetValidatedAssetIdsAsync(
             PMLine line,
             int clientId,
-            int companyId)
+            int tenantId)
         {
             var links = await _unitOfWork.PMLineRepository
-                .GetAssetLinksAsync(line.Id, companyId);
+                .GetAssetLinksAsync(line.Id, tenantId);
 
             var assetIds = links
                 .Where(x => x.IsActive && !x.IsDeleted)
@@ -684,7 +684,7 @@ namespace MultiTenantPlatform.Application.Services
             var assets = await _unitOfWork.AssetRepository
                 .Where(x =>
                     assetIds.Contains(x.Id) &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.ClientId == clientId &&
                     x.IsActive &&
                     !x.IsDeleted);
@@ -712,7 +712,7 @@ namespace MultiTenantPlatform.Application.Services
             int MaintenanceSheetId)>> GetExpectedSheetsAsync(
                 List<int> assetIds,
                 int jobSubTypeId,
-                int companyId)
+                int tenantId)
         {
             var result = new HashSet<(
                 int? AssetId,
@@ -722,7 +722,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 var assets = await _unitOfWork.AssetRepository
                     .Where(x =>
-                        x.CompanyId == companyId &&
+                        x.TenantId == tenantId &&
                         assetIds.Contains(x.Id));
 
                 foreach (var asset in assets)
@@ -741,7 +741,7 @@ namespace MultiTenantPlatform.Application.Services
 
                     foreach (var sheet in sheets)
                     {
-                      await ValidateSheetTemplateAsync(sheet, companyId);
+                      await ValidateSheetTemplateAsync(sheet, tenantId);
 
                         result.Add((asset.Id, sheet.Id));
                     }
@@ -754,7 +754,7 @@ namespace MultiTenantPlatform.Application.Services
 
             foreach (var sheet in subtypeSheets)
             {
-               await ValidateSheetTemplateAsync(sheet, companyId);
+               await ValidateSheetTemplateAsync(sheet, tenantId);
 
                 result.Add((null, sheet.Id));
             }
@@ -764,7 +764,7 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task ValidateSheetTemplateAsync(
     MaintenanceSheet sheet,
-    int companyId)
+    int tenantId)
         {
             if (sheet == null || sheet.Id <= 0)
             {
@@ -775,7 +775,7 @@ namespace MultiTenantPlatform.Application.Services
             var maintenanceSheet = (await _unitOfWork.MSRepository
                 .Where(x =>
                     x.Id == sheet.Id &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -784,7 +784,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 throw new InvalidOperationException(
                     $"Maintenance sheet '{sheet.Name}' is inactive, " +
-                    "deleted or does not belong to the current company.");
+                    "deleted or does not belong to the current tenant.");
             }
         }
 
@@ -794,7 +794,7 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task ValidateGeneratedJobAsync(
             int jobId,
-            int companyId,
+            int tenantId,
             List<int> expectedAssetIds,
             HashSet<(int? AssetId, int MaintenanceSheetId)>
                 expectedSheets)
@@ -826,7 +826,7 @@ namespace MultiTenantPlatform.Application.Services
                 .PMVisitRepository
                 .GetJobIssueAssetIdsAsync(
                     issue.Id,
-                    companyId);
+                    tenantId);
 
             if (!expectedAssetIds.ToHashSet()
                     .SetEquals(actualAssetIds))
@@ -838,7 +838,7 @@ namespace MultiTenantPlatform.Application.Services
             var jobSheets = (await _unitOfWork.JobMSRepsitory
                 .Where(x =>
                     x.JobId == jobId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .ToList();
@@ -870,7 +870,7 @@ namespace MultiTenantPlatform.Application.Services
 
         private static PMGenerationRunItem CreateHistoryItem(
             PMVisit visit,
-            int companyId,
+            int tenantId,
             int userId)
         {
             var line = visit.PMLine;
@@ -878,7 +878,7 @@ namespace MultiTenantPlatform.Application.Services
 
             return new PMGenerationRunItem
             {
-                CompanyId = companyId,
+                TenantId = tenantId,
                 PMGenerationRunId = 0,
                 PMVisitId = visit.Id,
 
@@ -892,7 +892,7 @@ namespace MultiTenantPlatform.Application.Services
                 Description = line.Description,
 
                 ClientName =
-                    contract.Client?.CompanyId == companyId
+                    contract.Client?.TenantId == tenantId
                         ? contract.Client.Name
                         : null,
 
@@ -928,7 +928,7 @@ namespace MultiTenantPlatform.Application.Services
         private async Task RecordFailureAsync(
             int runId,
             int itemId,
-            int companyId,
+            int tenantId,
             Exception exception)
         {
             await _unitOfWork.ExecutePPMTransactionAsync(
@@ -936,7 +936,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     var item = await _unitOfWork
                         .PMGenerationRunRepository
-                        .GetItemAsync(runId, itemId, companyId);
+                        .GetItemAsync(runId, itemId, tenantId);
 
                     if (item == null)
                     {
@@ -955,7 +955,7 @@ namespace MultiTenantPlatform.Application.Services
                         .PMVisitRepository
                         .GetGeneratedJobAsync(
                             item.PMVisitId,
-                            companyId);
+                            tenantId);
 
                     if (existingJob != null)
                     {
@@ -988,14 +988,14 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task FinalizeRunAsync(
             int runId,
-            int companyId)
+            int tenantId)
         {
             await _unitOfWork.ExecutePPMTransactionAsync(
                 async () =>
                 {
                     var run = await _unitOfWork
                         .PMGenerationRunRepository
-                        .GetRunAsync(runId, companyId, true);
+                        .GetRunAsync(runId, tenantId, true);
 
                     if (run == null)
                     {
@@ -1042,7 +1042,7 @@ namespace MultiTenantPlatform.Application.Services
             int? year = null,
             int? month = null)
         {
-            var user = GetCurrentCompanyUser();
+            var user = GetCurrentTenantUser();
 
             if ((month.HasValue &&
                  (month.Value < 1 || month.Value > 12)) ||
@@ -1056,7 +1056,7 @@ namespace MultiTenantPlatform.Application.Services
             var runs = await _unitOfWork
                 .PMGenerationRunRepository
                 .GetHistoryAsync(
-                    user.CompanyId,
+                    user.TenantId,
                     year,
                     month);
 
@@ -1066,13 +1066,13 @@ namespace MultiTenantPlatform.Application.Services
         public async Task<PMGenerationRunDto> GetHistoryByIdAsync(
             int id)
         {
-            var user = GetCurrentCompanyUser();
+            var user = GetCurrentTenantUser();
 
             var run = await _unitOfWork
                 .PMGenerationRunRepository
                 .GetRunAsync(
                     id,
-                    user.CompanyId);
+                    user.TenantId);
 
             if (run == null)
             {
@@ -1102,17 +1102,17 @@ namespace MultiTenantPlatform.Application.Services
             return (start, start.AddMonths(1));
         }
 
-        private (int CompanyId, int UserId)
-            GetCurrentCompanyUser()
+        private (int TenantId, int UserId)
+            GetCurrentTenantUser()
         {
             var user = _currentUserService.GetCurrentUser();
 
             if (user == null ||
-                !user.CompanyId.HasValue ||
-                user.CompanyId.Value <= 0)
+                !user.TenantId.HasValue ||
+                user.TenantId.Value <= 0)
             {
                 throw new UnauthorizedAccessException(
-                    "Current user is not associated with a company.");
+                    "Current user is not associated with a tenant.");
             }
 
             int? userId = user.UserId;
@@ -1124,7 +1124,7 @@ namespace MultiTenantPlatform.Application.Services
             }
 
             return (
-                user.CompanyId.Value,
+                user.TenantId.Value,
                 userId.Value);
         }
     }

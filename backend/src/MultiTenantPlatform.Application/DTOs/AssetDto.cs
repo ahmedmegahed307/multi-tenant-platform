@@ -5,7 +5,7 @@
         public required string SerialNo { get; set; }
         public int? AssetTypeId { get; set; }
         public string? AssetTypeName { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? ClientId { get; set; }
         public int? AssetModelId { get; set; }
         public int? AssetManufacturerId { get; set; }

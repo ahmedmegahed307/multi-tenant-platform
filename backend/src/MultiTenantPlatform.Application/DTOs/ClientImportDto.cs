@@ -24,7 +24,7 @@ namespace MultiTenantPlatform.Application.DTOs
 
         public string? Fax { get; set; }
 
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
 
         public string? AddressLine1 { get; set; }
         public string? AddressLine2 { get; set; }

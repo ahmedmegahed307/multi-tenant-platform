@@ -29,22 +29,22 @@ namespace MultiTenantPlatform.Application.Services
         public async Task<List<PMLineDto>> GetAllByContractIdAsync(
             int clientContractId)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             await GetContractOrThrowAsync(
                 clientContractId,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             var lines = await _unitOfWork.PMLineRepository
                 .GetLinesByContractIdAsync(
                     clientContractId,
-                    currentUser.CompanyId);
+                    currentUser.TenantId);
 
             foreach (var line in lines)
             {
                 ValidateRelatedOwnership(
                     line,
-                    currentUser.CompanyId);
+                    currentUser.TenantId);
             }
 
             return _mapper.Map<List<PMLineDto>>(lines);
@@ -52,18 +52,18 @@ namespace MultiTenantPlatform.Application.Services
 
         public async Task<PMLineDto> GetByIdAsync(int id)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             var line = await GetLineOrThrowAsync(
                 id,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             return _mapper.Map<PMLineDto>(line);
         }
 
         public async Task<PMLineDto> AddAsync(PMLineDto dto)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             ValidatePMLine(dto);
 
@@ -72,11 +72,11 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     var contract = await GetContractOrThrowAsync(
                         dto.ClientContractId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     await ValidateClientAsync(
                         contract.ClientId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     ValidateFirstServiceDate(
                         dto.FirstServiceDate,
@@ -84,7 +84,7 @@ namespace MultiTenantPlatform.Application.Services
 
                     await ValidateJobSubTypeAsync(
                         dto.JobSubTypeId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     var assetIds = dto.AssetIds ??
                                    new List<int>();
@@ -92,18 +92,18 @@ namespace MultiTenantPlatform.Application.Services
                     await ValidateAssetsAsync(
                         assetIds,
                         contract.ClientId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     var lastExternalId = await _unitOfWork
                         .PMLineRepository
                         .GetLastExternalIdAsync(
                             contract.Id,
-                            currentUser.CompanyId);
+                            currentUser.TenantId);
 
                     var line = _mapper.Map<PMLine>(dto);
 
                     line.Id = 0;
-                    line.CompanyId = currentUser.CompanyId;
+                    line.TenantId = currentUser.TenantId;
                     line.ClientContractId = contract.Id;
 
                     line.ExternalId = lastExternalId + 1;
@@ -147,7 +147,7 @@ namespace MultiTenantPlatform.Application.Services
             int id,
             PMLineDto dto)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             ValidatePMLine(dto);
 
@@ -156,7 +156,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     var line = await GetLineOrThrowAsync(
                         id,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     if (line.ClientContractId != dto.ClientContractId)
                     {
@@ -167,18 +167,18 @@ namespace MultiTenantPlatform.Application.Services
 
                     var contract = await GetContractOrThrowAsync(
                         line.ClientContractId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     if (dto.IsActive || dto.AssetIds != null)
                     {
                         await ValidateClientAsync(
                             contract.ClientId,
-                            currentUser.CompanyId);
+                            currentUser.TenantId);
                     }
 
                     await ValidateJobSubTypeAsync(
                         dto.JobSubTypeId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     // Detect recurrence changes before mapping.
                     bool recurrenceChanged =
@@ -193,7 +193,7 @@ namespace MultiTenantPlatform.Application.Services
                         .PMVisitRepository
                         .GetAllOccurrencesAsync(
                             line.Id,
-                            currentUser.CompanyId);
+                            currentUser.TenantId);
 
                     if (recurrenceChanged)
                     {
@@ -235,13 +235,13 @@ namespace MultiTenantPlatform.Application.Services
                         await ValidateAssetsAsync(
                             dto.AssetIds,
                             contract.ClientId,
-                            currentUser.CompanyId);
+                            currentUser.TenantId);
 
                         var existingAssetLinks = await _unitOfWork
                             .PMLineRepository
                             .GetAssetLinksAsync(
                                 line.Id,
-                                currentUser.CompanyId);
+                                currentUser.TenantId);
 
                         ApplyAssetSelection(
                             line,
@@ -276,16 +276,16 @@ namespace MultiTenantPlatform.Application.Services
         public async Task<List<PMVisitDto>> GetVisitsAsync(
             int pmLineId)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             await GetLineOrThrowAsync(
                 pmLineId,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             var visits = await _unitOfWork.PMVisitRepository
                 .GetVisitsByPMLineIdAsync(
                     pmLineId,
-                    currentUser.CompanyId);
+                    currentUser.TenantId);
 
             return _mapper.Map<List<PMVisitDto>>(visits);
         }
@@ -294,24 +294,24 @@ namespace MultiTenantPlatform.Application.Services
             int pmLineId,
             DateOnly? throughDate = null)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             await _unitOfWork.ExecutePPMTransactionAsync(
                 async () =>
                 {
                     var line = await GetLineOrThrowAsync(
                         pmLineId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     var contract = await GetContractOrThrowAsync(
                         line.ClientContractId,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                     var existingVisits = await _unitOfWork
                         .PMVisitRepository
                         .GetAllOccurrencesAsync(
                             line.Id,
-                            currentUser.CompanyId);
+                            currentUser.TenantId);
 
                     var planningEndDate =
                         PMVisitPlanner.GetPlanningEndDate(
@@ -372,7 +372,7 @@ namespace MultiTenantPlatform.Application.Services
 
                 var link = new PMLineAsset
                 {
-                    CompanyId = line.CompanyId,
+                    TenantId = line.TenantId,
                     PMLineId = line.Id,
                     PMLine = line,
 
@@ -392,7 +392,7 @@ namespace MultiTenantPlatform.Application.Services
         private async Task ValidateAssetsAsync(
             IEnumerable<int> assetIds,
             int clientId,
-            int companyId)
+            int tenantId)
         {
             var ids = assetIds
                 .Distinct()
@@ -412,7 +412,7 @@ namespace MultiTenantPlatform.Application.Services
             var assets = await _unitOfWork.AssetRepository
                 .Where(x =>
                     ids.Contains(x.Id) &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.ClientId == clientId &&
                     x.IsActive &&
                     !x.IsDeleted);
@@ -562,13 +562,13 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task ValidateJobSubTypeAsync(
             int jobSubTypeId,
-            int companyId)
+            int tenantId)
         {
             var jobSubType = (await _unitOfWork
                 .JobSubTypeRepository
                 .Where(x =>
                     x.Id == jobSubTypeId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -583,7 +583,7 @@ namespace MultiTenantPlatform.Application.Services
                 .JobTypeRepository
                 .Where(x =>
                     x.Id == jobSubType.JobTypeId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -598,12 +598,12 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task ValidateClientAsync(
             int clientId,
-            int companyId)
+            int tenantId)
         {
             var client = (await _unitOfWork.ClientRepository
                 .Where(x =>
                     x.Id == clientId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -617,10 +617,10 @@ namespace MultiTenantPlatform.Application.Services
 
         private static void ValidateRelatedOwnership(
             PMLine line,
-            int companyId)
+            int tenantId)
         {
             if (line.JobSubType == null ||
-                line.JobSubType.CompanyId != companyId)
+                line.JobSubType.TenantId != tenantId)
             {
                 throw new InvalidOperationException(
                     "The PM Line has an invalid job subtype.");
@@ -633,11 +633,11 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task<ClientContract> GetContractOrThrowAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
             var contract = await _unitOfWork
                 .ClientContractRepository
-                .GetContractAsync(id, companyId);
+                .GetContractAsync(id, tenantId);
 
             if (contract == null)
             {
@@ -650,10 +650,10 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task<PMLine> GetLineOrThrowAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
             var line = await _unitOfWork.PMLineRepository
-                .GetLineAsync(id, companyId);
+                .GetLineAsync(id, tenantId);
 
             if (line == null)
             {
@@ -663,30 +663,30 @@ namespace MultiTenantPlatform.Application.Services
 
             await GetContractOrThrowAsync(
                 line.ClientContractId,
-                companyId);
+                tenantId);
 
-            ValidateRelatedOwnership(line, companyId);
+            ValidateRelatedOwnership(line, tenantId);
 
             return line;
         }
 
-        private (int CompanyId, int? UserId)
-            GetCurrentCompanyUser()
+        private (int TenantId, int? UserId)
+            GetCurrentTenantUser()
         {
             var currentUser =
                 _currentUserService.GetCurrentUser();
 
             if (currentUser == null ||
-                !currentUser.CompanyId.HasValue ||
-                currentUser.CompanyId.Value <= 0)
+                !currentUser.TenantId.HasValue ||
+                currentUser.TenantId.Value <= 0)
             {
                 throw new UnauthorizedAccessException(
                     "Current user is not associated " +
-                    "with a company.");
+                    "with a tenant.");
             }
 
             return (
-                currentUser.CompanyId.Value,
+                currentUser.TenantId.Value,
                 currentUser.UserId
             );
         }

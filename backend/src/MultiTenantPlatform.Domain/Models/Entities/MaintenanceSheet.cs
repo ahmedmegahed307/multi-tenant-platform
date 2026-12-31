@@ -2,7 +2,7 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class MaintenanceSheet : EntityBase, IMustHaveCompany, IActiveEntity
+    public class MaintenanceSheet : EntityBase, IMustHaveTenant, IActiveEntity
     {
         public required string Name { get; set; }
         public string? Description { get; set; }
@@ -10,8 +10,8 @@ namespace MultiTenantPlatform.Domain.Models.Entities
         public string VisibleOn { get; set; }
         public DateTime LastModifiedOn { get; set; }
         public int? PreviousId { get; set; }
-        public int CompanyId { get; set; }
-        public virtual Company Company { get; set; }
+        public int TenantId { get; set; }
+        public virtual Tenant Tenant { get; set; }
         public virtual ICollection<MSField> MSFields { get; set; }
         public virtual ICollection<MSJobSubType> MSJobSubTypes { get; set; }
         public virtual ICollection<JobMS> JobMSs { get; set; }

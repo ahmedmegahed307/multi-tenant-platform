@@ -8,7 +8,7 @@ const useAssetCreationData = (isAccessedFromClientPortal?: Boolean) => {
   return useQuery<any[], Error>({
     queryKey: [
       "assetCreationData",
-      { companyId: isAccessedFromClientPortal ? 3 : user?.companyId },
+      { tenantId: isAccessedFromClientPortal ? 3 : user?.tenantId },
     ],
     queryFn: GetِAssetCreationData,
   });

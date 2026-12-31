@@ -5,31 +5,31 @@ import Api from "./api-fetch";
 const ProductCategoryApi = new Api<any>("/Category");
 
 export const getAllProductCategories = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const ProductCategorys = await ProductCategoryApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const ProductCategorys = await ProductCategoryApi.getAll(isActive, tenantId);
   return ProductCategorys.data;
 };
 
 export const updateProductCategory = async (
   ProductCategoryId: number,
-  updatedData: any
+  updatedData: any,
 ) => {
   const updatedProductCategory = await ProductCategoryApi.update(
     ProductCategoryId,
-    updatedData
+    updatedData,
   );
   return updatedProductCategory;
 };
 
 export const deleteProductCategory = async (
-  ProductCategoryId: number
+  ProductCategoryId: number,
 ): Promise<ResponseData> => {
   const responseData = await ProductCategoryApi.delete(ProductCategoryId);
   return responseData;
 };
 
 export const createProductCategory = async (
-  ProductCategoryData: IProductCategory
+  ProductCategoryData: IProductCategory,
 ) => {
   const newProductCategory = await ProductCategoryApi.post(ProductCategoryData);
   return newProductCategory;

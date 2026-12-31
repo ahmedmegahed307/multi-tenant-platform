@@ -15,7 +15,7 @@ namespace MultiTenantPlatform.Domain.UnitOfWork
         IUserRepository UserRepository { get; }
         IClientRepository ClientRepository { get; }
         IContactRepository ContactRepository { get; }
-        ICompanyRepository CompanyRepository { get; }
+        ITenantRepository TenantRepository { get; }
         IJobAttachmentRepository JobAttachmentRepository { get; }
         IJobTypeRepository JobTypeRepository { get; }
         IJobSubTypeRepository JobSubTypeRepository { get; }

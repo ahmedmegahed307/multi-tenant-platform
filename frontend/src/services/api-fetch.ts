@@ -52,15 +52,15 @@ class Api<TRequest> {
     delete apiFormData.defaults.headers.common["Authorization"];
   };
 
-  getAll = (isActive?: boolean, companyId?: number): Promise<ResponseData> => {
+  getAll = (isActive?: boolean, tenantId?: number): Promise<ResponseData> => {
     const queryParams = new URLSearchParams();
 
     if (isActive !== undefined) {
       queryParams.set("isActive", isActive.toString());
     }
 
-    if (companyId !== undefined) {
-      queryParams.set("companyId", companyId.toString());
+    if (tenantId !== undefined) {
+      queryParams.set("tenantId", tenantId.toString());
     }
 
     // Construct the URL based on the presence of query parameters
@@ -81,11 +81,11 @@ class Api<TRequest> {
   };
   postWithBodyAndParams = (
     text: string,
-    companyId: number,
+    tenantId: number,
     userId: number,
   ): Promise<ResponseData> => {
     const queryParams = new URLSearchParams();
-    queryParams.set("companyId", companyId.toString());
+    queryParams.set("tenantId", tenantId.toString());
     queryParams.set("userId", userId.toString());
 
     const queryString = queryParams.toString();

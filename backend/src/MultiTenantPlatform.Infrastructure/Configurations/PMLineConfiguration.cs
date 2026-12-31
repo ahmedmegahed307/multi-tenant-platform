@@ -32,7 +32,7 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
 
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.CompanyId)
+            builder.Property(x => x.TenantId)
                 .IsRequired();
 
             builder.Property(x => x.ClientContractId)
@@ -69,23 +69,23 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
             // PM Line number must be unique within the contract.
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.ClientContractId,
                 x.ExternalId
             })
             .IsUnique();
 
-            // Contract relationship, including company validation.
+            // Contract relationship, including tenant validation.
             builder.HasOne(x => x.ClientContract)
                 .WithMany(x => x.PMLines)
                 .HasForeignKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.ClientContractId
                 })
                 .HasPrincipalKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.Id
                 })
                 .OnDelete(DeleteBehavior.Restrict);

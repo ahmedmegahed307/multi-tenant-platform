@@ -90,9 +90,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<int?>("ClientId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -121,6 +118,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("TagNo")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AssetManufacturerId");
@@ -146,9 +146,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -167,6 +164,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -188,9 +188,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -210,6 +207,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AssetTypeId");
@@ -228,9 +228,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -254,6 +251,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("AssetTypes");
@@ -270,9 +270,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -292,6 +289,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -317,9 +317,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Property<string>("Code")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -370,6 +367,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("PrimaryFinancialName")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<string>("VatNumber")
                         .HasColumnType("nvarchar(max)");
 
@@ -398,9 +398,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ClientId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CompanyId")
                         .HasColumnType("int");
 
                     b.Property<string>("ContractRef")
@@ -433,128 +430,21 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("date");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ClientId");
 
-                    b.HasIndex("CompanyId", "ClientId");
+                    b.HasIndex("TenantId", "ClientId");
 
-                    b.HasIndex("CompanyId", "ContractRef")
+                    b.HasIndex("TenantId", "ContractRef")
                         .IsUnique();
 
                     b.ToTable("ClientContracts", null, t =>
                         {
                             t.HasCheckConstraint("CK_ClientContracts_ContractDates", "[ExpiryDate] IS NULL OR [ExpiryDate] >= [StartDate]");
-                        });
-                });
-
-            modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.Company", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AddressId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ClientPortalUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<int?>("CreatedByUserId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Currency")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Fax")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<bool?>("IsResolutionRequired")
-                        .HasColumnType("bit");
-
-                    b.Property<bool?>("IsSendPostWorkSurvey")
-                        .HasColumnType("bit");
-
-                    b.Property<bool?>("IsSignatureRequired")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("LogoFileName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LogoUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<decimal?>("NormalHourlyRate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("NormalWorkingHours")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("OverTimeWorkingHours")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<decimal?>("OvertimeHourlyRate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("PaymentTerm")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Phone")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PrimaryIndustry")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("Taxable")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("TermsAndConditions")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("VatNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("WebsiteUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AddressId");
-
-                    b.ToTable("Companies", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Email = "support@MultiTenantPlatform.com",
-                            IsActive = true,
-                            IsDeleted = false,
-                            IsResolutionRequired = false,
-                            IsSendPostWorkSurvey = false,
-                            IsSignatureRequired = false,
-                            Name = "MultiTenantPlatform",
-                            Taxable = false
                         });
                 });
 
@@ -656,9 +546,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime>("ActionDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -679,6 +566,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Property<decimal>("Longitude")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -712,9 +602,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Property<string>("ClientSignature")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<int?>("ContactId")
                         .HasColumnType("int");
@@ -812,6 +699,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("TechComments")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("UniqueCode")
                         .HasColumnType("uniqueidentifier");
 
@@ -820,9 +710,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.HasIndex("AddressId");
 
                     b.HasIndex("ClientId");
-
-                    b.HasIndex("CompanyId")
-                        .HasDatabaseName("IX_Job_CompanyId");
 
                     b.HasIndex("ContactId");
 
@@ -844,7 +731,10 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsUnique()
                         .HasFilter("[PMVisitId] IS NOT NULL");
 
-                    b.HasIndex("CompanyId", "PMVisitId")
+                    b.HasIndex("TenantId")
+                        .HasDatabaseName("IX_Job_TenantId");
+
+                    b.HasIndex("TenantId", "PMVisitId")
                         .IsUnique()
                         .HasFilter("[PMVisitId] IS NOT NULL");
 
@@ -1349,9 +1239,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -1367,6 +1254,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<string>("Reason")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -1455,9 +1345,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<int>("AssetId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -1471,6 +1358,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("bit");
 
                     b.Property<int>("JobIssueId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TenantId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -1492,9 +1382,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("AssetId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CompanyId")
                         .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
@@ -1520,6 +1407,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Property<string>("Source")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -1827,9 +1717,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -1849,6 +1736,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("JobTypeId");
@@ -1863,9 +1753,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -1883,6 +1770,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -2154,9 +2044,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -2185,13 +2072,16 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<int?>("PreviousId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<string>("VisibleOn")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyId");
+                    b.HasIndex("TenantId");
 
                     b.ToTable("MaintenanceSheets");
                 });
@@ -2203,9 +2093,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -2226,11 +2113,14 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<bool?>("Seen")
                         .HasColumnType("bit");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyId");
-
                     b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("Notifications");
                 });
@@ -2301,9 +2191,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<int>("AlreadyGeneratedCount")
                         .HasColumnType("int");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset?>("CompletedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -2342,6 +2229,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<int>("TotalVisits")
                         .HasColumnType("int");
 
@@ -2350,9 +2240,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyId", "StartedAt");
+                    b.HasIndex("TenantId", "StartedAt");
 
-                    b.HasIndex("CompanyId", "Year", "Month");
+                    b.HasIndex("TenantId", "Year", "Month");
 
                     b.ToTable("PMGenerationRuns", (string)null);
                 });
@@ -2370,9 +2260,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Property<string>("ClientName")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<string>("ContractRef")
                         .IsRequired()
@@ -2427,6 +2314,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime>("PlannedDate")
                         .HasColumnType("date");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<int>("VisitExternalId")
                         .HasColumnType("int");
 
@@ -2434,12 +2324,12 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasIndex("JobId");
 
-                    b.HasIndex("CompanyId", "PMGenerationRunId");
-
-                    b.HasIndex("CompanyId", "PMVisitId");
-
                     b.HasIndex("PMGenerationRunId", "PMVisitId")
                         .IsUnique();
+
+                    b.HasIndex("TenantId", "PMGenerationRunId");
+
+                    b.HasIndex("TenantId", "PMVisitId");
 
                     b.ToTable("PMGenerationRunItems", (string)null);
                 });
@@ -2461,9 +2351,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Property<string>("Comments")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -2496,6 +2383,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime?>("RecurrenceEffectiveDate")
                         .HasColumnType("date");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<int>("VisitsPerYear")
                         .HasColumnType("int");
 
@@ -2503,7 +2393,7 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasIndex("JobSubTypeId");
 
-                    b.HasIndex("CompanyId", "ClientContractId", "ExternalId")
+                    b.HasIndex("TenantId", "ClientContractId", "ExternalId")
                         .IsUnique();
 
                     b.ToTable("PMLines", null, t =>
@@ -2529,9 +2419,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<int>("AssetId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -2547,14 +2434,17 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<int>("PMLineId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AssetId");
 
-                    b.HasIndex("CompanyId", "PMLineId");
-
                     b.HasIndex("PMLineId", "AssetId")
                         .IsUnique();
+
+                    b.HasIndex("TenantId", "PMLineId");
 
                     b.ToTable("PMLineAssets", (string)null);
                 });
@@ -2570,9 +2460,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<decimal?>("AmountPerVisit")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -2611,19 +2498,22 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime>("PlannedDate")
                         .HasColumnType("date");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("GeneratedByUserId");
-
-                    b.HasIndex("CompanyId", "PMLineId");
-
-                    b.HasIndex("CompanyId", "PlannedDate");
 
                     b.HasIndex("PMLineId", "ExternalId")
                         .IsUnique();
 
                     b.HasIndex("PMLineId", "OccurrenceDate")
                         .IsUnique();
+
+                    b.HasIndex("TenantId", "PMLineId");
+
+                    b.HasIndex("TenantId", "PlannedDate");
 
                     b.ToTable("PMVisits", null, t =>
                         {
@@ -2653,9 +2543,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -2684,6 +2571,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<double>("StandardPrice")
                         .HasColumnType("float");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Products");
@@ -2696,9 +2586,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<int?>("CompletionTimeTarget")
                         .HasColumnType("int");
@@ -2719,6 +2606,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("SLAs");
@@ -2731,9 +2621,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
@@ -2769,14 +2656,112 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyId");
+                    b.HasIndex("TenantId");
 
                     b.ToTable("SchedulerEvents");
+                });
+
+            modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.Tenant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AddressId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ClientPortalUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Currency")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Fax")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("IsResolutionRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("IsSendPostWorkSurvey")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("IsSignatureRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LogoFileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LogoUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("NormalHourlyRate")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("NormalWorkingHours")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OverTimeWorkingHours")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("OvertimeHourlyRate")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PaymentTerm")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PrimaryIndustry")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Taxable")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("TermsAndConditions")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VatNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("WebsiteUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.ToTable("Tenants", (string)null);
                 });
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.User", b =>
@@ -2791,9 +2776,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<int?>("ClientId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CompanyId")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("ConfirmationDate")
@@ -2887,6 +2869,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Property<DateTime?>("SessionTokenDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("UserId")
                         .HasColumnType("int");
 
@@ -2897,7 +2882,7 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasIndex("AddressId");
 
-                    b.HasIndex("CompanyId");
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("UserId");
 
@@ -3071,22 +3056,13 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", null)
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", null)
                         .WithMany()
-                        .HasForeignKey("CompanyId")
+                        .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Client");
-                });
-
-            modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.Company", b =>
-                {
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Address", "Address")
-                        .WithMany()
-                        .HasForeignKey("AddressId");
-
-                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.Contact", b =>
@@ -3118,12 +3094,6 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Client", "Client")
                         .WithMany()
                         .HasForeignKey("ClientId");
-
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", "Company")
-                        .WithMany()
-                        .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
 
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Contact", "Contact")
                         .WithMany("Jobs")
@@ -3158,17 +3128,21 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("LeadEngineerId");
 
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.PMVisit", "PMVisit")
                         .WithOne("Job")
-                        .HasForeignKey("MultiTenantPlatform.Domain.Models.Entities.Job", "CompanyId", "PMVisitId")
-                        .HasPrincipalKey("MultiTenantPlatform.Domain.Models.Entities.PMVisit", "CompanyId", "Id")
+                        .HasForeignKey("MultiTenantPlatform.Domain.Models.Entities.Job", "TenantId", "PMVisitId")
+                        .HasPrincipalKey("MultiTenantPlatform.Domain.Models.Entities.PMVisit", "TenantId", "Id")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
                     b.Navigation("Address");
 
                     b.Navigation("Client");
-
-                    b.Navigation("Company");
 
                     b.Navigation("Contact");
 
@@ -3187,6 +3161,8 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                     b.Navigation("LeadEngineer");
 
                     b.Navigation("PMVisit");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.JobAction", b =>
@@ -3444,37 +3420,37 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.MaintenanceSheet", b =>
                 {
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", "Company")
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", "Tenant")
                         .WithMany()
-                        .HasForeignKey("CompanyId")
+                        .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.Notification", b =>
                 {
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", "Company")
-                        .WithMany()
-                        .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedByUserId");
 
-                    b.Navigation("Company");
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("CreatedByUser");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.PMGenerationRun", b =>
                 {
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", null)
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", null)
                         .WithMany()
-                        .HasForeignKey("CompanyId")
+                        .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
@@ -3488,15 +3464,15 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.PMGenerationRun", "PMGenerationRun")
                         .WithMany("Items")
-                        .HasForeignKey("CompanyId", "PMGenerationRunId")
-                        .HasPrincipalKey("CompanyId", "Id")
+                        .HasForeignKey("TenantId", "PMGenerationRunId")
+                        .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.PMVisit", "PMVisit")
                         .WithMany()
-                        .HasForeignKey("CompanyId", "PMVisitId")
-                        .HasPrincipalKey("CompanyId", "Id")
+                        .HasForeignKey("TenantId", "PMVisitId")
+                        .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -3515,8 +3491,8 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.ClientContract", "ClientContract")
                         .WithMany("PMLines")
-                        .HasForeignKey("CompanyId", "ClientContractId")
-                        .HasPrincipalKey("CompanyId", "Id")
+                        .HasForeignKey("TenantId", "ClientContractId")
+                        .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -3535,8 +3511,8 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.PMLine", "PMLine")
                         .WithMany("PMLineAssets")
-                        .HasForeignKey("CompanyId", "PMLineId")
-                        .HasPrincipalKey("CompanyId", "Id")
+                        .HasForeignKey("TenantId", "PMLineId")
+                        .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -3554,8 +3530,8 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.HasOne("MultiTenantPlatform.Domain.Models.Entities.PMLine", "PMLine")
                         .WithMany("PMVisits")
-                        .HasForeignKey("CompanyId", "PMLineId")
-                        .HasPrincipalKey("CompanyId", "Id")
+                        .HasForeignKey("TenantId", "PMLineId")
+                        .HasPrincipalKey("TenantId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -3566,13 +3542,22 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.SchedulerEvent", b =>
                 {
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", "Company")
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", "Tenant")
                         .WithMany()
-                        .HasForeignKey("CompanyId")
+                        .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.Tenant", b =>
+                {
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId");
+
+                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("MultiTenantPlatform.Domain.Models.Entities.User", b =>
@@ -3581,9 +3566,9 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("AddressId");
 
-                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Company", "Company")
+                    b.HasOne("MultiTenantPlatform.Domain.Models.Entities.Tenant", "Tenant")
                         .WithMany()
-                        .HasForeignKey("CompanyId")
+                        .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -3599,7 +3584,7 @@ namespace MultiTenantPlatform.Infrastructure.Migrations
 
                     b.Navigation("Address");
 
-                    b.Navigation("Company");
+                    b.Navigation("Tenant");
 
                     b.Navigation("UserRole");
                 });

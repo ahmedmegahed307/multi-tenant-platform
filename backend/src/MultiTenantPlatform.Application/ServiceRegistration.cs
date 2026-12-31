@@ -13,7 +13,7 @@ namespace MultiTenantPlatform.Application
             serviceCollection.AddScoped(typeof(IService<,>), typeof(Service<,>));
             serviceCollection.AddScoped<IAuthService, AuthService>();
             serviceCollection.AddScoped<IResponseService, ResponseService>();
-            serviceCollection.AddScoped<ICompanyService, CompanyService>();
+            serviceCollection.AddScoped<ITenantService, TenantService>();
             serviceCollection.AddScoped<IAssetService, AssetService>();
             serviceCollection.AddScoped<IAssetTypeService, AssetTypeService>();
             serviceCollection.AddScoped<IAssetModelService, AssetModelService>();

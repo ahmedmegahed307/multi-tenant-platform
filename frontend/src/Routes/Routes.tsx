@@ -4,7 +4,7 @@ import Login from "../Pages/Authentication/Login";
 
 import JobList from "../Pages/Jobs/JobList/JobList";
 
-import CompanyInfo from "../Pages/Settings/Company/CompanyInfo";
+import TenantInfo from "../Pages/Settings/Tenant/TenantInfo";
 import UserInfo from "../Pages/Settings/Users/UserInfo/UserInfo";
 import UsersMain from "../Pages/Settings/Users/UsersMain";
 import JobTypesMain from "../Pages/Settings/JobTypes/JobTypesMain";
@@ -178,8 +178,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <UserInfo /> },
       {
-        path: "/globalSettings/company/info",
-        element: <CompanyInfo />,
+        path: "/globalSettings/tenant/info",
+        element: <TenantInfo />,
       },
       {
         path: "/globalSettings/users",

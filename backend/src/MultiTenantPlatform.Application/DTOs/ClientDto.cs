@@ -15,7 +15,7 @@
         public string? VatValue { get; set; }
         public string? Fax { get; set; }
         public string? LogoUrl { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         //
         public int? ParentClientId { get; set; }
         public string? AddressLine1 { get; set; }

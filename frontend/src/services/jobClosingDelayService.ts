@@ -5,8 +5,8 @@ import Api from "./api-fetch";
 const jobClosingDelayApi = new Api<any>("/JobClosingDelay");
 
 export const getAllJobClosingDelays = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const jobClosingDelays = await jobClosingDelayApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const jobClosingDelays = await jobClosingDelayApi.getAll(isActive, tenantId);
   return jobClosingDelays.data;
 };
 

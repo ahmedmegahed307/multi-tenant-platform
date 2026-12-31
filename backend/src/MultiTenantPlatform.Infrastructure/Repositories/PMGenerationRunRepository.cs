@@ -19,16 +19,16 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<PMGenerationRun?> GetRunAsync(
             int id,
-            int companyId,
+            int tenantId,
             bool tracking = false)
         {
             var query = _context.Set<PMGenerationRun>()
                 .IgnoreQueryFilters()
                 .Include(x => x.Items
-                    .Where(i => i.CompanyId == companyId))
+                    .Where(i => i.TenantId == tenantId))
                 .Where(x =>
                     x.Id == id &&
-                    x.CompanyId == companyId);
+                    x.TenantId == tenantId);
 
             return await (tracking
                     ? query.AsTracking()
@@ -39,7 +39,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         public async Task<PMGenerationRunItem?> GetItemAsync(
             int runId,
             int itemId,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<PMGenerationRunItem>()
                 .IgnoreQueryFilters()
@@ -47,20 +47,20 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .FirstOrDefaultAsync(x =>
                     x.Id == itemId &&
                     x.PMGenerationRunId == runId &&
-                    x.CompanyId == companyId);
+                    x.TenantId == tenantId);
         }
 
         public async Task<List<PMGenerationRun>> GetHistoryAsync(
-            int companyId,
+            int tenantId,
             int? year = null,
             int? month = null)
         {
             var query = _context.Set<PMGenerationRun>()
                 .IgnoreQueryFilters()
                 .AsNoTracking()
-                .Where(x => x.CompanyId == companyId)
+                .Where(x => x.TenantId == tenantId)
                 .Include(x => x.Items
-                    .Where(i => i.CompanyId == companyId))
+                    .Where(i => i.TenantId == tenantId))
                 .AsQueryable();
 
             if (year.HasValue)

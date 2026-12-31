@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class JobIssueAsset : EntityBase,IMustHaveCompany, IActiveEntity
+    public class JobIssueAsset : EntityBase,IMustHaveTenant, IActiveEntity
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int JobIssueId { get; set; }
         public int AssetId { get; set; }
 

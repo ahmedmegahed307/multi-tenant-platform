@@ -51,12 +51,12 @@ const WorkDocketMain = () => {
 
             <Spacer />
             <HStack>
-              <WorkDocketPDF job={job} logo={user?.company?.logoUrl} />
+              <WorkDocketPDF job={job} logo={user?.tenant?.logoUrl} />
             </HStack>
           </HStack>
         </Box>
 
-        <WorkDocketDetails job={job} logo={user?.company?.logoUrl} />
+        <WorkDocketDetails job={job} logo={user?.tenant?.logoUrl} />
       </Card>
     </>
   );

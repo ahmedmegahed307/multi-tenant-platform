@@ -5,8 +5,8 @@ import Api from "./api-fetch";
 const slaService = new Api<any>("/SLA");
 
 export const getAllSLAs = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const slas = await slaService.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const slas = await slaService.getAll(isActive, tenantId);
   return slas.data;
 };
 

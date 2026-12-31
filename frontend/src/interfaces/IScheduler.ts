@@ -4,7 +4,7 @@ export interface Scheduler {
 }
 export interface ISchedulerEvent {
   id?: number;
-  companyId: number;
+  tenantId: number;
   eventType?: string;
   title?: string;
   startDate?: Date;

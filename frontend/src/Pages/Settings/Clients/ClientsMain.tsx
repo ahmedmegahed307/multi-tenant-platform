@@ -63,7 +63,7 @@ const ClientsMain = () => {
   const handleCreateForm = (data: any) => {
     createClientQuery.mutate({
       ...data,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
       createdByUserId: user?.id,
       addressLine1: data.address1,
       addressLine2: data.address2,

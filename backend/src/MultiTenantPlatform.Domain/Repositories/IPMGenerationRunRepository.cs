@@ -9,16 +9,16 @@ namespace MultiTenantPlatform.Domain.Repositories
     {
         Task<PMGenerationRun?> GetRunAsync(
             int id,
-            int companyId,
+            int tenantId,
             bool tracking = false);
 
         Task<PMGenerationRunItem?> GetItemAsync(
             int runId,
             int itemId,
-            int companyId);
+            int tenantId);
 
         Task<List<PMGenerationRun>> GetHistoryAsync(
-            int companyId,
+            int tenantId,
             int? year = null,
             int? month = null);
     }

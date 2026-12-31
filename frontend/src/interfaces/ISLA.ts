@@ -2,7 +2,7 @@ import { IEntityBase } from "./IEntityBase";
 
 export interface ISLA extends IEntityBase {
   priority: string;
-  companyId: number;
+  tenantId: number;
   completionTimeTarget: number;
 }
 

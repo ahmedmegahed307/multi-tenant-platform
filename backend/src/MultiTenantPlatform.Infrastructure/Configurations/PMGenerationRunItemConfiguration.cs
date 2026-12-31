@@ -41,12 +41,12 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
                 .WithMany(x => x.Items)
                 .HasForeignKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.PMGenerationRunId
                 })
                 .HasPrincipalKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.Id
                 })
                 .OnDelete(DeleteBehavior.Restrict);
@@ -55,12 +55,12 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
                 .WithMany()
                 .HasForeignKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.PMVisitId
                 })
                 .HasPrincipalKey(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.Id
                 })
                 .OnDelete(DeleteBehavior.Restrict);

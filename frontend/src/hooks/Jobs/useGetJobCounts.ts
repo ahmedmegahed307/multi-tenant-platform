@@ -7,7 +7,7 @@ const useGetJobCounts = () => {
   const { user } = useAuthStore();
 
   return useQuery<any, Error>({
-    queryKey: ["jobsCount", { companyId: user?.companyId }],
+    queryKey: ["jobsCount", { tenantId: user?.tenantId }],
     queryFn: getJobCounts,
   });
 };

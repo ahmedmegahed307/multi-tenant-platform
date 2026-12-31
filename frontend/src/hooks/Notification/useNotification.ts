@@ -7,7 +7,7 @@ const useNotification = (seen: boolean) => {
   const { user } = useAuthStore();
 
   return useQuery<INotification[], Error>({
-    queryKey: ["notificationList", { companyId: user?.companyId, seen }],
+    queryKey: ["notificationList", { tenantId: user?.tenantId, seen }],
     queryFn: getAllNotifications,
   });
 };

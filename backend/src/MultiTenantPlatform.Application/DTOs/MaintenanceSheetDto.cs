@@ -9,7 +9,7 @@
         public bool IsMandatory { get; set; }
         public string? VisibleOn { get; set; }
         public int? PreviousId { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? CreatedByUserId { get; set; }
         public IEnumerable<int>? JobSubTypesId { get; set; }
 

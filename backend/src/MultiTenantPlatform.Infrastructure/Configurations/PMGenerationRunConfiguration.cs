@@ -20,20 +20,20 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
 
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.Year,
                 x.Month
             });
 
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.StartedAt
             });
 
-            builder.HasOne<Company>()
+            builder.HasOne<Tenant>()
                 .WithMany()
-                .HasForeignKey(x => x.CompanyId)
+                .HasForeignKey(x => x.TenantId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }

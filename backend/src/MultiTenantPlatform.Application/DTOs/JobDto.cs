@@ -3,7 +3,7 @@
     public class JobDto : EntityBaseDto
     {
         public int? ExternalId { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? ClientId { get; set; }
         public int? ContactId { get; set; }
         public int? JobTypeId { get; set; }
@@ -20,7 +20,7 @@
         public string? EngineerNameOnSignature { get; set; }
         public string? ClientSignature { get; set; }
         public string? ClientNameOnSignature { get; set; }
-        public string? CompanyTermsAndConditions { get; set; }
+        public string? TenantTermsAndConditions { get; set; }
         public string? CustomerPO { get; set; }
         public int? JobStatusId { get; set; }
         public int? JobPriorityId { get; set; }

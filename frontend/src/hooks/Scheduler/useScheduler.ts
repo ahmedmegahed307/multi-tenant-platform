@@ -7,7 +7,7 @@ const useScheduler = () => {
   const { user } = useAuthStore();
 
   return useQuery<Scheduler[], Error>({
-    queryKey: ["scheduler", { companyId: user?.companyId }],
+    queryKey: ["scheduler", { tenantId: user?.tenantId }],
     queryFn: GetScheduler,
   });
 };

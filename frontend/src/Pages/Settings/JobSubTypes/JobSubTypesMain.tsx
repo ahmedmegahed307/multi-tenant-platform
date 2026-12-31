@@ -52,7 +52,7 @@ const JobSubTypesMain = () => {
     createJobSubTypeQuery.mutateAsync({
       name: data.name,
       jobTypeId: parseInt(data?.jobTypeId),
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     });
   };
 
@@ -68,7 +68,7 @@ const JobSubTypesMain = () => {
       id: updateJobSubType?.id,
       name: data.name,
       jobTypeId: parseInt(data?.jobTypeId),
-      companyId: updateJobSubType?.companyId,
+      tenantId: updateJobSubType?.tenantId,
       isActive: true,
     });
   };

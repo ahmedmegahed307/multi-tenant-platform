@@ -21,7 +21,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return addedJobAction;
         }
 
-        public async Task<IEnumerable<JobAction>> GetAllAsync(int? jobId, int? companyId)
+        public async Task<IEnumerable<JobAction>> GetAllAsync(int? jobId, int? tenantId)
         {
             if (jobId != null)
             {
@@ -30,7 +30,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             }
             else
             {
-                return await _context.JobActions.Where(x => x.Job.CompanyId == companyId).Include(a => a.CreatedByUser).Include(a => a.JobActionType).OrderByDescending(a => a.Id).ToListAsync();
+                return await _context.JobActions.Where(x => x.Job.TenantId == tenantId).Include(a => a.CreatedByUser).Include(a => a.JobActionType).OrderByDescending(a => a.Id).ToListAsync();
 
             }
         }

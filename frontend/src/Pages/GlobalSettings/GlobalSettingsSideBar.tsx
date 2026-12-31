@@ -117,7 +117,7 @@ const GlobalSettingsSideBar = () => {
         text="Profile Settings"
         url={`/globalSettings/userInfo/${user?.id}`}
       />
-      <SideBarItem text="Company Settings" url="/globalSettings/company/info" />
+      <SideBarItem text="Tenant Settings" url="/globalSettings/tenant/info" />
 
       <Divider
         w={{

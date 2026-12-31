@@ -113,7 +113,7 @@ const JobDetails = ({ job }: Props) => {
     const loadClosingDelays = async () => {
       try {
         const response = await fetch(
-          `/api/JobClosingDelay?isActive=true&companyId=${job.companyId}`,
+          `/api/JobClosingDelay?isActive=true&tenantId=${job.tenantId}`,
         );
 
         if (!response.ok) {
@@ -129,7 +129,7 @@ const JobDetails = ({ job }: Props) => {
     };
 
     loadClosingDelays();
-  }, [job.jobStatus?.id, job.companyId]);
+  }, [job.jobStatus?.id, job.tenantId]);
   const jobMutation = useJobMutation(
     () => setIsEditingMode(!isEditingMode),
     true,
@@ -229,7 +229,7 @@ const JobDetails = ({ job }: Props) => {
                   label="Job Closing Delay"
                   value={job?.jobClosingDelay?.reason ?? "-"}
                   identifyer={job?.jobClosingDelayId}
-                  additionalIdentifyer={job?.companyId}
+                  additionalIdentifyer={job?.tenantId}
                   editingMode={isEditingMode}
                   onChange={setJobClosingDelayId}
                 />

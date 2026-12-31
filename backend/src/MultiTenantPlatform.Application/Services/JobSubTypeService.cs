@@ -35,17 +35,17 @@ namespace MultiTenantPlatform.Application.Services
             }
         }
 
-        public async Task<JobSubType> GetByName(string name, int companyId)
+        public async Task<JobSubType> GetByName(string name, int tenantId)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Name cannot be null or whitespace.", nameof(name));
 
-            if (companyId <= 0)
-                throw new ArgumentOutOfRangeException(nameof(companyId), "CompanyId must be greater than 0.");
+            if (tenantId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(tenantId), "TenantId must be greater than 0.");
 
             try
             {
-                return await _unitOfWork.JobSubTypeRepository.GetByName(name, companyId);
+                return await _unitOfWork.JobSubTypeRepository.GetByName(name, tenantId);
             }
             catch (Exception ex)
             {

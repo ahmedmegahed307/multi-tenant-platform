@@ -14,7 +14,7 @@ export type PMGenerationStatus =
 
 export interface IPMGenerationRunItem {
   id?: number;
-  companyId?: number;
+  tenantId?: number;
   pmGenerationRunId?: number;
   pmVisitId: number;
   pmLineId: number;
@@ -35,7 +35,7 @@ export interface IPMGenerationRunItem {
 
 export interface IPMGenerationRun {
   id: number;
-  companyId: number;
+  tenantId: number;
   year: number;
   month: number;
   isSingleVisit: boolean;

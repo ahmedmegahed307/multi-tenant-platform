@@ -108,7 +108,7 @@ function Navbar() {
                         Profile
                       </MenuItem>
                     </Link>
-                    <Link to={`/globalSettings/company/info`}>
+                    <Link to={`/globalSettings/tenant/info`}>
                       <MenuItem
                         _hover={{ bg: "#EDEDED" }}
                         my={1}
@@ -116,7 +116,7 @@ function Navbar() {
                         h={12}
                         icon={<HelpIcon />}
                       >
-                        Company Info
+                        Tenant Info
                       </MenuItem>
                     </Link>
                   </MenuGroup>

@@ -10,6 +10,6 @@ namespace MultiTenantPlatform.Domain.Models.Entities
     public class JobClosingDelay : EntityBase, IActiveEntity
     {
         public required string Reason { get; set; }
-        public required int CompanyId { get;set; }
+        public required int TenantId { get;set; }
     }
 }

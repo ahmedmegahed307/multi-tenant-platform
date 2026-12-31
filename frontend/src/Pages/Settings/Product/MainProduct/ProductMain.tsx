@@ -44,7 +44,7 @@ const ProductMain = () => {
       serialControlled: data.serialControlled,
       quantity: data.quantity,
       categoryId: parseInt(data.categoryId),
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     await createProductQuery.mutateAsync(newProduct);
   };
@@ -66,7 +66,7 @@ const ProductMain = () => {
       brand: data.brand,
       serialControlled: data.serialControlled,
       categoryId: parseInt(data.categoryId),
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     ProductMutation.mutateAsync(updatedProduct);
   };

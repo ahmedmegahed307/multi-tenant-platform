@@ -32,7 +32,7 @@ const schema = z.object({
 
 export type FormUpdateValidation = z.infer<typeof schema>;
 
-type CompanyFormProps = {
+type TenantFormProps = {
   onSubmit: (data: FormUpdateValidation) => void;
   initialOriginal: Partial<IUser> | undefined;
 };
@@ -41,7 +41,7 @@ const UpdateUserDetails = ({
   onSubmit,
 
   initialOriginal,
-}: CompanyFormProps) => {
+}: TenantFormProps) => {
   const {
     register,
     handleSubmit,

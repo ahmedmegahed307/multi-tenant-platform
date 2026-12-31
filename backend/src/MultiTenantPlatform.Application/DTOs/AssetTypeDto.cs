@@ -2,7 +2,7 @@
 {
     public class AssetTypeDto : EntityBaseDto
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? CreatedByUserId { get; set; }
         public required string Code { get; set; }
         public required string Name { get; set; }

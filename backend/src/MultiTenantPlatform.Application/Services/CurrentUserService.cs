@@ -25,13 +25,13 @@ namespace MultiTenantPlatform.Application.Services
             {
                 ClaimsPrincipal user = _httpContextAccessor.HttpContext.User;
                 int userId = Convert.ToInt32(user?.FindFirst("userId")?.Value);
-                int companyId = Convert.ToInt32(user?.FindFirst("companyId")?.Value);
+                int tenantId = Convert.ToInt32(user?.FindFirst("tenantId")?.Value);
                 string? userEmail = user.FindFirst(ClaimTypes.Email)?.Value;
 
                 return new CurrentUser
                 {
                     UserId = userId,
-                    CompanyId = companyId,
+                    TenantId = tenantId,
                     UserEmail = userEmail,
                 };
             }

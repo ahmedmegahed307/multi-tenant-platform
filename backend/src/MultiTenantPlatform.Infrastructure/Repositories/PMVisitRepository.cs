@@ -19,7 +19,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<List<PMVisit>> GetVisitsByPMLineIdAsync(
             int pmLineId,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<PMVisit>()
                 .IgnoreQueryFilters()
@@ -27,7 +27,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .Include(x => x.Job)
                 .Where(x =>
                     x.PMLineId == pmLineId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     !x.IsDeleted)
                 .OrderBy(x => x.PlannedDate)
                 .ThenBy(x => x.ExternalId)
@@ -36,7 +36,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<PMVisit?> GetVisitAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<PMVisit>()
                 .IgnoreQueryFilters()
@@ -49,13 +49,13 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .Include(x => x.Job)
                 .FirstOrDefaultAsync(x =>
                     x.Id == id &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     !x.IsDeleted);
         }
 
         public async Task<List<PMVisit>> GetAllOccurrencesAsync(
             int pmLineId,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<PMVisit>()
                 .IgnoreQueryFilters()
@@ -63,13 +63,13 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .Include(x => x.Job)
                 .Where(x =>
                     x.PMLineId == pmLineId &&
-                    x.CompanyId == companyId)
+                    x.TenantId == tenantId)
                 .OrderBy(x => x.OccurrenceDate)
                 .ToListAsync();
         }
 
         public async Task<List<PMVisit>> GetVisitsByPeriodAsync(
-            int companyId,
+            int tenantId,
             DateOnly dateFrom,
             DateOnly dateToExclusive)
         {
@@ -81,7 +81,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                     .ThenInclude(x => x.Client)
                 .Include(x => x.Job)
                 .Where(x =>
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted &&
                     x.PlannedDate >= dateFrom &&
@@ -94,26 +94,26 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<Job?> GetGeneratedJobAsync(
             int pmVisitId,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<Job>()
                 .IgnoreQueryFilters()
                 .AsNoTracking()
                 .FirstOrDefaultAsync(x =>
                     x.PMVisitId == pmVisitId &&
-                    x.CompanyId == companyId);
+                    x.TenantId == tenantId);
         }
 
         public async Task<List<int>> GetJobIssueAssetIdsAsync(
     int jobIssueId,
-    int companyId)
+    int tenantId)
         {
             return await _context.Set<JobIssueAsset>()
                 .IgnoreQueryFilters()
                 .AsNoTracking()
                 .Where(x =>
                     x.JobIssueId == jobIssueId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted)
                 .Select(x => x.AssetId)

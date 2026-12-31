@@ -5,13 +5,13 @@ import Api from "./api-fetch";
 const sessionApi = new Api<any>("/JobSession");
 
 export const getAllSessions = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const response = await sessionApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const response = await sessionApi.getAll(isActive, tenantId);
   return response.data;
 };
 
 export const getSessionByJobId = async (
-  jobId: number
+  jobId: number,
 ): Promise<IJobSession[]> => {
   const queryParams = {
     jobId: jobId,
@@ -26,7 +26,7 @@ export const updateSession = async (sessionId: number, updatedData: any) => {
 };
 
 export const deleteSession = async (
-  sessionId: number
+  sessionId: number,
 ): Promise<ResponseData> => {
   const responseData = await sessionApi.delete(sessionId);
   return responseData;

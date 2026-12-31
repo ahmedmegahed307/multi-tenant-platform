@@ -9,6 +9,6 @@ namespace MultiTenantPlatform.Application.DTOs
     public class JobClosingDelayDto : EntityBaseDto
     {
         public required string Reason { get; set; }
-        public required int CompanyId { get; set; }
+        public required int TenantId { get; set; }
     }
 }

@@ -17,9 +17,9 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         public ContactRepository(AppDbContext context) : base(context)
         {
         }
-        public async Task<IEnumerable<Contact>> GetAllContactsByClientId(int clientId, int companyId)
+        public async Task<IEnumerable<Contact>> GetAllContactsByClientId(int clientId, int tenantId)
         {
-            return await AppDbContext.Contacts.Where(a => a.ClientId == clientId && a.Client.CompanyId == companyId).ToListAsync();
+            return await AppDbContext.Contacts.Where(a => a.ClientId == clientId && a.Client.TenantId == tenantId).ToListAsync();
         }
 
     }

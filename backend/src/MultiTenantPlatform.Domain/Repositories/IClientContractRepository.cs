@@ -8,21 +8,21 @@ namespace MultiTenantPlatform.Domain.Repositories
         : IGenericRepository<ClientContract>
     {
         Task<List<ClientContract>> GetContractsAsync(
-            int companyId,
+            int tenantId,
             int? clientId = null,
             bool? isActive = null);
 
         Task<ClientContract?> GetContractAsync(
             int id,
-            int companyId);
+            int tenantId);
 
         Task<bool> ContractRefExistsAsync(
-            int companyId,
+            int tenantId,
             string contractRef,
             int? excludeContractId = null);
 
         Task<bool> HasPMLinesAsync(
     int clientContractId,
-    int companyId);
+    int tenantId);
     }
 }

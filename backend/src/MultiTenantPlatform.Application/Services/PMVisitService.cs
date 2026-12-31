@@ -27,9 +27,9 @@ namespace MultiTenantPlatform.Application.Services
 
         public async Task<PMVisitDto> GetByIdAsync(int id)
         {
-            var companyId = GetCompanyId();
+            var tenantId = GetTenantId();
 
-            var visit = await GetVisitOrThrowAsync(id, companyId);
+            var visit = await GetVisitOrThrowAsync(id, tenantId);
 
             return _mapper.Map<PMVisitDto>(visit);
         }
@@ -38,7 +38,7 @@ namespace MultiTenantPlatform.Application.Services
             int id,
             PMVisitDto dto)
         {
-            var companyId = GetCompanyId();
+            var tenantId = GetTenantId();
 
             if (dto == null)
             {
@@ -62,7 +62,7 @@ namespace MultiTenantPlatform.Application.Services
                 async () =>
                 {
                     var visit = await GetVisitOrThrowAsync(
-                        id, companyId);
+                        id, tenantId);
 
                     if (PMVisitPlanner.IsGenerated(visit))
                     {
@@ -102,10 +102,10 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task<PMVisit> GetVisitOrThrowAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
             var visit = await _unitOfWork.PMVisitRepository
-                .GetVisitAsync(id, companyId);
+                .GetVisitAsync(id, tenantId);
 
             if (visit == null)
             {
@@ -114,9 +114,9 @@ namespace MultiTenantPlatform.Application.Services
             }
 
             if (visit.PMLine == null ||
-                visit.PMLine.CompanyId != companyId ||
+                visit.PMLine.TenantId != tenantId ||
                 visit.PMLine.ClientContract == null ||
-                visit.PMLine.ClientContract.CompanyId != companyId)
+                visit.PMLine.ClientContract.TenantId != tenantId)
             {
                 throw new InvalidOperationException(
                     "Invalid planned visit relationship.");
@@ -125,20 +125,20 @@ namespace MultiTenantPlatform.Application.Services
             return visit;
         }
 
-        private int GetCompanyId()
+        private int GetTenantId()
         {
             var currentUser =
                 _currentUserService.GetCurrentUser();
 
             if (currentUser == null ||
-                !currentUser.CompanyId.HasValue ||
-                currentUser.CompanyId.Value <= 0)
+                !currentUser.TenantId.HasValue ||
+                currentUser.TenantId.Value <= 0)
             {
                 throw new UnauthorizedAccessException(
-                    "Current user is not associated with a company.");
+                    "Current user is not associated with a tenant.");
             }
 
-            return currentUser.CompanyId.Value;
+            return currentUser.TenantId.Value;
         }
     }
 }

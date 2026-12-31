@@ -9,6 +9,6 @@
         public int? JobStatusId { get; set; }
         public int? JobPriorityId { get; set; }
         public int? ClientId { get; set; }
-        public int? CompanyId { get; set; }
+        public int? TenantId { get; set; }
     }
 }

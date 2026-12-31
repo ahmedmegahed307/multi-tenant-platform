@@ -7,7 +7,7 @@ const useUser = (isActive: boolean) => {
   const { user } = useAuthStore();
 
   return useQuery<IUser[], Error>({
-    queryKey: ["usersList", { isActive: isActive, companyId: user?.companyId }],
+    queryKey: ["usersList", { isActive: isActive, tenantId: user?.tenantId }],
     queryFn: getAllUsers,
   });
 };

@@ -60,7 +60,7 @@ const ReAssignJobPopup = ({ job, reAssignJobModal }: Props) => {
     const notification: INotification = {
       message: `${ENotification.JOBREASSIGN} ${job?.externalId}`,
       createdByUserId: user?.id,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     notificationQuery.mutateAsync(notification);
   };

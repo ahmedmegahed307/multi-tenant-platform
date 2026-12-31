@@ -73,7 +73,7 @@ function WhyChooseUsPage() {
             >
               Watch AI become your new favourite assistant. UK Field Service
               allows you to use AI for practical use, in the real world. You can
-              now view and manage your company's operations all within one
+              now view and manage your tenant's operations all within one
               system.
             </Text>
             <Text

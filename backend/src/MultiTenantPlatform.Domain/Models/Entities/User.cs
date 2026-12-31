@@ -2,9 +2,9 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class User : EntityBase, IActiveEntity, IMustHaveCompany
+    public class User : EntityBase, IActiveEntity, IMustHaveTenant
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public required string FirstName { get; set; }
         public required string LastName { get; set; }
         public string? FullName { get; set; }
@@ -33,7 +33,7 @@ namespace MultiTenantPlatform.Domain.Models.Entities
         public bool IsFirstLogin { get; set; } = true;
         public int? ClientId { get; set; }
 
-        public virtual Company Company { get; set; }
+        public virtual Tenant Tenant { get; set; }
         public virtual UserRole UserRole { get; set; }
         public virtual Address Address { get; set; }
 

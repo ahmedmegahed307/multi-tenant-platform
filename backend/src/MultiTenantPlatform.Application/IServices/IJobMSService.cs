@@ -14,6 +14,6 @@ namespace MultiTenantPlatform.Application.IServices
     Job createdJob,
     JobSubType? jobSubType = null);
 
-        Task RemoveUnusedAssetSheetsAsync(int jobId, int companyId);
+        Task RemoveUnusedAssetSheetsAsync(int jobId, int tenantId);
     }
 }

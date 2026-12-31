@@ -276,7 +276,7 @@ export const PRODUCT_FAQ = {
   items: [
     {
       q: "What can Dave actually see?",
-      a: "Your own data, and nothing else. The job queue, the site's full call out history, contacts, assets, open issues, tech comments, and the maintenance and call out sheets on the job. He does not reach into another company's records, and he does not answer from the open internet.",
+      a: "Your own data, and nothing else. The job queue, the site's full call out history, contacts, assets, open issues, tech comments, and the maintenance and call out sheets on the job. He does not reach into another tenant's records, and he does not answer from the open internet.",
     },
     {
       q: "What about certificates like CP12, EICR and F-Gas?",

@@ -2,7 +2,7 @@ import { IEntityBase } from "./IEntityBase";
 
 export interface IJobClosingDelay extends IEntityBase {
   reason: string;
-  companyId: number;
+  tenantId: number;
 }
 
 export default IJobClosingDelay;

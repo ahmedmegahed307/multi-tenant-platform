@@ -13,10 +13,10 @@ namespace MultiTenantPlatform.Application.IServices
         Task<Job> UpdateJobStatusAsync(int jobId, JobStatusDto dto);
         Task<Job> UpdateJobScheduleDate(int jobId, DateTime? scheduleDateEnd, int? ModifiedByUserId);
         Task<Job> LogJobFromVisitAsync(User currentUser, Job logJob, JobActionSourceEnum source);
-        Task<Dictionary<JobStatusEnum, int>> GetJobCountsByStatusAsync(int companyId);
+        Task<Dictionary<JobStatusEnum, int>> GetJobCountsByStatusAsync(int tenantId);
         Task<(int, IReadOnlyList<JobDto>)> GetAllJobsPagedAsync(
             bool isActive,
-            int companyId,
+            int tenantId,
             string keyword,
             string statusIds,
             int page,
@@ -26,7 +26,7 @@ namespace MultiTenantPlatform.Application.IServices
         //for export
         Task< IReadOnlyList<JobDto>> GetAllJobsAsync(
           bool isActive,
-          int companyId,
+          int tenantId,
           string keyword,
           string statusIds
         );
@@ -36,7 +36,7 @@ namespace MultiTenantPlatform.Application.IServices
         Task CreateMultipleJobs(List<JobDto> jobCreateDtos);
 
         // job details tabs
-        Task<JobDto> GetDetails(int jobId, int? companyId);
+        Task<JobDto> GetDetails(int jobId, int? tenantId);
         Task<JobDto> GetWorkDocketDetails(int jobId);
         Task<JobDto> GetServiceReportDetails(int jobId);
         Task<JobDto> GetSignature(int jobId);

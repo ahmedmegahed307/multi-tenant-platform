@@ -95,7 +95,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 throw new Exception("Invalid job");
             }
         }
-        public async Task<List<Job>> GetSLAMonitorCandidatesAsync(int companyId)
+        public async Task<List<Job>> GetSLAMonitorCandidatesAsync(int tenantId)
         {
             var activeStatuses = new[]
             {
@@ -105,7 +105,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return await _context.Set<Job>()
                 .AsNoTracking()
                 .Where(j =>
-                    j.CompanyId == companyId &&
+                    j.TenantId == tenantId &&
                     j.IsActive &&
                     !j.IsDeleted &&
                     j.JobStatusId.HasValue &&
@@ -213,15 +213,15 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Dictionary<int, int>> GetJobCountsByStatusAsync(int companyId)
+        public async Task<Dictionary<int, int>> GetJobCountsByStatusAsync(int tenantId)
         {
             return await AppDbContext.Jobs
-                .Where(x => x.CompanyId == companyId && x.IsActive)
+                .Where(x => x.TenantId == tenantId && x.IsActive)
                 .GroupBy(j => j.JobStatusId)
                 .Select(g => new { JobStatusId = g.Key, Count = g.Count() })
                 .ToDictionaryAsync(x => x.JobStatusId.Value, x => x.Count);
         }
-        public async Task<(int, IReadOnlyList<Job>)> GetAllJobPagedAsync(bool isActive, int companyId, string keyword, string statusIds, int page, int size)
+        public async Task<(int, IReadOnlyList<Job>)> GetAllJobPagedAsync(bool isActive, int tenantId, string keyword, string statusIds, int page, int size)
         {
             var query = AppDbContext?
                 .Jobs
@@ -232,7 +232,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .Include(j => j.JobStatus)
                 .Include(j => j.JobClosingDelay)
                 .Include(j => j.JobPriority)
-                .Where(j => j.CompanyId == companyId && j.IsActive == isActive)
+                .Where(j => j.TenantId == tenantId && j.IsActive == isActive)
                 .OrderByDescending(j => j.Id)
                 .AsNoTracking()!;
 
@@ -246,7 +246,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return (totalCount, items);
         }
 
-        public async Task<IReadOnlyList<Job>> GetAllJobAsync(bool isActive, int companyId, string keyword, string statusIds)
+        public async Task<IReadOnlyList<Job>> GetAllJobAsync(bool isActive, int tenantId, string keyword, string statusIds)
         {
             var query = AppDbContext?
                 .Jobs
@@ -257,7 +257,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .Include(j => j.JobStatus)
                 .Include(j => j.JobClosingDelay)
                 .Include(j => j.JobPriority)
-                .Where(j => j.CompanyId == companyId && j.IsActive == isActive)
+                .Where(j => j.TenantId == tenantId && j.IsActive == isActive)
                 .OrderByDescending(j => j.Id)
                 .AsNoTracking()!;
 
@@ -307,7 +307,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return query;
         }
 
-        public async Task<Job> GetDetails(int jobId, int? companyId)
+        public async Task<Job> GetDetails(int jobId, int? tenantId)
         {
             var details = await AppDbContext!.Jobs
                 .Include(j => j.Client)
@@ -321,7 +321,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .ThenInclude(j => j.EngineerAssigned)
                 .Include(j => j.JobPriority)
                 .FirstOrDefaultAsync(j => j.Id == jobId &&
-                 (companyId == 0 || (companyId != 0 && j.CompanyId == companyId)));
+                 (tenantId == 0 || (tenantId != 0 && j.TenantId == tenantId)));
             return details;
 
         }
@@ -356,7 +356,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .AsNoTracking()
                 .AsSplitQuery()
                 .Include(j => j.Client)
-                .Include(j => j.Company)
+                .Include(j => j.Tenant)
                 .Include(j => j.JobType)
                 .Include(j => j.JobSubType)
                 .Include(j => j.LeadEngineer)

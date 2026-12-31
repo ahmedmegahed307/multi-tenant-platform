@@ -162,13 +162,13 @@ export const usePMGenerationHistory = (year?: number, month?: number) => {
     queryKey: [
       "pmGenerationHistory",
       {
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
         year,
         month,
       },
     ],
     queryFn: () => getPMGenerationHistory(year, month),
-    enabled: !!user?.companyId,
+    enabled: !!user?.tenantId,
   });
 };
 
@@ -180,10 +180,10 @@ export const usePMGenerationHistoryById = (id: number) => {
       "pmGenerationHistoryById",
       {
         id,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       },
     ],
     queryFn: () => getPMGenerationHistoryById(id),
-    enabled: id > 0 && !!user?.companyId,
+    enabled: id > 0 && !!user?.tenantId,
   });
 };

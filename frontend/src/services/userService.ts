@@ -7,17 +7,17 @@ const UserApi = new Api<any>("/User");
 
 // Fetch all Users
 export const getAllUsers = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const getAllUsers = new Api<any>("/User/GetAllUsers");
 
-  const Users = await getAllUsers.getAll(isActive, companyId);
+  const Users = await getAllUsers.getAll(isActive, tenantId);
   return Users.data;
 };
 export const getAllEngineers = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const getAllEngineers = new Api<any>("/User/GetAllEngineers");
 
-  const Engineers = await getAllEngineers.getAll(isActive, companyId);
+  const Engineers = await getAllEngineers.getAll(isActive, tenantId);
   return Engineers.data;
 };
 
@@ -25,7 +25,7 @@ export const getUserById = async (id: number): Promise<IUser> => {
   const { user } = useAuthStore();
   const GetByIdApi = await new Api<any>("/User/" + id).getAll(
     undefined,
-    user.companyId,
+    user.tenantId,
   );
   return GetByIdApi.data;
 };
@@ -81,14 +81,14 @@ export const changePassword = async (
   email: string,
   currentPassword: string,
   newPassword: string,
-  companyId: number,
+  tenantId: number,
 ) => {
   const api = new Api<any>("/Auth/ChangePassword");
   const response = await api.post({
     email: email,
     currentPassword: currentPassword,
     newPassword: newPassword,
-    companyId: companyId,
+    tenantId: tenantId,
   });
   return response.data;
 };

@@ -13,13 +13,13 @@ const useClientContract = (clientId?: number, isActive?: boolean) => {
     queryKey: [
       "clientContractList",
       {
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
         clientId,
         isActive,
       },
     ],
     queryFn: () => getAllClientContracts(clientId, isActive),
-    enabled: !!user?.companyId,
+    enabled: !!user?.tenantId,
   });
 };
 
@@ -31,11 +31,11 @@ export const useClientContractById = (id: number) => {
       "clientContractById",
       {
         id,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       },
     ],
     queryFn: () => getClientContractById(id),
-    enabled: id > 0 && !!user?.companyId,
+    enabled: id > 0 && !!user?.tenantId,
   });
 };
 

@@ -63,7 +63,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return _dbSet.AnyAsync(predicate);
         }
 
-        public async Task<IEnumerable<TEntity>> GetAllAsync(bool? isActive = null, int? companyId = null, string? includeProperties = null)
+        public async Task<IEnumerable<TEntity>> GetAllAsync(bool? isActive = null, int? tenantId = null, string? includeProperties = null)
         {
             IQueryable<TEntity> query = _dbSet;
 
@@ -72,10 +72,10 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 query = query.Where(e => ((IActiveEntity)e).IsActive == isActive.Value);
             }
 
-            // Add a condition to filter by companyId if it's provided
-            if (companyId.HasValue && typeof(IMustHaveCompany).IsAssignableFrom(typeof(TEntity)))
+            // Add a condition to filter by tenantId if it's provided
+            if (tenantId.HasValue && typeof(IMustHaveTenant).IsAssignableFrom(typeof(TEntity)))
             {
-                query = query.Where(e => ((IMustHaveCompany)e).CompanyId == companyId.Value);
+                query = query.Where(e => ((IMustHaveTenant)e).TenantId == tenantId.Value);
             }
 
             if (includeProperties != null)
@@ -89,7 +89,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return await query.ToListAsync();
         }
 
-        public async Task<(int, IReadOnlyList<TEntity>)> GetAllPagedAsync(bool? isActive, int? companyId, string? includeProperties, int page, int size)
+        public async Task<(int, IReadOnlyList<TEntity>)> GetAllPagedAsync(bool? isActive, int? tenantId, string? includeProperties, int page, int size)
         {
             IQueryable<TEntity> query = _dbSet;
 
@@ -99,11 +99,11 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                     .Where(e => ((IActiveEntity)e).IsActive == isActive.Value);
             }
 
-            // Add a condition to filter by companyId if it's provided
-            if (companyId.HasValue && typeof(IMustHaveCompany).IsAssignableFrom(typeof(TEntity)))
+            // Add a condition to filter by tenantId if it's provided
+            if (tenantId.HasValue && typeof(IMustHaveTenant).IsAssignableFrom(typeof(TEntity)))
             {
                 query = query
-                    .Where(e => ((IMustHaveCompany)e).CompanyId == companyId.Value);
+                    .Where(e => ((IMustHaveTenant)e).TenantId == tenantId.Value);
             }
 
             if (includeProperties != null)
@@ -122,13 +122,13 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             return (query.Count(), await pagedList.ToListAsync());
         }
 
-        public async Task<TEntity> GetByIdAsync(int id, string? includeProperties = null, int? companyId = null)
+        public async Task<TEntity> GetByIdAsync(int id, string? includeProperties = null, int? tenantId = null)
         {
             IQueryable<TEntity> query = _dbSet;
 
-            if (companyId.HasValue && typeof(IMustHaveCompany).IsAssignableFrom(typeof(TEntity)))
+            if (tenantId.HasValue && typeof(IMustHaveTenant).IsAssignableFrom(typeof(TEntity)))
             {
-                query = query.Where(e => ((IMustHaveCompany)e).CompanyId == companyId.Value);
+                query = query.Where(e => ((IMustHaveTenant)e).TenantId == tenantId.Value);
             }
 
             if (includeProperties != null)

@@ -11,7 +11,7 @@ namespace MultiTenantPlatform.Application.IServices
     public interface IClientService : IService<Client, ClientDto>
     {
         Task<ClientDto> AddClientAsync(ClientDto dto);
-        Task<Client> GetByName(string name, int companyId);
+        Task<Client> GetByName(string name, int tenantId);
         Task<ClientImportResultDto> ImportClientsAsync(Stream stream);
     }
 }

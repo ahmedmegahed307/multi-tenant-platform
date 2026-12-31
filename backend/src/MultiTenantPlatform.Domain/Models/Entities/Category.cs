@@ -2,11 +2,11 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class Category : EntityBase, IMustHaveCompany, IActiveEntity
+    public class Category : EntityBase, IMustHaveTenant, IActiveEntity
     {
         public required string Name { get; set; }
         public required string Code { get; set; }
         public string? Description { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
     }
 }

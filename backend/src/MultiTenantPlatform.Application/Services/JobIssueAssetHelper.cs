@@ -19,7 +19,7 @@ namespace MultiTenantPlatform.Application.Services
 
             var assets = (await unitOfWork.AssetRepository.Where(
                 x => ids.Contains(x.Id)
-                    && x.CompanyId == job.CompanyId
+                    && x.TenantId == job.TenantId
                     && x.ClientId == job.ClientId
                     && x.IsActive
                     && !x.IsDeleted
@@ -50,7 +50,7 @@ namespace MultiTenantPlatform.Application.Services
 
                 issue.JobIssueAssets.Add(new JobIssueAsset
                 {
-                    CompanyId = job.CompanyId,
+                    TenantId = job.TenantId,
                     JobIssue = issue,
                     AssetId = asset.Id,
                     Asset = asset,

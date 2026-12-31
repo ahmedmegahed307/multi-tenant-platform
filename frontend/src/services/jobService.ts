@@ -9,15 +9,15 @@ import { ISLABreach } from "../interfaces/ISLA";
 const JobApi = new Api<any>("/Job");
 
 export const getAllJobs = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const getAll = new Api<any>("/Job/GetAll");
-  const Jobs = await getAll.getAll(isActive, companyId);
+  const Jobs = await getAll.getAll(isActive, tenantId);
   return Jobs.data;
 };
 
 export const getAllPagedJobs = async (
   isActive: boolean,
-  companyId: number,
+  tenantId: number,
   keyword: string,
   statusIds: string,
   page: number,
@@ -47,14 +47,14 @@ export const getAllPagedJobs = async (
 
   const queryString = queryParams.toString();
 
-  const getAll = new Api(`/Job/${companyId}/GetAll/Paged?${queryString}`);
+  const getAll = new Api(`/Job/${tenantId}/GetAll/Paged?${queryString}`);
   const pagedJobs = await getAll.get();
   return pagedJobs;
 };
 
 export const getAllAdminJobs = async (
   isActive: boolean,
-  companyId: number,
+  tenantId: number,
   keyword: string,
   statusIds: string,
 ) => {
@@ -74,15 +74,15 @@ export const getAllAdminJobs = async (
 
   const queryString = queryParams.toString();
 
-  const getAll = new Api(`/Job/${companyId}/GetAll?${queryString}`);
+  const getAll = new Api(`/Job/${tenantId}/GetAll?${queryString}`);
   const pagedJobs = await getAll.get();
   return pagedJobs;
 };
 
 export const getJobCounts = async ({ queryKey }: any) => {
-  const [, { companyId }] = queryKey;
+  const [, { tenantId }] = queryKey;
   const getJobsCount = new Api<any>("/Job/GetJobCountsByStatus");
-  const jobsCount = await getJobsCount.getAll(true, companyId);
+  const jobsCount = await getJobsCount.getAll(true, tenantId);
   return jobsCount.data;
 };
 
@@ -164,7 +164,7 @@ export const createJob = async (jobData: IJob) => {
   const formData = new FormData();
 
   // Append individual fields from jobData
-  formData.append("companyId", jobData.companyId.toString());
+  formData.append("tenantId", jobData.tenantId.toString());
   formData.append("clientId", jobData.clientId.toString());
   formData.append("siteId", jobData.siteId?.toString() || null);
   formData.append("contactId", jobData.contactId?.toString() || null);

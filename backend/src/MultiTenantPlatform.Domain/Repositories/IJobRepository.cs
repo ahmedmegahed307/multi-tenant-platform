@@ -7,11 +7,11 @@ namespace MultiTenantPlatform.Domain.Repositories
         Task<Job> GetJobByIdAsync(int id);
         Task<Job> LogJobFromVisitAsync(User user, Job logJob, int source);
         Task<IEnumerable<Job>> GetAllJobsByClientIdAsync(int clientId, int? jobStatusId);
-        Task<Dictionary<int, int>> GetJobCountsByStatusAsync(int companyId);
+        Task<Dictionary<int, int>> GetJobCountsByStatusAsync(int tenantId);
 
         Task<(int, IReadOnlyList<Job>)> GetAllJobPagedAsync(
             bool isActive,
-            int companyId,
+            int tenantId,
             string keyword,
             string statusIds,
             int page,
@@ -20,15 +20,15 @@ namespace MultiTenantPlatform.Domain.Repositories
 
         Task<IReadOnlyList<Job>> GetAllJobAsync(
             bool isActive,
-            int companyId,
+            int tenantId,
             string keyword,
             string statusIds
         );
 
-        Task<Job> GetDetails(int jobId, int? companyId);
+        Task<Job> GetDetails(int jobId, int? tenantId);
         Task<Job> GetWorkDocketDetails(int jobId);
         Task<Job> GetServiceReportDetails(int jobId);
         Task<Job> GetSignature(int jobId);
-        Task<List<Job>> GetSLAMonitorCandidatesAsync(int companyId);
+        Task<List<Job>> GetSLAMonitorCandidatesAsync(int tenantId);
     }
 }

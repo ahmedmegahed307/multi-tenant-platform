@@ -3,6 +3,6 @@ export interface ISignUp {
   lastName?: string;
   email?: string;
   password?: string;
-  companyName?: string;
+  tenantName?: string;
   isActive?: boolean;
 }

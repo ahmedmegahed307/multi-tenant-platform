@@ -6,8 +6,8 @@ import Api from "./api-fetch";
 const contactApi = new Api<any>("/Contact");
 
 export const getAllContacts = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const contacts = await contactApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const contacts = await contactApi.getAll(isActive, tenantId);
   return contacts.data;
 };
 
@@ -17,7 +17,7 @@ export const getAllContactsByClientId = async (
   const { user } = useAuthStore();
   const queryParams = {
     clientId: clientId,
-    companyId: user.companyId,
+    tenantId: user.tenantId,
   };
   const contactsApi = new Api<any>("/Contact/GetAllByClientId");
   const contacts = await contactsApi.get(queryParams);

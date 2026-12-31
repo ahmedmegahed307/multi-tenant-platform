@@ -30,15 +30,14 @@ const useJobMutation = (onUpdateOrDelete: () => void, isUpdate: boolean) => {
           queryKey: ["jobDetails"],
         });
         queryClient.invalidateQueries({
-          queryKey: ["scheduler", { companyId: user?.companyId }],
+          queryKey: ["scheduler", { tenantId: user?.tenantId }],
         });
         // handle success
         toast({
           title: "Success",
-          description:
-            isUpdate
-              ? "Job has been updated successfully!"
-              : "Job has been Deactivated successfully!",
+          description: isUpdate
+            ? "Job has been updated successfully!"
+            : "Job has been Deactivated successfully!",
           status: "success",
           duration: 5000,
           position: "top",
@@ -48,7 +47,7 @@ const useJobMutation = (onUpdateOrDelete: () => void, isUpdate: boolean) => {
         onUpdateOrDelete();
       },
       onError: (error: any) => {
-       toast({
+        toast({
           title: "Error",
           description: error?.response?.data?.Message || error.message,
           status: "error",
@@ -57,7 +56,7 @@ const useJobMutation = (onUpdateOrDelete: () => void, isUpdate: boolean) => {
           isClosable: true,
         });
       },
-    }
+    },
   );
 };
 

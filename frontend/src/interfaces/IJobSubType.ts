@@ -5,5 +5,5 @@ export interface IJobSubType extends IEntityBase {
   name?: string;
   jobTypeId?: number;
   jobType?: IJobType;
-  companyId?: number;
+  tenantId?: number;
 }

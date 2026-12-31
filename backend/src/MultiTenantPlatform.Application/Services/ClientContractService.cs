@@ -30,7 +30,7 @@ namespace MultiTenantPlatform.Application.Services
             int? clientId = null,
             bool? isActive = null)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             if (clientId.HasValue && clientId.Value <= 0)
             {
@@ -41,7 +41,7 @@ namespace MultiTenantPlatform.Application.Services
             var contracts = await _unitOfWork
                 .ClientContractRepository
                 .GetContractsAsync(
-                    currentUser.CompanyId,
+                    currentUser.TenantId,
                     clientId,
                     isActive);
 
@@ -50,11 +50,11 @@ namespace MultiTenantPlatform.Application.Services
 
         public async Task<ClientContractDto> GetByIdAsync(int id)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             var contract = await GetContractOrThrowAsync(
                 id,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             return _mapper.Map<ClientContractDto>(contract);
         }
@@ -62,25 +62,25 @@ namespace MultiTenantPlatform.Application.Services
         public async Task<ClientContractDto> AddAsync(
             ClientContractDto dto)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             ValidateContract(dto);
 
-            // Validate that the client belongs to the current company.
+            // Validate that the client belongs to the current tenant.
             await ValidateClientAsync(
                 dto.ClientId,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             // Validate the contract reference.
             await ValidateContractReferenceAsync(
                 dto.ContractRef,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             var contract = _mapper.Map<ClientContract>(dto);
 
             // System-managed properties.
             contract.Id = 0;
-            contract.CompanyId = currentUser.CompanyId;
+            contract.TenantId = currentUser.TenantId;
             contract.CreatedByUserId = currentUser.UserId;
             contract.CreatedAt = DateTimeOffset.UtcNow;
             contract.IsDeleted = false;
@@ -105,11 +105,11 @@ namespace MultiTenantPlatform.Application.Services
             int id,
             ClientContractDto dto)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             var contract = await GetContractOrThrowAsync(
                 id,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             ValidateContract(dto);
 
@@ -121,7 +121,7 @@ namespace MultiTenantPlatform.Application.Services
                     .ClientContractRepository
                     .HasPMLinesAsync(
                         contract.Id,
-                        currentUser.CompanyId);
+                        currentUser.TenantId);
 
                 if (hasPMLines)
                 {
@@ -138,13 +138,13 @@ namespace MultiTenantPlatform.Application.Services
             {
                 await ValidateClientAsync(
                     dto.ClientId,
-                    currentUser.CompanyId);
+                    currentUser.TenantId);
             }
 
             // Exclude the current contract from the duplicate check.
             await ValidateContractReferenceAsync(
                 dto.ContractRef,
-                currentUser.CompanyId,
+                currentUser.TenantId,
                 contract.Id);
 
             // Update permitted properties only.
@@ -179,18 +179,18 @@ namespace MultiTenantPlatform.Application.Services
             int id,
             bool isActive)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             var contract = await GetContractOrThrowAsync(
                 id,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             // Do not activate contracts belonging to inactive clients.
             if (isActive)
             {
                 await ValidateClientAsync(
                     contract.ClientId,
-                    currentUser.CompanyId);
+                    currentUser.TenantId);
             }
 
             contract.IsActive = isActive;
@@ -212,17 +212,17 @@ namespace MultiTenantPlatform.Application.Services
         }
         private async Task RemoveCoreAsync(int id)
         {
-            var currentUser = GetCurrentCompanyUser();
+            var currentUser = GetCurrentTenantUser();
 
             var contract = await GetContractOrThrowAsync(
                 id,
-                currentUser.CompanyId);
+                currentUser.TenantId);
 
             var hasPMLines = await _unitOfWork
                 .ClientContractRepository
                 .HasPMLinesAsync(
                     contract.Id,
-                    currentUser.CompanyId);
+                    currentUser.TenantId);
 
             if (hasPMLines)
             {
@@ -249,14 +249,14 @@ namespace MultiTenantPlatform.Application.Services
             var lines = await _unitOfWork.PMLineRepository
                 .GetLinesByContractIdAsync(
                     contract.Id,
-                    contract.CompanyId);
+                    contract.TenantId);
 
             foreach (var existingLine in lines)
             {
                 var line = await _unitOfWork.PMLineRepository
                     .GetLineAsync(
                         existingLine.Id,
-                        contract.CompanyId);
+                        contract.TenantId);
 
                 if (line == null)
                 {
@@ -266,7 +266,7 @@ namespace MultiTenantPlatform.Application.Services
                 var visits = await _unitOfWork.PMVisitRepository
                     .GetAllOccurrencesAsync(
                         line.Id,
-                        contract.CompanyId);
+                        contract.TenantId);
 
                 var planningEndDate =
                     PMVisitPlanner.GetPlanningEndDate(
@@ -281,28 +281,28 @@ namespace MultiTenantPlatform.Application.Services
                     userId);
             }
         }
-        private (int CompanyId, int UserId)
-            GetCurrentCompanyUser()
+        private (int TenantId, int UserId)
+            GetCurrentTenantUser()
         {
             var currentUser = _currentUserService.GetCurrentUser();
 
             if (currentUser == null ||
-                !currentUser.CompanyId.HasValue ||
-                currentUser.CompanyId.Value <= 0)
+                !currentUser.TenantId.HasValue ||
+                currentUser.TenantId.Value <= 0)
             {
                 throw new UnauthorizedAccessException(
-                    "Current user is not associated with a company.");
+                    "Current user is not associated with a tenant.");
             }
 
             return (
-                currentUser.CompanyId.Value,
+                currentUser.TenantId.Value,
                 currentUser.UserId
             );
         }
 
         private async Task<ClientContract> GetContractOrThrowAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
             if (id <= 0)
             {
@@ -312,7 +312,7 @@ namespace MultiTenantPlatform.Application.Services
 
             var contract = await _unitOfWork
                 .ClientContractRepository
-                .GetContractAsync(id, companyId);
+                .GetContractAsync(id, tenantId);
 
             if (contract == null)
             {
@@ -325,7 +325,7 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task ValidateClientAsync(
             int clientId,
-            int companyId)
+            int tenantId)
         {
             if (clientId <= 0)
             {
@@ -337,7 +337,7 @@ namespace MultiTenantPlatform.Application.Services
                 .ClientRepository
                 .Where(x =>
                     x.Id == clientId &&
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted))
                 .FirstOrDefault();
@@ -351,13 +351,13 @@ namespace MultiTenantPlatform.Application.Services
 
         private async Task ValidateContractReferenceAsync(
             string contractRef,
-            int companyId,
+            int tenantId,
             int? excludeContractId = null)
         {
             var exists = await _unitOfWork
                 .ClientContractRepository
                 .ContractRefExistsAsync(
-                    companyId,
+                    tenantId,
                     contractRef,
                     excludeContractId);
 

@@ -247,7 +247,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 EngineerId = engineerId,
 
-                CompanyId = engineer.CompanyId,
+                TenantId = engineer.TenantId,
 
                 Latitude = dto.Latitude,
 
@@ -270,14 +270,14 @@ namespace MultiTenantPlatform.Application.Services
 
             await _unitOfWork.CommitAsync();
         }
-        public async Task<IEnumerable<EngineerLocationDto>> GetLatestEngineerLocationsTodayAsync(int companyId)
+        public async Task<IEnumerable<EngineerLocationDto>> GetLatestEngineerLocationsTodayAsync(int tenantId)
         {
             var today = DateTime.UtcNow.Date;
             var tomorrow = today.AddDays(1);
 
             var locations =
                 await _unitOfWork.EngineerLocationRepository.Where(x =>
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     x.ActionDate >= today &&
                     x.ActionDate < tomorrow,"Engineer");
@@ -296,7 +296,7 @@ namespace MultiTenantPlatform.Application.Services
                     EngineerId = x.EngineerId,
                     EngineerName = x.Engineer?.FullName,
 
-                    CompanyId = x.CompanyId,
+                    TenantId = x.TenantId,
 
                     Latitude = x.Latitude,
 
@@ -366,7 +366,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 var msJob = new JobMS
                 {
-                    CompanyId = job.CompanyId,
+                    TenantId = job.TenantId,
                     JobId = job.Id,
                     MaintenanceSheetId = ms.Id,
                     CreatedAt = DateTimeOffset.Now,

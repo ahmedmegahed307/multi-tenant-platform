@@ -7,7 +7,7 @@ export const GetJobQueryData = async (
   jobQueryFormData: JobQueryFormData,
 ): Promise<IJob[]> => {
   const queryParams = {
-    companyId: jobQueryFormData.companyId,
+    tenantId: jobQueryFormData.tenantId,
     dateFrom: jobQueryFormData.dateFrom.toString(),
     dateTo: jobQueryFormData.dateTo.toString(),
     jobTypeId: jobQueryFormData.jobTypeId,
@@ -24,7 +24,7 @@ export const GetTimeSheetData = async (
   timeSheetFormData: TimeSheetFormData,
 ): Promise<any[]> => {
   const queryParams = {
-    companyId: timeSheetFormData.companyId,
+    tenantId: timeSheetFormData.tenantId,
     dateFrom: timeSheetFormData.dateFrom.toString(),
     dateTo: timeSheetFormData.dateTo.toString(),
     engineersId: timeSheetFormData.engineersId

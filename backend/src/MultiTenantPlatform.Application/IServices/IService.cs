@@ -4,9 +4,9 @@ public interface IService<TEntity, TDto> where TEntity : class where TDto : clas
 {
     Task<TDto> AddAsync(TDto dto);
     Task<IEnumerable<TDto>> AddRangeAsync(IEnumerable<TDto> dtos);
-    Task<IEnumerable<TDto>> GetAllAsync(bool? isActive = null, int? companyId = null, string? includeProperties = null);
-    Task<(int, IReadOnlyList<TDto>)> GetAllPagedAsync(bool? isActive, int? companyId, string? includeProperties, int page, int size);
-    Task<TDto> GetByIdAsync(int id,  string? includeProperties = null, int? companyId = null);
+    Task<IEnumerable<TDto>> GetAllAsync(bool? isActive = null, int? tenantId = null, string? includeProperties = null);
+    Task<(int, IReadOnlyList<TDto>)> GetAllPagedAsync(bool? isActive, int? tenantId, string? includeProperties, int page, int size);
+    Task<TDto> GetByIdAsync(int id,  string? includeProperties = null, int? tenantId = null);
     void Remove(TDto dto);
     void Restore(TDto dto);
     void RemoveRange(IEnumerable<TEntity> entities);

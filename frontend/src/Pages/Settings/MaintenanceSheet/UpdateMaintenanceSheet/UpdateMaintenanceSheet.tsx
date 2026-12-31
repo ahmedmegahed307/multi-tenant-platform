@@ -84,7 +84,7 @@ const UpdateMaintenanceSheet = () => {
       description: data.description,
       isMandatory: isReq ?? maintenanceSheet?.isMandatory,
       visibleOn: data.visibleOn ?? maintenanceSheet?.visibleOn,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     msMutation.mutateAsync(updatedMaintenanceSheet);
   };

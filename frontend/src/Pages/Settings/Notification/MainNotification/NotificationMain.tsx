@@ -45,19 +45,19 @@ const NotificationGroupMockUp = [
     id: 1,
     name: "Notification Group 1",
     engineersId: [1, 2, 3],
-    companyId: 1,
+    tenantId: 1,
   },
   {
     id: 2,
     name: "Notification Group 2",
     engineersId: [4, 5, 6],
-    companyId: 1,
+    tenantId: 1,
   },
   {
     id: 3,
     name: "Notification Group 3",
     engineersId: [7, 8, 9],
-    companyId: 1,
+    tenantId: 1,
   },
 ];
 
@@ -75,7 +75,7 @@ const NotificationMain = () => {
       message: data.message,
       type: data.type,
       notificationGroupId: parseInt(data.notificatioGroupId),
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       id: 0,
       createdByUserId: user?.id || 0,
     };
@@ -94,7 +94,7 @@ const NotificationMain = () => {
       message: data.message,
       type: data.type,
       notificationGroupId: parseInt(data.notificatioGroupId),
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       id: updateNotification?.id || 0,
     };
   };

@@ -2,7 +2,7 @@
 {
     public class JobMSDto : EntityBaseDto
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int JobId { get; set; }
         public int? AssetId { get; set; }
         public int MaintenanceSheetId { get; set; }

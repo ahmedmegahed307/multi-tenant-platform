@@ -9,7 +9,7 @@ const useAssetManufacturer = () => {
   return useQuery<IAssetManufacturer[], Error>({
     queryKey: [
       "assetManufacturerList",
-      { isActive: true, companyId: user?.companyId },
+      { isActive: true, tenantId: user?.tenantId },
     ],
     queryFn: getAllAssetManufacturers,
   });

@@ -13,18 +13,12 @@ interface Props {
   logo: string;
   testimony: string;
   name: string;
-  company: string;
+  tenant: string;
   stars: number;
   dataValue: number;
 }
 
-function TestimonialItem({
-  logo,
-  testimony,
-  name,
-  company,
-  stars,
-}: Props) {
+function TestimonialItem({ logo, testimony, name, tenant, stars }: Props) {
   return (
     <Card
       minH="320px"
@@ -72,7 +66,7 @@ function TestimonialItem({
               fontSize="13px"
               color="rgb(96, 95, 95)"
             >
-              {company}
+              {tenant}
             </Text>
             <HStack mt={2}>
               {[...Array(stars)].map((_, index) => (

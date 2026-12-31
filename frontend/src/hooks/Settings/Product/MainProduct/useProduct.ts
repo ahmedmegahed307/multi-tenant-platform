@@ -7,7 +7,7 @@ const useProduct = () => {
   const { user } = useAuthStore();
 
   return useQuery<IProduct[], Error>({
-    queryKey: ["productList", { isActive: true, companyId: user?.companyId }],
+    queryKey: ["productList", { isActive: true, tenantId: user?.tenantId }],
     queryFn: getAllProducts,
   });
 };

@@ -32,17 +32,17 @@ import signUpImage from "../../assets/img/authentication/signup.png";
 import plumbImage from "../../assets/img/authentication/plumb.png";
 import calendarImage from "../../assets/img/authentication/calendar-tick.png";
 import hamerImage from "../../assets/img/authentication/judge.png";
-import { ECompanySize } from "../../enums/ECompanySize";
 import mainLogowithText from "../../assets/icons/shared/mainLogowithText";
 import AfsgoLogo from "../../assets/img/branding/AfsgoLogo";
 import LeftArrow from "../../assets/icons/shared/LeftArrow";
 import useInitialSignUpValidation from "../../hooks/Authentication/useInitialSignUpValidation";
 import Carousel from "./Carousel";
 import { CheckIcon, CloseIcon } from "@chakra-ui/icons";
+import { ETenantSize } from "../../enums/ETenantSizeSize";
 const schema = z.object({
-  companyName: z
+  tenantName: z
     .string()
-    .min(3, { message: "Company Name must be at least 3 characters" }),
+    .min(3, { message: "Tenant Name must be at least 3 characters" }),
   firstName: z
     .string()
     .min(3, { message: "First Name must be at least 3 characters" }),
@@ -50,7 +50,7 @@ const schema = z.object({
     .string()
     .min(3, { message: "Last Name must be at least 3 characters" }),
   email: z.string().email({ message: "Invalid email" }),
-  companySize: z.string().min(1, { message: "Company Size is Required" }),
+  tenantSize: z.string().min(1, { message: "Tenant Size is Required" }),
   primaryIndustry: z.string().optional(),
 });
 
@@ -305,19 +305,19 @@ const SignUp = () => {
                 </FormControl>
               </GridItem>
 
-              {/* Company Name */}
+              {/* Tenant Name */}
               <GridItem>
-                <FormControl isInvalid={!!errors.companyName}>
-                  <RequiredFormLabel label="Company name" />
+                <FormControl isInvalid={!!errors.tenantName}>
+                  <RequiredFormLabel label="Tenant name" />
                   <Input
                     focusBorderColor="Primary.500"
                     h={12}
                     borderRadius={10}
-                    {...register("companyName")}
-                    placeholder="Enter company name"
+                    {...register("tenantName")}
+                    placeholder="Enter tenant name"
                   />
                   <FormErrorMessage>
-                    {errors.companyName?.message.toString()}
+                    {errors.tenantName?.message.toString()}
                   </FormErrorMessage>
                 </FormControl>
               </GridItem>
@@ -440,7 +440,7 @@ const SignUp = () => {
                 </FormControl>
               </GridItem>
               <GridItem>
-                <FormControl isInvalid={!!errors.companySize}>
+                <FormControl isInvalid={!!errors.tenantSize}>
                   <RequiredFormLabel
                     label={`How many people will be using UK Field Service?`}
                   />
@@ -448,22 +448,22 @@ const SignUp = () => {
                     h={12}
                     borderRadius={10}
                     focusBorderColor="Primary.500"
-                    placeholder="Select company size"
-                    {...register("companySize")}
+                    placeholder="Select tenant size"
+                    {...register("tenantSize")}
                   >
-                    <option value={ECompanySize.UP_TO_5_USERS}>
+                    <option value={ETenantSize.UP_TO_5_USERS}>
                       Up to 5 users
                     </option>
-                    <option value={ECompanySize.UP_TO_10_USERS}>
+                    <option value={ETenantSize.UP_TO_10_USERS}>
                       Up to 10 users
                     </option>
-                    <option value={ECompanySize.UP_TO_11_PLUS_USERS}>
+                    <option value={ETenantSize.UP_TO_11_PLUS_USERS}>
                       11+ users
                     </option>
                   </Select>
-                  {errors.companySize && (
+                  {errors.tenantSize && (
                     <FormErrorMessage color="red">
-                      {errors.companySize.message.toString()}
+                      {errors.tenantSize.message.toString()}
                     </FormErrorMessage>
                   )}
                 </FormControl>

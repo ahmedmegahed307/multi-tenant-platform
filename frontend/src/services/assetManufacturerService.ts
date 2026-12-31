@@ -7,37 +7,37 @@ const AssetManufacturerApi = new Api<any>("/AssetManufacturer");
 // Fetch all AssetManufacturers
 
 export const getAllAssetManufacturers = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const AssetManufacturers = await AssetManufacturerApi.getAll(
     isActive,
-    companyId
+    tenantId,
   );
   return AssetManufacturers.data;
 };
 
 export const updateAssetManufacturer = async (
   AssetManufacturerId: number,
-  updatedData: any
+  updatedData: any,
 ) => {
   const updatedAssetManufacturer = await AssetManufacturerApi.update(
     AssetManufacturerId,
-    updatedData
+    updatedData,
   );
   return updatedAssetManufacturer;
 };
 
 export const deleteAssetManufacturer = async (
-  AssetManufacturerId: number
+  AssetManufacturerId: number,
 ): Promise<ResponseData> => {
   const responseData = await AssetManufacturerApi.delete(AssetManufacturerId);
   return responseData;
 };
 
 export const createAssetManufacturer = async (
-  AssetManufacturerData: AssetManufacturer
+  AssetManufacturerData: AssetManufacturer,
 ) => {
   const newAssetManufacturer = await AssetManufacturerApi.post(
-    AssetManufacturerData
+    AssetManufacturerData,
   );
   return newAssetManufacturer;
 };

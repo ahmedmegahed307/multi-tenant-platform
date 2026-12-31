@@ -9,7 +9,7 @@ const useProductCategory = () => {
   return useQuery<IProductCategory[], Error>({
     queryKey: [
       "productCategoryList",
-      { isActive: true, companyId: user?.companyId },
+      { isActive: true, tenantId: user?.tenantId },
     ],
     queryFn: getAllProductCategories,
   });

@@ -9,22 +9,22 @@ namespace MultiTenantPlatform.Domain.Repositories
     {
         Task<List<PMLine>> GetLinesByContractIdAsync(
             int clientContractId,
-            int companyId);
+            int tenantId);
 
         Task<PMLine?> GetLineAsync(
             int id,
-            int companyId);
+            int tenantId);
 
         Task<List<PMLineAsset>> GetAssetLinksAsync(
             int pmLineId,
-            int companyId);
+            int tenantId);
 
         Task<int> GetLastExternalIdAsync(
             int clientContractId,
-            int companyId);
+            int tenantId);
 
         Task<List<int>> GetPlanningLineIdsAsync(
-    int companyId,
+    int tenantId,
     DateOnly throughDate);
     }
 }

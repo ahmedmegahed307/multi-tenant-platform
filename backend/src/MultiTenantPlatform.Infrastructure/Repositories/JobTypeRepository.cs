@@ -12,10 +12,10 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         public JobTypeRepository(AppDbContext context) : base(context)
         {
         }
-        public async Task<JobType> GetByName(string name, int companyId)
+        public async Task<JobType> GetByName(string name, int tenantId)
         {
             // First, try to find an exact match on the name (case-insensitive).
-            var exactMatch = await AppDbContext?.JobTypes.FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower() && c.CompanyId == companyId);
+            var exactMatch = await AppDbContext?.JobTypes.FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower() && c.TenantId == tenantId);
 
             if (exactMatch != null)
             {
@@ -23,7 +23,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             }
 
             // If no exact match is found, try to find a partial match (contains).
-            var partialMatch = await AppDbContext?.JobTypes.FirstOrDefaultAsync(c => c.Name.ToLower().Contains(name.ToLower()) && c.CompanyId == companyId);
+            var partialMatch = await AppDbContext?.JobTypes.FirstOrDefaultAsync(c => c.Name.ToLower().Contains(name.ToLower()) && c.TenantId == tenantId);
 
             if (partialMatch != null)
             {
@@ -31,7 +31,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             }
 
             // If no partial match is found, try to find a similar sounding name.
-            var similarJobType = await AppDbContext?.JobTypes.FirstOrDefaultAsync(c => AppDbContext.SoundsLike(c.Name.ToLower()) == AppDbContext.SoundsLike(name.ToLower()) && c.CompanyId == companyId);
+            var similarJobType = await AppDbContext?.JobTypes.FirstOrDefaultAsync(c => AppDbContext.SoundsLike(c.Name.ToLower()) == AppDbContext.SoundsLike(name.ToLower()) && c.TenantId == tenantId);
 
             if (similarJobType != null)
             {

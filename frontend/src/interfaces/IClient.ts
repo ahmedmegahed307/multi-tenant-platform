@@ -26,7 +26,7 @@ export interface IClient extends IEntityBase {
   logoUrl?: string;
   email?: string;
   phone?: string;
-  companyId?: number;
+  tenantId?: number;
   siteType?: string;
   contacts?: IContact[];
   assets?: IAsset[];

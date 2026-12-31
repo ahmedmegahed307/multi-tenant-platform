@@ -7,7 +7,7 @@ const useClient = (enabled?: boolean) => {
   const { user } = useAuthStore();
 
   return useQuery<IClient[], Error>({
-    queryKey: ["clientList", { isActive: true, companyId: user?.companyId }],
+    queryKey: ["clientList", { isActive: true, tenantId: user?.tenantId }],
     queryFn: getAllClients,
     enabled: enabled ? enabled : true,
   });

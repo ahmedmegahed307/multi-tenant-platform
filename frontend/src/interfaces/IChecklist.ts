@@ -1,13 +1,13 @@
 import { IEntityBase } from "./IEntityBase";
-import { ICompany } from "./ICompany";
+import { ITenant } from "./ITenant";
 
 export interface IChecklist extends IEntityBase {
   title?: string;
   required?: boolean;
-  companyId?: number;
+  tenantId?: number;
   description?: string;
   completed?: boolean;
 
   // Virtual relationships
-  company?: ICompany;
+  tenant?: ITenant;
 }

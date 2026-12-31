@@ -12,26 +12,26 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         public UserRepository(AppDbContext context) : base(context)
         {
         }
-        public async Task<IEnumerable<User>> GetAllUsers(bool isActive, int companyId)
+        public async Task<IEnumerable<User>> GetAllUsers(bool isActive, int tenantId)
         {
-           return await AppDbContext.Users.Where(x => x.IsActive == isActive && x.CompanyId == companyId && (x.UserRoleId ==1 || x.UserRoleId == 3)).ToListAsync();
+           return await AppDbContext.Users.Where(x => x.IsActive == isActive && x.TenantId == tenantId && (x.UserRoleId ==1 || x.UserRoleId == 3)).ToListAsync();
         }
-        public async Task<IEnumerable<User>> GetEngineers(bool isActive, int companyId)
+        public async Task<IEnumerable<User>> GetEngineers(bool isActive, int tenantId)
         {
             //TODO: enum to be used
-            return await AppDbContext.Users.Where(x => x.UserRole.Id ==3&& x.IsActive == isActive && x.CompanyId == companyId).ToListAsync();
+            return await AppDbContext.Users.Where(x => x.UserRole.Id ==3&& x.IsActive == isActive && x.TenantId == tenantId).ToListAsync();
         }
 
         
         public User? GetById(int id) => AppDbContext.Users.Where(x => x.Id == id)
                .Include(x => x.UserRole)
                .FirstOrDefault();
-        public async Task<User> GetEngineerByName(string name, int companyId)
+        public async Task<User> GetEngineerByName(string name, int tenantId)
         {
             //TODO: enum to be used
             var exactMatch = await AppDbContext?.Users.FirstOrDefaultAsync(c =>
              (c.FirstName.ToLower() == name.ToLower() || c.LastName.ToLower() == name.ToLower()) &&
-          c.CompanyId == companyId &&
+          c.TenantId == tenantId &&
           c.UserRoleId ==3);
 
             if (exactMatch != null)
@@ -42,7 +42,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             // If no exact match is found, try to find a partial match (contains) in the first name or last name.
             var partialMatch = await AppDbContext?.Users.FirstOrDefaultAsync(c =>
          (c.FirstName.ToLower().Contains(name.ToLower()) || c.LastName.ToLower().Contains(name.ToLower())) &&
-         c.CompanyId == companyId &&
+         c.TenantId == tenantId &&
          c.UserRoleId == 3);
 
             if (partialMatch != null)
@@ -54,7 +54,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             var similarUser = await AppDbContext?.Users.FirstOrDefaultAsync(c =>
          (AppDbContext.SoundsLike(c.FirstName.ToLower()) == AppDbContext.SoundsLike(name.ToLower()) ||
           AppDbContext.SoundsLike(c.LastName.ToLower()) == AppDbContext.SoundsLike(name.ToLower())) &&
-          c.CompanyId == companyId &&
+          c.TenantId == tenantId &&
          c.UserRoleId == 3);
 
             if (similarUser != null)
@@ -68,7 +68,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         }
         public async Task<User?> GetByConfirmationTokenAsync(string token)
         {
-            return await AppDbContext!.Users.Include(u=>u.Company).FirstOrDefaultAsync(u => u.GeneratedPassword == token);
+            return await AppDbContext!.Users.Include(u=>u.Tenant).FirstOrDefaultAsync(u => u.GeneratedPassword == token);
         }
 
         

@@ -24,7 +24,7 @@ const useJobScheduleDateMutation = () => {
           queryKey: ["jobById"],
         });
         queryClient.invalidateQueries({
-          queryKey: ["scheduler", { companyId: user?.companyId }],
+          queryKey: ["scheduler", { tenantId: user?.tenantId }],
         });
       },
       onError: (error: any) => {
@@ -37,7 +37,7 @@ const useJobScheduleDateMutation = () => {
           isClosable: true,
         });
       },
-    }
+    },
   );
 };
 

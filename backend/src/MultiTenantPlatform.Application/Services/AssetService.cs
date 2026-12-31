@@ -19,9 +19,9 @@ namespace MultiTenantPlatform.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<AssetDto>> GetAllByClientId(int clientId, int companyId)
+        public async Task<IEnumerable<AssetDto>> GetAllByClientId(int clientId, int tenantId)
         {
-            var assets = await _unitOfWork.AssetRepository.GetAllByClientId(clientId, companyId);
+            var assets = await _unitOfWork.AssetRepository.GetAllByClientId(clientId, tenantId);
 
             return _mapper.Map<IEnumerable<AssetDto>>(assets);
         }

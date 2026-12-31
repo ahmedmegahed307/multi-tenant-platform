@@ -20,7 +20,7 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
 
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.CompanyId)
+            builder.Property(x => x.TenantId)
                 .IsRequired();
 
             builder.Property(x => x.ClientId)
@@ -42,10 +42,10 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
                 .HasConversion<DateOnlyConverter>()
                 .HasColumnType("date");
 
-            // Contract reference must be unique within a company.
+            // Contract reference must be unique within a tenant.
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.ContractRef
             })
             .IsUnique();
@@ -53,7 +53,7 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
             // Used for retrieving contracts by client.
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.ClientId
             });
 
@@ -63,10 +63,10 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
                 .HasForeignKey(x => x.ClientId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Company relationship.
-            builder.HasOne<Company>()
+            // Tenant relationship.
+            builder.HasOne<Tenant>()
                 .WithMany()
-                .HasForeignKey(x => x.CompanyId)
+                .HasForeignKey(x => x.TenantId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }

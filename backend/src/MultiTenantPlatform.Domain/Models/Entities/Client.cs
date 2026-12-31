@@ -2,7 +2,7 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class Client : EntityBase, IActiveEntity, IMustHaveCompany
+    public class Client : EntityBase, IActiveEntity, IMustHaveTenant
     {
         public required string Name { get; set; }
         public string? PrimaryFinancialName { get; set; }
@@ -16,7 +16,7 @@ namespace MultiTenantPlatform.Domain.Models.Entities
         public string? Fax { get; set; }
         public string? LogoUrl { get; set; }
         public string? Code { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? ParentClientId { get; set; } // if null, then standalone client, otherwise, it's a site of the parent client
         public virtual Client? ParentClient { get; set; }
         public string? AddressLine1 { get; set; }

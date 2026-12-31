@@ -7,10 +7,10 @@ namespace MultiTenantPlatform.Application.IServices
 {
     public interface IUserService : IService<User, UserDto>
     {
-        Task<IEnumerable<UserDto>> GetAllEngineers(bool isActive, int companyId);
-        Task<IEnumerable<UserDto>> GetAllUsers(bool isActive, int companyId);
-        Task<UserDto> GetEngineerByName(string name, int companyId);
-        UserDto GetByEmail(string email, int companyId);
+        Task<IEnumerable<UserDto>> GetAllEngineers(bool isActive, int tenantId);
+        Task<IEnumerable<UserDto>> GetAllUsers(bool isActive, int tenantId);
+        Task<UserDto> GetEngineerByName(string name, int tenantId);
+        UserDto GetByEmail(string email, int tenantId);
         Task<bool> IsExist(string email);
         Task UpdatePhoto(int userId, IFormFile photoDto);
         Task DeletePhoto(int userId);

@@ -6,7 +6,7 @@ const useJobCreationData = () => {
   const { user } = useAuthStore();
 
   return useQuery<any[], Error>({
-    queryKey: ["jobCreationData", { companyId: user?.companyId }],
+    queryKey: ["jobCreationData", { tenantId: user?.tenantId }],
     queryFn: GetJobCreationData,
   });
 };

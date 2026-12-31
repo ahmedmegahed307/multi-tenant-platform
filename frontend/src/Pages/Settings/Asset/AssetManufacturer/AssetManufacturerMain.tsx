@@ -39,7 +39,7 @@ const AssetManufacturerMain = () => {
       code: data.code,
       name: data.name,
       description: data.description,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
     };
     createAssetManufacturerQuery.mutate(newAssetManufacturer);
   };
@@ -56,7 +56,7 @@ const AssetManufacturerMain = () => {
       code: data.code,
       name: data.name,
       description: data.description,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       id: updateAssetManufacturer?.id || 0,
     };
     AssetManufacturerMutation.mutate(updatedAssetManufacturer);

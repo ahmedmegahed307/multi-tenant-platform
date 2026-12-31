@@ -276,7 +276,7 @@ const FAQS = [
     a: (
       <>
         AI Boost adds{" "}
-        <strong>50 Assist answers and 30 photo validations</strong> per company
+        <strong>50 Assist answers and 30 photo validations</strong> per tenant
         per month. It is a stepping stone before committing to a full
         Professional upgrade: use it if a small team is hitting limits but is
         not ready to upgrade everyone yet. It is <strong>£25 a month</strong>,

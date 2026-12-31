@@ -15,7 +15,7 @@ import useAuthStore from "../../../store/AuthStore";
 import { format } from "date-fns";
 
 export interface TimeSheetFormData {
-  companyId: number;
+  tenantId: number;
   dateFrom: Date | string | undefined;
   dateTo: Date | string | undefined;
   engineersId: number[] | null;
@@ -26,7 +26,7 @@ const TimeSheet = () => {
 
   const queryClient = useQueryClient();
   const [mergedData, setMergedData] = useState<TimeSheetFormData>(
-    {} as TimeSheetFormData
+    {} as TimeSheetFormData,
   );
   const queryKey = ["timeSheetData", { mergedData }];
   const {
@@ -46,14 +46,14 @@ const TimeSheet = () => {
     },
   });
   const [selectedEngieers, setSelectedEngineers] = useState<number[] | null>(
-    []
+    [],
   );
 
   const onSubmit: SubmitHandler<TimeSheetFormData> = async (data) => {
     const mergedData = {
       ...data,
       engineersId: selectedEngieers.length > 0 ? selectedEngieers : null,
-      companyId: user.companyId,
+      tenantId: user.tenantId,
       dateFrom: data.dateFrom
         ? format(new Date(data.dateFrom), "yyyy-MM-dd")
         : undefined,

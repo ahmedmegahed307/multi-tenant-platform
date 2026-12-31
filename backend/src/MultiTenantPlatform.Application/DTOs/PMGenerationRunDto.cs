@@ -7,7 +7,7 @@ namespace MultiTenantPlatform.Application.DTOs
     {
         public int Id { get; set; }
 
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
 
         public int Year { get; set; }
 

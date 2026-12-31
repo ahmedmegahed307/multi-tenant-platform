@@ -39,7 +39,7 @@ const AssetMain = () => {
       serialNo: data.serialNo,
       tagNo: data.tagNo,
       description: data.description,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       clientId: parseInt(data.clientId),
       assetTypeId: parseInt(data.assetTypeId),
       assetModelId: parseInt(data.assetModelId),
@@ -58,7 +58,7 @@ const AssetMain = () => {
     const updatedAsset: IAsset = {
       id: updateAsset?.id,
       serialNo: data.serialNo,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
       clientId: parseInt(data.clientId),
       tagNo: data.tagNo ?? "",
       description: data.description ?? "",

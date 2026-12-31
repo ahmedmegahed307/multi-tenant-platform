@@ -2,7 +2,7 @@ export interface IEngineerLocation {
   id: number;
   engineerId: number;
   engineerName?: string | null;
-  companyId: number;
+  tenantId: number;
   latitude: number;
   longitude: number;
   action: string;

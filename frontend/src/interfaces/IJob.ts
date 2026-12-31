@@ -17,7 +17,7 @@ import { IJobClosingDelay } from "./IJobClosingDelay";
 import { IAsset } from "./IAsset";
 
 export interface IJob extends IEntityBase {
-  companyId?: number;
+  tenantId?: number;
   externalId?: number;
   clientId?: number | null;
   siteId?: number | null;
@@ -33,7 +33,7 @@ export interface IJob extends IEntityBase {
   engineerNameOnSignature?: string | null;
   clientSignature?: string | null;
   clientNameOnSignature?: string | null;
-  companyTermsAndConditions?: string | null;
+  tenantTermsAndConditions?: string | null;
   customerPO?: string | null;
 
   leadEngineerId?: number | null;

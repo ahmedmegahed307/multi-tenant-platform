@@ -9,7 +9,7 @@ const useEngineer = (isActive: boolean, enabled?: boolean) => {
   return useQuery<IUser[], Error>({
     queryKey: [
       "engineersList",
-      { isActive: isActive, companyId: user?.companyId },
+      { isActive: isActive, tenantId: user?.tenantId },
     ],
     queryFn: getAllEngineers,
     enabled: enabled ? enabled : true,

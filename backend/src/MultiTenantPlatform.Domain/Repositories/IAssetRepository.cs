@@ -4,7 +4,7 @@ namespace MultiTenantPlatform.Domain.Repositories
 {
     public interface IAssetRepository : IGenericRepository<Asset>
     {
-        Task<IEnumerable<Asset>> GetAllByClientId(int clientId, int companyId);
+        Task<IEnumerable<Asset>> GetAllByClientId(int clientId, int tenantId);
 
     }
 }

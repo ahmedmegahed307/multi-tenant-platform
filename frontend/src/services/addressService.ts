@@ -5,8 +5,8 @@ import Api from "./api-fetch";
 const addressApi = new Api<any>("/Address");
 
 export const getAllAddresses = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const Addresss = await addressApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const Addresss = await addressApi.getAll(isActive, tenantId);
   return Addresss.data;
 };
 
@@ -16,7 +16,7 @@ export const updateAddress = async (addressId: number, updatedData: any) => {
 };
 
 export const deleteAddress = async (
-  addressId: number
+  addressId: number,
 ): Promise<ResponseData> => {
   const responseData = await addressApi.delete(addressId);
   return responseData;

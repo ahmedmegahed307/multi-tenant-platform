@@ -24,9 +24,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAll(bool? isActive = null, int? companyId = null)
+        public async Task<IActionResult> GetAll(bool? isActive = null, int? tenantId = null)
         {
-            var data = await _clientService.GetAllAsync(isActive, companyId);
+            var data = await _clientService.GetAllAsync(isActive, tenantId);
 
             return Execute(new ResponseDataDto
             {
@@ -42,9 +42,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public override async Task<IActionResult> GetById(int id, int? companyId = null)
+        public override async Task<IActionResult> GetById(int id, int? tenantId = null)
         {
-            var data = await _clientService.GetByIdAsync(id, "Contacts,Assets.AssetType,ParentClient,ChildClients", companyId);
+            var data = await _clientService.GetByIdAsync(id, "Contacts,Assets.AssetType,ParentClient,ChildClients", tenantId);
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,

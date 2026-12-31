@@ -60,7 +60,7 @@ const CloseJobPopup = ({ job, closeJobModal }: Props) => {
     const notification: INotification = {
       message: `${ENotification.JOBCLOSE} ${job?.externalId}`,
       createdByUserId: user?.id,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     notificationQuery.mutateAsync(notification);
   };

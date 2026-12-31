@@ -5,7 +5,7 @@ export interface IMaintenanceSheet {
   isMandatory?: boolean;
   visibleOn?: string;
   previousId?: number;
-  companyId?: number;
+  tenantId?: number;
   isActive?: boolean;
   createdByUserId?: number;
   jobSubTypesId?: number[];

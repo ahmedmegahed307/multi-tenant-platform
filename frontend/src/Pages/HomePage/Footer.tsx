@@ -59,7 +59,7 @@ export default function LargeWithAppLinksAndSocial() {
       <Container as={Stack} maxW={"6xl"} py={10}>
         <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing={8}>
           <Stack align={"flex-start"}>
-            <ListHeader>Company</ListHeader>
+            <ListHeader>Tenant</ListHeader>
             <Box as="a" href={"#"}>
               About Us
             </Box>

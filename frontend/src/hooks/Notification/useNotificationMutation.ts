@@ -27,13 +27,13 @@ const useNotificationMutation = (isUpdate: boolean) => {
         queryClient.invalidateQueries({
           queryKey: [
             "notificationList",
-            { companyId: user?.companyId, seen: false },
+            { tenantId: user?.tenantId, seen: false },
           ],
         });
         queryClient.invalidateQueries({
           queryKey: [
             "notificationList",
-            { companyId: user?.companyId, seen: true },
+            { tenantId: user?.tenantId, seen: true },
           ],
         });
       },
@@ -47,7 +47,7 @@ const useNotificationMutation = (isUpdate: boolean) => {
           isClosable: true,
         });
       },
-    }
+    },
   );
 };
 

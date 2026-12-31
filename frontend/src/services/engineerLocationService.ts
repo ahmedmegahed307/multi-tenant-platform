@@ -6,10 +6,10 @@ const engineerLocationApi = new Api<any>(
 );
 
 export const getLatestEngineerLocationsToday = async (
-  companyId: number,
+  tenantId: number,
 ): Promise<IEngineerLocation[]> => {
   const queryParams = {
-    companyId: companyId,
+    tenantId: tenantId,
   };
 
   const response = await engineerLocationApi.get(queryParams);

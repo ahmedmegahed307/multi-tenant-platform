@@ -3,13 +3,13 @@ import { IMaintenanceSheet } from "../../../interfaces/IMaintenanceSheet";
 import { getAllMaintenanceSheets } from "../../../services/maintenanceSheetService";
 interface Props {
   isActive?: boolean;
-  companyId: number;
+  tenantId: number;
 }
-const useMaintenanceSheet = ({ isActive, companyId }: Props) => {
+const useMaintenanceSheet = ({ isActive, tenantId }: Props) => {
   return useQuery<IMaintenanceSheet[], Error>({
     queryKey: [
       "maintenanceSheetList",
-      { isActive: isActive, companyId: companyId },
+      { isActive: isActive, tenantId: tenantId },
     ],
     queryFn: getAllMaintenanceSheets,
   });

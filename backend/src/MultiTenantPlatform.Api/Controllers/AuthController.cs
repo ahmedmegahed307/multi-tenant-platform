@@ -32,7 +32,7 @@ namespace MultiTenantPlatform.API.Controllers
             var data = await _authService.GetCurrentUserAsync(currentUser.UserId);
             return _responseService.CreateResponse(HttpStatusCode.OK, data, "Success");
         }
-        // Registers a new user(admin) along with a new company from signup page.
+        // Registers a new user(admin) along with a new tenant from signup page.
         [HttpPost("InitialRegister")]
         public async Task<IActionResult> InitialRegister(RegisterDto initialRegisterDto)
         {

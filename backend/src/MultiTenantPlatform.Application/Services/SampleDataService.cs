@@ -77,21 +77,21 @@ namespace MultiTenantPlatform.Application.Services
         }
         public async Task GenerateSampleJobs()
         {
-            const int companyId = 398;
+            const int tenantId = 398;
             const int jobsPerUser = 5;
 
             var requiredEmails = Enumerable.Range(1, 5)
                 .Select(index => $"ukfs{index}@gmail.com")
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-            // Get the five users belonging to Company 1
-            var companyUsers = (await _unitOfWork.UserRepository.Where(
+            // Get the five users belonging to Tenant 1
+            var tenantUsers = (await _unitOfWork.UserRepository.Where(
                     user =>
-                        user.CompanyId == companyId &&
+                        user.TenantId == tenantId &&
                         requiredEmails.Contains(user.Email)))
                 .ToList();
 
-            var foundEmails = companyUsers
+            var foundEmails = tenantUsers
                 .Select(user => user.Email)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
@@ -102,14 +102,14 @@ namespace MultiTenantPlatform.Application.Services
             if (missingEmails.Any())
             {
                 throw new InvalidOperationException(
-                    $"The following Company 1 users were not found: " +
+                    $"The following Tenant 1 users were not found: " +
                     $"{string.Join(", ", missingEmails)}");
             }
 
             // Existing data required by generateJobs()
             var clients = (await _unitOfWork.ClientRepository.Where(
                     client =>
-                        client.CompanyId == companyId &&
+                        client.TenantId == tenantId &&
                         client.IsActive &&
                         !client.IsDeleted,"Contacts"))
                 .ToList();
@@ -117,12 +117,12 @@ namespace MultiTenantPlatform.Application.Services
             if (!clients.Any())
             {
                 throw new InvalidOperationException(
-                    "Company 1 does not have any active clients.");
+                    "Tenant 1 does not have any active clients.");
             }
 
             var jobTypes = (await _unitOfWork.JobTypeRepository.Where(
                     jobType =>
-                        jobType.CompanyId == companyId &&
+                        jobType.TenantId == tenantId &&
                         jobType.IsActive &&
                         !jobType.IsDeleted, "JobSubTypes"))
                 .ToList();
@@ -130,23 +130,23 @@ namespace MultiTenantPlatform.Application.Services
             if (!jobTypes.Any())
             {
                 throw new InvalidOperationException(
-                    "Company 1 does not have any active job types.");
+                    "Tenant 1 does not have any active job types.");
             }
 
             var engineers = (await _unitOfWork.UserRepository.Where(
                     engineer =>
-                        engineer.CompanyId == companyId &&
+                        engineer.TenantId == tenantId &&
                         engineer.UserRoleId == (int)UserRoleEnum.Engineer))
                 .ToList();
 
             if (!engineers.Any())
             {
                 throw new InvalidOperationException(
-                    "Company 1 does not have any engineers.");
+                    "Tenant 1 does not have any engineers.");
             }
 
 
-            foreach (var user in companyUsers.OrderBy(user => user.Email))
+            foreach (var user in tenantUsers.OrderBy(user => user.Email))
             {
                 var generatedJobs = (
                     await generateJobs(
@@ -170,14 +170,14 @@ namespace MultiTenantPlatform.Application.Services
             Code = "TRANE",
             Name = "Trane Technologies",
             Description = "A leading manufacturer of HVAC systems and controls.",
-            CompanyId = user.CompanyId
+            TenantId = user.TenantId
         },
         //new AssetManufacturer
         //{
         //    Code = "DAIKIN",
         //    Name = "Daikin Industries",
         //    Description = "A global leader in air conditioning and heating solutions.",
-        //    CompanyId = user.CompanyId
+        //    TenantId = user.TenantId
         //}
     };
 
@@ -189,7 +189,7 @@ namespace MultiTenantPlatform.Application.Services
             Code = "AC_UNIT",
             Name = "Air Conditioner",
             Description = "Cooling unit for residential and commercial use.",
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             CreatedByUserId = user.Id,
             IsMSIncluded = false
         },
@@ -198,7 +198,7 @@ namespace MultiTenantPlatform.Application.Services
         //    Code = "HEAT_PUMP",
         //    Name = "Heat Pump",
         //    Description = "System that provides both heating and cooling.",
-        //    CompanyId = user.CompanyId,
+        //    TenantId = user.TenantId,
         //    CreatedByUserId = user.Id,
         //    IsMSIncluded = false
         //}
@@ -216,7 +216,7 @@ namespace MultiTenantPlatform.Application.Services
             Code = "TRANE_AC_X100",
             Name = "Trane X100 Air Conditioner",
             Description = "Energy-efficient cooling system for homes and offices.",
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             AssetTypeId = assetTypesAdded.FirstOrDefault(a => a.Code == "AC_UNIT")?.Id,
             AssetType = assetTypesAdded.FirstOrDefault(a => a.Code == "AC_UNIT")
         },
@@ -225,7 +225,7 @@ namespace MultiTenantPlatform.Application.Services
         //    Code = "DAIKIN_HP_V200",
         //    Name = "Daikin V200 Heat Pump",
         //    Description = "High-performance heat pump for year-round comfort.",
-        //    CompanyId = user.CompanyId,
+        //    TenantId = user.TenantId,
         //    AssetTypeId = assetTypesAdded.FirstOrDefault(a => a.Code == "HEAT_PUMP")?.Id,
         //    AssetType = assetTypesAdded.FirstOrDefault(a => a.Code == "HEAT_PUMP")
         //}
@@ -247,7 +247,7 @@ namespace MultiTenantPlatform.Application.Services
                     assets.Add(new Asset
                     {
                         SerialNo = "Air Conditioner",
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         ClientId = client.Id,
                         AssetModelId = acUnitModel.Id,
                         AssetManufacturerId = assetManufacturersAdded.FirstOrDefault(m => m.Code == "TRANE")?.Id ?? 0,
@@ -267,7 +267,7 @@ namespace MultiTenantPlatform.Application.Services
                 //    assets.Add(new Asset
                 //    {
                 //        SerialNo = $"HP-{Guid.NewGuid().ToString().Substring(0, 8)}",
-                //        CompanyId = user.CompanyId,
+                //        TenantId = user.TenantId,
                 //        ClientId = client.Id,
                 //        AssetModelId = heatPumpModel.Id,
                 //        AssetManufacturerId = assetManufacturersAdded.FirstOrDefault(m => m.Code == "DAIKIN")?.Id ?? 0,
@@ -308,7 +308,7 @@ namespace MultiTenantPlatform.Application.Services
             PrimaryFinancialName = "ClientCell_Financial",
             PrimaryFinancialEmail = "clientcellfinancial@gmail.com",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             Fax = "1234567890",
             CreatedByUserId = user.Id,
             IsActive = true,
@@ -332,7 +332,7 @@ namespace MultiTenantPlatform.Application.Services
             PrimaryFinancialName = "Clientex_Financial",
             PrimaryFinancialEmail = "clientexfinancial@gmail.com",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             CreatedByUserId = user.Id,
             Fax = "5468940531",
             IsActive = true,
@@ -356,7 +356,7 @@ namespace MultiTenantPlatform.Application.Services
             PrimaryFinancialName = "Jane Smith",
             PrimaryFinancialEmail = "jane.smith@techsolutions.com",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             Fax = "+44 121 555 9876",
             CreatedByUserId = user.Id,
             IsActive = true,
@@ -380,7 +380,7 @@ namespace MultiTenantPlatform.Application.Services
             PrimaryFinancialName = "Robert Wilson",
             PrimaryFinancialEmail = "robert.wilson@globalservices.com",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             Fax = "+44 121 555 7890",
             CreatedByUserId = user.Id,
             IsActive = true,
@@ -404,7 +404,7 @@ namespace MultiTenantPlatform.Application.Services
             PrimaryFinancialName = "Robert Wilson",
             PrimaryFinancialEmail = "robert.wilson@example.com",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             Fax = "+44 121 555 9999",
             CreatedByUserId = user.Id,
             IsActive = true,
@@ -434,7 +434,7 @@ namespace MultiTenantPlatform.Application.Services
             Description = "Tools and equipment related to electrical installations, maintenance, and repairs",
             Code = "ELEC",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             CreatedByUserId = user.Id,
             IsActive = true,
             IsDeleted = false
@@ -445,7 +445,7 @@ namespace MultiTenantPlatform.Application.Services
             Description = "Products used for plumbing services, including pipes, fittings, and tools",
             Code = "PLMB",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             CreatedByUserId = user.Id,
             IsActive = true,
             IsDeleted = false
@@ -456,7 +456,7 @@ namespace MultiTenantPlatform.Application.Services
             Description = "Mechanical tools and parts, such as wrenches, sockets, and machinery components",
             Code = "MECH",
             CreatedAt = DateTime.Now,
-            CompanyId = user.CompanyId,
+            TenantId = user.TenantId,
             CreatedByUserId = user.Id,
             IsActive = true,
             IsDeleted = false
@@ -480,9 +480,9 @@ namespace MultiTenantPlatform.Application.Services
                         StandardPrice = 500.00,
                         JobPrice = 550.00,
                         SerialControlled = true,
-                        CategoryId =  categories.FirstOrDefault(c => c.Code == "ELEC" && c.CompanyId == user.CompanyId).Id ,
+                        CategoryId =  categories.FirstOrDefault(c => c.Code == "ELEC" && c.TenantId == user.TenantId).Id ,
                         Brand = "Daikin",
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         CreatedAt = DateTime.Now,
                         CreatedByUserId = user.Id,
                         IsActive = true,
@@ -497,9 +497,9 @@ namespace MultiTenantPlatform.Application.Services
                         StandardPrice = 30.00,
                         JobPrice = 35.00,
                         SerialControlled = false,
-                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.CompanyId == user.CompanyId).Id,
+                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.TenantId == user.TenantId).Id,
                         Brand = "Schneider Electric",
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         CreatedAt = DateTime.Now,
                         CreatedByUserId = user.Id,
                         IsActive = true,
@@ -514,9 +514,9 @@ namespace MultiTenantPlatform.Application.Services
                         StandardPrice = 25.00,
                         JobPrice = 28.00,
                         SerialControlled = false,
-                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.CompanyId == user.CompanyId).Id,
+                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.TenantId == user.TenantId).Id,
                         Brand = "Ridgid",
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         CreatedAt = DateTime.Now,
                         CreatedByUserId = user.Id,
                         IsActive = true,
@@ -531,9 +531,9 @@ namespace MultiTenantPlatform.Application.Services
                         StandardPrice = 5.00,
                         JobPrice = 6.00,
                         SerialControlled = false,
-                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.CompanyId == user.CompanyId).Id,
+                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.TenantId == user.TenantId).Id,
                         Brand = "3M",
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         CreatedAt = DateTime.Now,
                         CreatedByUserId = user.Id,
                         IsActive = true,
@@ -548,9 +548,9 @@ namespace MultiTenantPlatform.Application.Services
                         StandardPrice = 40.00,
                         JobPrice = 45.00,
                         SerialControlled = true,
-                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.CompanyId == user.CompanyId).Id,
+                        CategoryId = categories.FirstOrDefault(c => c.Code == "ELEC" && c.TenantId == user.TenantId).Id,
                         Brand = "Fluke",
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         CreatedAt = DateTime.Now,
                         CreatedByUserId = user.Id,
                         IsActive = true,
@@ -577,7 +577,7 @@ namespace MultiTenantPlatform.Application.Services
                  //    VisibleOn = "Before Travel",
                  //    LastModifiedOn = DateTime.Now,
                  //    PreviousId = null,
-                 //    CompanyId = user.CompanyId,
+                 //    TenantId = user.TenantId,
                  //    CreatedAt = DateTime.Now,
                  //    CreatedByUserId = user.Id,
                  //    IsActive = true,
@@ -592,7 +592,7 @@ namespace MultiTenantPlatform.Application.Services
                      VisibleOn = "During Work",
                      LastModifiedOn = DateTime.Now,
                      PreviousId = null,
-                     CompanyId = user.CompanyId,
+                     TenantId = user.TenantId,
                      CreatedAt = DateTime.Now,
                      CreatedByUserId = user.Id,
                      IsActive = true,
@@ -607,7 +607,7 @@ namespace MultiTenantPlatform.Application.Services
                  //    VisibleOn = "Before Work",
                  //    LastModifiedOn = DateTime.Now,
                  //    PreviousId = null,
-                 //    CompanyId = user.CompanyId,
+                 //    TenantId = user.TenantId,
                  //    CreatedAt = DateTime.Now,
                  //    CreatedByUserId = user.Id,
                  //    IsActive = true,
@@ -622,7 +622,7 @@ namespace MultiTenantPlatform.Application.Services
                  //    VisibleOn = "On Close",
                  //    LastModifiedOn = DateTime.Now,
                  //    PreviousId = null,
-                 //    CompanyId = user.CompanyId,
+                 //    TenantId = user.TenantId,
                  //    CreatedAt = DateTime.Now,
                  //    CreatedByUserId = user.Id,
                  //    IsActive = true,
@@ -637,7 +637,7 @@ namespace MultiTenantPlatform.Application.Services
                  //    VisibleOn = "During Work",
                  //    LastModifiedOn = DateTime.Now,
                  //    PreviousId = null,
-                 //    CompanyId = user.CompanyId,
+                 //    TenantId = user.TenantId,
                  //    CreatedAt = DateTime.Now,
                  //    CreatedByUserId = user.Id,
                  //    IsActive = true,
@@ -653,7 +653,7 @@ namespace MultiTenantPlatform.Application.Services
                      VisibleOn = "During Work",
                      LastModifiedOn = DateTime.Now,
                      PreviousId = null,
-                     CompanyId = user.CompanyId,
+                     TenantId = user.TenantId,
                      CreatedAt = DateTime.Now,
                      CreatedByUserId = user.Id,
                      IsActive = true,
@@ -1414,7 +1414,7 @@ namespace MultiTenantPlatform.Application.Services
                     GeneratedPassword = user.GeneratedPassword,
                     PasswordHash = user.PasswordHash,
                     ModifiedDate = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                 },
                 new User
@@ -1428,7 +1428,7 @@ namespace MultiTenantPlatform.Application.Services
                     UserRoleId=(int)UserRoleEnum.Engineer,
                     PasswordHash = "1234567890",
                     ModifiedDate = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
 
 
@@ -1443,7 +1443,7 @@ namespace MultiTenantPlatform.Application.Services
                     UserRoleId=(int)UserRoleEnum.Engineer,
                     PasswordHash = "1234567890",
                     ModifiedDate = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                 },
                 new User
@@ -1456,7 +1456,7 @@ namespace MultiTenantPlatform.Application.Services
                     UserRoleId = (int)UserRoleEnum.Engineer,
                     PasswordHash = "1234567890",
                     ModifiedDate = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id
                 },
 
@@ -1481,7 +1481,7 @@ namespace MultiTenantPlatform.Application.Services
                         UserRoleId = (int)UserRoleEnum.Dispatcher,
                         PasswordHash = "1234567890",
                         ModifiedDate = DateTime.Now,
-                        CompanyId = user.CompanyId,
+                        TenantId = user.TenantId,
                         CreatedByUserId = user.Id
                     }
 
@@ -1499,7 +1499,7 @@ namespace MultiTenantPlatform.Application.Services
                     Name = "Installation",
 
                     CreatedAt = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                     IsActive = true,
                     IsDeleted = false
@@ -1508,7 +1508,7 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     Name = "Maintenance",
                     CreatedAt = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                     IsActive = true,
                     IsDeleted = false
@@ -1542,7 +1542,7 @@ namespace MultiTenantPlatform.Application.Services
                     Name = subTypeName,
                     JobTypeId = installationJobType.Id,
                     CreatedAt = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                     IsActive = true,
                     IsDeleted = false
@@ -1564,7 +1564,7 @@ namespace MultiTenantPlatform.Application.Services
                     Name = subTypeName,
                     JobTypeId = maintenanceJobType.Id,
                     CreatedAt = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                     IsActive = true,
                     IsDeleted = false
@@ -1668,8 +1668,8 @@ namespace MultiTenantPlatform.Application.Services
                 {
                     status = JobStatusEnum.OPEN; // Set status to OPEN
                 }
-                var jobCountForCompany = await _unitOfWork.JobRepository.Where(j => j.CompanyId == user.CompanyId);
-                var nextExternalId = jobCountForCompany.Count() + 1;
+                var jobCountForTenant = await _unitOfWork.JobRepository.Where(j => j.TenantId == user.TenantId);
+                var nextExternalId = jobCountForTenant.Count() + 1;
                 Job job = new Job
                 {
                     ExternalId = nextExternalId,
@@ -1686,7 +1686,7 @@ namespace MultiTenantPlatform.Application.Services
                     EstimatedDuration = estimatedMinutes,
                     JobStatusId = (int?)status,
                     CreatedAt = DateTime.Now,
-                    CompanyId = user.CompanyId,
+                    TenantId = user.TenantId,
                     CreatedByUserId = user.Id,
                     IsActive = true,
                     IsDeleted = false
@@ -1721,7 +1721,7 @@ namespace MultiTenantPlatform.Application.Services
                         {
                             var msJob = new JobMS
                             {
-                                CompanyId = createdJob.CompanyId,
+                                TenantId = createdJob.TenantId,
                                 JobId = createdJob.Id,
                                 MaintenanceSheetId = ms.Id,
                                 CreatedAt = DateTimeOffset.Now,

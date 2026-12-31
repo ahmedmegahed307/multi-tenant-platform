@@ -6,7 +6,7 @@ import JobInfoCards from "./JobInfoCards";
 import SLABreachMonitor from "./SLABreachMonitor";
 import RecentJobs from "./RecentJobs";
 import JobLocations from "./JobLocations";
-import useSLABreachMonitor from "../../hooks/Settings/Company/SLA/useSLABreachMonitor";
+import useSLABreachMonitor from "../../hooks/Settings/Tenant/SLA/useSLABreachMonitor";
 import { useState } from "react";
 
 const Dashboard = () => {

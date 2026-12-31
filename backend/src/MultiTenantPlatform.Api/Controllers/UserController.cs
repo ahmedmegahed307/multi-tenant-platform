@@ -25,9 +25,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetAllUsers(bool isActive, int companyId)
+        public async Task<IActionResult> GetAllUsers(bool isActive, int tenantId)
         {
-            var users = await _userService.GetAllUsers(isActive, companyId);
+            var users = await _userService.GetAllUsers(isActive, tenantId);
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,
@@ -42,9 +42,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetAllEngineers(bool isActive, int companyId)
+        public async Task<IActionResult> GetAllEngineers(bool isActive, int tenantId)
         {
-            var engineers = await _userService.GetAllEngineers(isActive,companyId);
+            var engineers = await _userService.GetAllEngineers(isActive,tenantId);
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,
@@ -60,9 +60,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult GetByEmail(string email, int companyId)
+        public IActionResult GetByEmail(string email, int tenantId)
         {
-            var dto =  _userService.GetByEmail(email,companyId);
+            var dto =  _userService.GetByEmail(email,tenantId);
 
             if (dto == null)
                 return Execute(new ResponseDataDto

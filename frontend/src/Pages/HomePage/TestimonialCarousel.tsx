@@ -27,21 +27,21 @@ const dataItems = [
     logo: pfh,
     testimony: `The scheduling suggestions have taken us out of long spreadsheets. We look at what the system recommends, make a couple of clicks, and the week is planned. It has saved us a serious amount of time.`,
     name: `Chris Casey`,
-    company: `PFH Technology Group`,
+    tenant: `PFH Technology Group`,
     stars: 5,
   },
   {
     logo: rhomberg,
     testimony: `We have not seen another product with a dashboard like it. It is not a plain table of numbers, it is charts that flag the decisions we actually need to make. It has given us a much better view of our own business.`,
     name: `Billy Stamp`,
-    company: `Rhomberg Sersa Rail Group`,
+    tenant: `Rhomberg Sersa Rail Group`,
     stars: 5,
   },
   {
     logo: lanatlus,
     testimony: `The remote work mode, with video consultation and diagnosis, means we go out less often. Fewer visits saves us money, and the jobs we do attend get completed faster.`,
     name: `Seamus Glynn`,
-    company: `Lanautilus, Telecom Group`,
+    tenant: `Lanautilus, Telecom Group`,
     stars: 5,
   },
 ];
@@ -51,7 +51,7 @@ const testimonialItems = dataItems.map((item, index) => (
     logo={item.logo}
     testimony={item.testimony}
     name={item.name}
-    company={item.company}
+    tenant={item.tenant}
     stars={item.stars}
     dataValue={index}
   />

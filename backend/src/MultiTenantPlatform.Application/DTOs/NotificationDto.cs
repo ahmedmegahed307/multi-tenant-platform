@@ -6,7 +6,7 @@
 
         public int? CreatedByUserId { get; set; }
         public string? UserFullName { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public DateTimeOffset? CreatedAt { get; set; } = DateTimeOffset.Now;
     }
 

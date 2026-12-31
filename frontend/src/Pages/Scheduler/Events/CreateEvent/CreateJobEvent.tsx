@@ -103,7 +103,7 @@ const CreateJobEvent = ({ createEventModal, startDateDefault }: Props) => {
   const handleJobSubmit = () => {
     const newJob: IJob = {
       id: 0,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
       clientId: parseInt(job.clientId),
       siteId: job?.siteId !== "0" ? parseInt(job.siteId) : null,
       contactId: null,

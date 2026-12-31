@@ -24,7 +24,7 @@ namespace MultiTenantPlatform.Infrastructure.UnitOfWorks
         private IUserRepository _userRepository;
         private IClientRepository _clientRepository;
         private IContactRepository _contactRepository;
-        private ICompanyRepository _companyRepository;
+        private ITenantRepository _tenantRepository;
         private IJobAttachmentRepository _jobAttachmentRepository;
         private IJobTypeRepository _jobTypeRepository;
         private IJobSubTypeRepository _jobSubTypeRepository;
@@ -77,7 +77,7 @@ namespace MultiTenantPlatform.Infrastructure.UnitOfWorks
         public IUserRepository UserRepository => _userRepository ??= new UserRepository(_context);
         public IClientRepository ClientRepository => _clientRepository ??= new ClientRepository(_context);
         public IContactRepository ContactRepository => _contactRepository ??= new ContactRepository(_context);
-        public ICompanyRepository CompanyRepository => _companyRepository ??= new CompanyRepository(_context);
+        public ITenantRepository TenantRepository => _tenantRepository ??= new TenantRepository(_context);
         public IJobAttachmentRepository JobAttachmentRepository => _jobAttachmentRepository ??= new JobAttachmentRepository(_context);
         public IJobTypeRepository JobTypeRepository => _jobTypeRepository ??= new JobTypeRepository(_context);
         public IJobSubTypeRepository JobSubTypeRepository => _jobSubTypeRepository ??= new JobSubTypeRepository(_context);

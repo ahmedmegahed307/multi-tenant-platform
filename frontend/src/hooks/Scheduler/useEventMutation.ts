@@ -24,13 +24,12 @@ const useEventMutation = (onUpdateOrDelete: () => void, isUpdate: boolean) => {
     {
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: ["scheduler", { companyId: user?.companyId }],
+          queryKey: ["scheduler", { tenantId: user?.tenantId }],
         });
 
         onUpdateOrDelete();
       },
       onError: (error: any) => {
-        
         toast({
           title: "Error",
           description: error?.response?.data?.Message || error.message,
@@ -40,7 +39,7 @@ const useEventMutation = (onUpdateOrDelete: () => void, isUpdate: boolean) => {
           isClosable: true,
         });
       },
-    }
+    },
   );
 };
 

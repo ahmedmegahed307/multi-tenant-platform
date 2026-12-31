@@ -9,10 +9,10 @@ const useJobClosingDelay = (enabled?: boolean) => {
   return useQuery<IJobClosingDelay[], Error>({
     queryKey: [
       "jobClosingDelayList",
-      { isActive: true, companyId: user?.companyId },
+      { isActive: true, tenantId: user?.tenantId },
     ],
     queryFn: getAllJobClosingDelays,
-    enabled: (enabled ?? true) && !!user?.companyId,
+    enabled: (enabled ?? true) && !!user?.tenantId,
   });
 };
 

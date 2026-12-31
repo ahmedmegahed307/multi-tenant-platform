@@ -11,7 +11,7 @@ namespace MultiTenantPlatform.Application.IServices
     public interface INotificationService : IService<Notification, NotificationDto>
     {
         Task DeleteBulk(List<int> notificationIds);
-        Task<IEnumerable<NotificationDto>> GetAllAsync(int? companyId = null, bool? seen = false);
+        Task<IEnumerable<NotificationDto>> GetAllAsync(int? tenantId = null, bool? seen = false);
         Task MarkAsRead(List<int> notificationIds);
     }
 }

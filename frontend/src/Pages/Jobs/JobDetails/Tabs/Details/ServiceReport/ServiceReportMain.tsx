@@ -53,12 +53,12 @@ const ServiceReportMain = () => {
 
             <Spacer />
             <HStack>
-              <ServiceReportPDF job={job} logo={user?.company?.logoUrl} />
+              <ServiceReportPDF job={job} logo={user?.tenant?.logoUrl} />
             </HStack>
           </HStack>
         </Box>
 
-        <ServiceReportDetails job={job} logo={user?.company?.logoUrl} />
+        <ServiceReportDetails job={job} logo={user?.tenant?.logoUrl} />
       </Card>
     </>
   );

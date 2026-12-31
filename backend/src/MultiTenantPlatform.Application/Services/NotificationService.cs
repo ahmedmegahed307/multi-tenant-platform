@@ -23,12 +23,12 @@ namespace MultiTenantPlatform.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<NotificationDto>> GetAllAsync(int? companyId = null, bool? seen = false)
+        public async Task<IEnumerable<NotificationDto>> GetAllAsync(int? tenantId = null, bool? seen = false)
         {
-            if (companyId.HasValue && companyId <= 0)
-                throw new ArgumentException("Invalid companyId value.", nameof(companyId));
+            if (tenantId.HasValue && tenantId <= 0)
+                throw new ArgumentException("Invalid tenantId value.", nameof(tenantId));
 
-            var notifications = await _unitOfWork.NotificationRepository.GetAllAsync(companyId, seen);
+            var notifications = await _unitOfWork.NotificationRepository.GetAllAsync(tenantId, seen);
 
             var data = notifications?.Select(notification => new NotificationDto
             {
@@ -37,7 +37,7 @@ namespace MultiTenantPlatform.Application.Services
                 UserFullName = notification.CreatedByUser != null
                     ? notification.CreatedByUser.FirstName + " " + notification.CreatedByUser.LastName
                     : "Unknown User",
-                CompanyId = notification.CompanyId,
+                TenantId = notification.TenantId,
                 CreatedAt = notification.CreatedAt,
             }).OrderByDescending(a => a.Id);
 

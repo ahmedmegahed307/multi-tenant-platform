@@ -5,9 +5,9 @@ using System.Collections.Generic;
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
     public class PMGenerationRun
-        : EntityBase, IMustHaveCompany, IActiveEntity
+        : EntityBase, IMustHaveTenant, IActiveEntity
     {
-        public required int CompanyId { get; set; }
+        public required int TenantId { get; set; }
 
         public required int Year { get; set; }
 

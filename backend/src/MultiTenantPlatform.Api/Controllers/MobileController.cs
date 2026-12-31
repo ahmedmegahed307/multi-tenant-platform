@@ -235,9 +235,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllProducts(int companyId)
+        public async Task<IActionResult> GetAllProducts(int tenantId)
         {
-            var products = await _productService.GetAllAsync(isActive:true,companyId);
+            var products = await _productService.GetAllAsync(isActive:true,tenantId);
             return Execute(new ResponseDataDto
             {
                 Success = true,
@@ -298,9 +298,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllAssets(int companyId, int clientId)
+        public async Task<IActionResult> GetAllAssets(int tenantId, int clientId)
         {
-            var assets = await _assetService.Where(a => a.CompanyId == companyId && a.ClientId == clientId && a.IsActive);
+            var assets = await _assetService.Where(a => a.TenantId == tenantId && a.ClientId == clientId && a.IsActive);
             return Execute(new ResponseDataDto
             {
                 Success = true,
@@ -366,9 +366,9 @@ namespace MultiTenantPlatform.API.Controllers
         }
         [HttpGet("GetLatestEngineerLocationsToday")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetLatestEngineerLocationsToday(int companyId)
+        public async Task<IActionResult> GetLatestEngineerLocationsToday(int tenantId)
         {
-            var locations =await _mobileService.GetLatestEngineerLocationsTodayAsync(companyId);
+            var locations =await _mobileService.GetLatestEngineerLocationsTodayAsync(tenantId);
 
             return Execute(new ResponseDataDto
             {

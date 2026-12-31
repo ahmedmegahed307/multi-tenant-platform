@@ -1,4 +1,4 @@
-import { ICompany } from "./ICompany";
+import { ITenant } from "./ITenant";
 import { IEntityBase } from "./IEntityBase";
 
 export interface IUser extends IEntityBase {
@@ -11,7 +11,7 @@ export interface IUser extends IEntityBase {
   phone?: string;
   role?: string;
   userRoleId?: number;
-  companyId?: number;
+  tenantId?: number;
   modifiedDate?: Date;
   passwordChangedDate?: Date;
   resetPasswordKey?: string;
@@ -25,6 +25,6 @@ export interface IUser extends IEntityBase {
   sessionToken?: string;
   sessionTokenDate?: Date;
   profilePhotoUrl?: string;
-  company?: ICompany;
+  tenant?: ITenant;
   activateNow?: boolean;
 }

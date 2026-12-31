@@ -7,7 +7,7 @@ const useAsset = () => {
   const { user } = useAuthStore();
 
   return useQuery<IAsset[], Error>({
-    queryKey: ["assetList", { isActive: true, companyId: user?.companyId }],
+    queryKey: ["assetList", { isActive: true, tenantId: user?.tenantId }],
     queryFn: getAllAssets,
   });
 };

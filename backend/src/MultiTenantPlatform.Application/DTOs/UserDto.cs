@@ -11,10 +11,10 @@
         public bool IsDeleted { get; set; }
         public string? Phone { get; set; }
         public int UserRoleId { get; set; }
-        public int? CompanyId { get; set; }
+        public int? TenantId { get; set; }
         public string? ProfilePhotoUrl { get; set; }
         public string? Email { get; set; }
-        public CompanyDto? Company { get; set; }
+        public TenantDto? Tenant { get; set; }
     }
 
   

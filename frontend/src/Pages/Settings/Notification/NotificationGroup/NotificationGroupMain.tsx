@@ -24,19 +24,19 @@ const NotificationGroupMockUp = [
     id: 1,
     name: "Notification Group 1",
     engineersId: [1, 2, 3],
-    companyId: 1,
+    tenantId: 1,
   },
   {
     id: 2,
     name: "Notification Group 2",
     engineersId: [4, 5, 6],
-    companyId: 1,
+    tenantId: 1,
   },
   {
     id: 3,
     name: "Notification Group 3",
     engineersId: [7, 8, 9],
-    companyId: 1,
+    tenantId: 1,
   },
 ];
 
@@ -54,10 +54,9 @@ const NotificationGroupMain = () => {
       id: 0,
       name: data.name,
       engineersId: data.engineersId,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       createdByUserId: user?.id || 0,
     };
-
   };
 
   //update
@@ -71,7 +70,7 @@ const NotificationGroupMain = () => {
     const updatedNotificationGroup: INotificationGroup = {
       name: data.name,
       engineersId: data.engineersId,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       id: updateNotificationGroup?.id || 0,
     };
   };

@@ -23,7 +23,7 @@ const MultiMaintenanceSheetSelect = ({
     isError,
   } = useMaintenanceSheet({
     isActive: true,
-    companyId: user?.companyId || 0,
+    tenantId: user?.tenantId || 0,
   });
   const maintenanceSheetsOptions = maintenanceSheets?.map((subtype) => ({
     value: subtype.id,
@@ -40,7 +40,7 @@ const MultiMaintenanceSheetSelect = ({
   return (
     <Select
       defaultValue={maintenanceSheetsOptions.filter((option) =>
-        defaultMaintenanceSheetsId?.includes(option.value)
+        defaultMaintenanceSheetsId?.includes(option.value),
       )}
       useBasicStyles
       placeholder="Select Maintenance Sheet(s)"

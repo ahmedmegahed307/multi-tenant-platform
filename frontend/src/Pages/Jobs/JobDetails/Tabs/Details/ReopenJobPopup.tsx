@@ -59,7 +59,7 @@ const ReopenJobPopup = ({ job, reopenJobModal }: Props) => {
     const notification: INotification = {
       message: `${ENotification.JOBREOPEN} ${job?.externalId}`,
       createdByUserId: user?.id,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     notificationQuery.mutateAsync(notification);
   };

@@ -85,9 +85,9 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public override async Task<IActionResult> GetAll(bool? isActive = null, int? companyId = null)
+        public override async Task<IActionResult> GetAll(bool? isActive = null, int? tenantId = null)
         {
-            var  data = await _jobService.GetAllAsync(isActive, companyId, "LeadEngineer,JobStatus,JobPriority,Client,JobType,JobSubType");
+            var  data = await _jobService.GetAllAsync(isActive, tenantId, "LeadEngineer,JobStatus,JobPriority,Client,JobType,JobSubType");
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,
@@ -97,12 +97,12 @@ namespace MultiTenantPlatform.API.Controllers
 
         }
         
-        [HttpGet("{companyId:int}/GetAll/Paged")]
+        [HttpGet("{tenantId:int}/GetAll/Paged")]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetAllPaged(
-            [FromRoute] int companyId,
+            [FromRoute] int tenantId,
             [FromQuery] bool isActive = false, 
             [FromQuery] string keyword = "",
             [FromQuery] string statusIds = "",
@@ -112,7 +112,7 @@ namespace MultiTenantPlatform.API.Controllers
             
             var data = await _jobService.GetAllJobsPagedAsync(
                 isActive,
-                companyId,
+                tenantId,
                 keyword,
                 statusIds,
                 page,
@@ -138,12 +138,12 @@ namespace MultiTenantPlatform.API.Controllers
         }
 
         //for export
-        [HttpGet("{companyId:int}/GetAll")]
+        [HttpGet("{tenantId:int}/GetAll")]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetAll(
-               [FromRoute] int companyId,
+               [FromRoute] int tenantId,
                [FromQuery] bool isActive = false,
                [FromQuery] string keyword = "",
                [FromQuery] string statusIds = ""
@@ -152,7 +152,7 @@ namespace MultiTenantPlatform.API.Controllers
 
             var data = await _jobService.GetAllJobsAsync(
                 isActive,
-                companyId,
+                tenantId,
                 keyword,
                 statusIds
                 
@@ -172,7 +172,7 @@ namespace MultiTenantPlatform.API.Controllers
         public async Task<IActionResult> GetJobDetails(int jobId)
         {
             var currentUser = _currentUserService.GetCurrentUser();
-            var data = await _jobService.GetDetails(jobId,currentUser.CompanyId);
+            var data = await _jobService.GetDetails(jobId,currentUser.TenantId);
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,
@@ -211,9 +211,9 @@ namespace MultiTenantPlatform.API.Controllers
 
         [HttpGet("GetJobCountsByStatus")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetJobCountsByStatus(bool isActive, int companyId)
+        public async Task<IActionResult> GetJobCountsByStatus(bool isActive, int tenantId)
         {
-            var jobCounts = await _jobService.GetJobCountsByStatusAsync(companyId);
+            var jobCounts = await _jobService.GetJobCountsByStatusAsync(tenantId);
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,

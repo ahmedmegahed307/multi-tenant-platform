@@ -7,7 +7,7 @@ namespace MultiTenantPlatform.Application.IServices
     {
 
         Task<IEnumerable<JobSubTypeDto>> GetAllByJobTypeId(int typeId);
-        Task<JobSubType> GetByName(string name, int companyId);
+        Task<JobSubType> GetByName(string name, int tenantId);
 
     }
 

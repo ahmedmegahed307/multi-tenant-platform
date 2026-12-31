@@ -25,10 +25,10 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllWithSeen(int? companyId = null, bool? seen = false)
+        public async Task<IActionResult> GetAllWithSeen(int? tenantId = null, bool? seen = false)
         {
 
-            var data = await _notificationService.GetAllAsync(companyId, seen);
+            var data = await _notificationService.GetAllAsync(tenantId, seen);
 
             var ResponseDataDto = new ResponseDataDto
             {

@@ -1,7 +1,7 @@
 import { IEntityBase } from "./IEntityBase";
 
 export interface IPMVisit extends IEntityBase {
-  companyId?: number;
+  tenantId?: number;
   pmLineId: number;
   externalId?: number;
   occurrenceDate: string;

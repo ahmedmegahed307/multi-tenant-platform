@@ -30,11 +30,11 @@ namespace MultiTenantPlatform.Application.Services
                         _jobService = jobService;
                     }
 
-        public async Task<IEnumerable<SchedulerDto>> SchedulerData(int companyId)
+        public async Task<IEnumerable<SchedulerDto>> SchedulerData(int tenantId)
         {
-            var events = await GetSchedulerEventsAsync(companyId);
-            var users = await _userService.GetAllAsync(true, companyId);
-            var jobs = await GetActiveJobsAsync(companyId);
+            var events = await GetSchedulerEventsAsync(tenantId);
+            var users = await _userService.GetAllAsync(true, tenantId);
+            var jobs = await GetActiveJobsAsync(tenantId);
 
             var scheduler = new List<SchedulerDto>();
 
@@ -58,15 +58,15 @@ namespace MultiTenantPlatform.Application.Services
             job.EstimatedDuration = estimatedDuration;
             await _unitOfWork.CommitAsync();
         }
-        private async Task<IEnumerable<SchedulerEvent>> GetSchedulerEventsAsync(int companyId)
+        private async Task<IEnumerable<SchedulerEvent>> GetSchedulerEventsAsync(int tenantId)
         {
-            return await _unitOfWork.SchedulerEventRepository.GetAllAsync(true, companyId);
+            return await _unitOfWork.SchedulerEventRepository.GetAllAsync(true, tenantId);
         }
 
-        private async Task<IEnumerable<JobDto>> GetActiveJobsAsync(int companyId)
+        private async Task<IEnumerable<JobDto>> GetActiveJobsAsync(int tenantId)
         {
             return await _jobService.WhereIncluding(
-                j => j.CompanyId == companyId && j.IsActive
+                j => j.TenantId == tenantId && j.IsActive
                 && (j.JobStatusId == (int)JobStatusEnum.OPEN || j.JobStatusId == (int)JobStatusEnum.ASSIGNED),
                 j => j.LeadEngineer, j => j.JobType, j => j.JobSubType, j => j.JobStatus,
                 j => j.Client, j => j.Contact
@@ -94,7 +94,7 @@ namespace MultiTenantPlatform.Application.Services
                 Event = new SchedulerEventDto
                 {
                     Id = e.Id,
-                    CompanyId = e.CompanyId,
+                    TenantId = e.TenantId,
                     Title = e.Title,
                     StartDate = e.StartDate,
                     EndDate = e.EndDate,

@@ -143,7 +143,7 @@ const ServiceReportPDF = ({ job, logo }: Props) => {
 
     pdf.setTextColor("#FCFCFC");
 
-    pdf.text("Your Company Name", PDF_WIDTH_MM / 2 + 11, pageHeight - 7, {
+    pdf.text("Your Tenant Name", PDF_WIDTH_MM / 2 + 11, pageHeight - 7, {
       align: "center",
     });
   };
@@ -834,7 +834,7 @@ const ServiceReportPDF = ({ job, logo }: Props) => {
         >
           <ServiceReportTermsAndConditions
             logo={logo}
-            terms={job?.companyTermsAndConditions || ""}
+            terms={job?.tenantTermsAndConditions || ""}
           />
         </Box>
       </div>

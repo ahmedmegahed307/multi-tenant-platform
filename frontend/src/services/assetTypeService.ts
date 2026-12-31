@@ -7,21 +7,21 @@ const AssetTypeApi = new Api<any>("/AssetType");
 // Fetch all AssetTypes
 
 export const getAllAssetTypes = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const AssetTypes = await AssetTypeApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const AssetTypes = await AssetTypeApi.getAll(isActive, tenantId);
   return AssetTypes.data;
 };
 
 export const updateAssetType = async (
   AssetTypeId: number,
-  updatedData: any
+  updatedData: any,
 ) => {
   const updatedAssetType = await AssetTypeApi.update(AssetTypeId, updatedData);
   return updatedAssetType;
 };
 
 export const deleteAssetType = async (
-  AssetTypeId: number
+  AssetTypeId: number,
 ): Promise<ResponseData> => {
   const responseData = await AssetTypeApi.delete(AssetTypeId);
   return responseData;

@@ -45,7 +45,7 @@ namespace MultiTenantPlatform.Application.Services
 
             try
             {
-                var data = await _jobActionRepository.GetAllAsync(jobId:jobId,companyId:null);
+                var data = await _jobActionRepository.GetAllAsync(jobId:jobId,tenantId:null);
                 return _mapper.Map<IEnumerable<JobActionDto>>(data);
             }
             catch (Exception ex)

@@ -5,7 +5,7 @@ namespace MultiTenantPlatform.Domain.Repositories
     public interface IJobActionRepository
     {
 
-        Task<IEnumerable<JobAction>> GetAllAsync(int? jobId, int? companyId);
+        Task<IEnumerable<JobAction>> GetAllAsync(int? jobId, int? tenantId);
         Task<JobAction> AddAsync(JobAction jobAction);
 
 

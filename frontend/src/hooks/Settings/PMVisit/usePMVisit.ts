@@ -14,11 +14,11 @@ const usePMVisit = (pmLineId: number) => {
       "pmVisitList",
       {
         pmLineId,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       },
     ],
     queryFn: () => getPMVisitsByLineId(pmLineId),
-    enabled: pmLineId > 0 && !!user?.companyId,
+    enabled: pmLineId > 0 && !!user?.tenantId,
   });
 };
 
@@ -30,11 +30,11 @@ export const usePMVisitById = (id: number) => {
       "pmVisitById",
       {
         id,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       },
     ],
     queryFn: () => getPMVisitById(id),
-    enabled: id > 0 && !!user?.companyId,
+    enabled: id > 0 && !!user?.tenantId,
   });
 };
 

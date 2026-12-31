@@ -6,6 +6,6 @@ namespace MultiTenantPlatform.Application.IServices
     public interface IJobTypeService : IService<JobType, JobTypeDto>
     {
 
-        Task<JobType> GetByName(string name, int companyId);
+        Task<JobType> GetByName(string name, int tenantId);
     }
 }

@@ -121,7 +121,7 @@ const CreateProduct = ({ onSubmit }: UserFormProps) => {
       code: category?.code || "",
       name: category?.name || "",
       description: category?.description || "",
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     createProductCategoryQuery.mutate(newProductCategory);
     setCategory(undefined);

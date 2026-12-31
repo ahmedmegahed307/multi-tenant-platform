@@ -4,7 +4,7 @@
     {
         public required string Name { get; set; }
         public int? JobTypeId { get; set; }
-        public int? CompanyId { get; set; }
+        public int? TenantId { get; set; }
         public JobTypeDto? JobType { get; set; }
     }
   

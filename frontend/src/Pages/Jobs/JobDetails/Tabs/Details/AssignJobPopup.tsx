@@ -153,7 +153,7 @@ const AssignJobPopup = ({ job, assignEngineerModal }: AssignJobsProps) => {
         engineersList?.find((e) => e.id === leadEngineerToSend)?.firstName
       } ${engineersList?.find((e) => e.id === leadEngineerToSend)?.lastName}`,
       createdByUserId: user?.id,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     notificationQuery.mutateAsync(notification);
   };

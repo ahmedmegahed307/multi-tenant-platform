@@ -5,10 +5,10 @@ import Api from "./api-fetch";
 const SubTypeApi = new Api<any>("/JobSubType");
 
 export const getAllSubTypes = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const getAllSubTypes = new Api<any>("/JobSubType/GetAll");
 
-  const SubTypes = await getAllSubTypes.getAll(isActive, companyId);
+  const SubTypes = await getAllSubTypes.getAll(isActive, tenantId);
   return SubTypes.data;
 };
 export const getAllSubTypesByTypeId = async (

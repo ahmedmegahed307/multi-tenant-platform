@@ -117,7 +117,7 @@ const CalendarMain = () => {
       endDate: moment(data.endDate).format("YYYY-MM-DDTHH:mm"),
       description: data.description,
       employeesId: data?.employeesId !== "" ? data.employeesId : null,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
       createdByUserId: user?.id,
     };
 
@@ -162,7 +162,7 @@ const CalendarMain = () => {
     const eventToUpdate: ISchedulerEventUpdate = {
       id: data.id,
       eventType: data.eventType,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
       title: data.title,
       startDate: data.startDate,
       endDate: data.endDate,
@@ -197,7 +197,7 @@ const CalendarMain = () => {
             .map((employee) => employee.id)
             .join(","),
           modifiedByUserId: user?.id,
-          companyId: user?.companyId,
+          tenantId: user?.tenantId,
         };
         eventMutation.mutateAsync(eventToUpdate);
       }
@@ -229,7 +229,7 @@ const CalendarMain = () => {
             .map((employee) => employee.id)
             .join(","),
           modifiedByUserId: user?.id,
-          companyId: user?.companyId,
+          tenantId: user?.tenantId,
         };
         eventMutation.mutateAsync(eventToUpdate);
       }

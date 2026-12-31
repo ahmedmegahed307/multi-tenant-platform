@@ -6,8 +6,8 @@ import useAuthStore from "../store/AuthStore";
 const AssetApi = new Api<any>("/Asset");
 
 export const getAllAssets = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const Assets = await AssetApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const Assets = await AssetApi.getAll(isActive, tenantId);
   return Assets.data;
 };
 export const getAllAssetsByClientId = async (
@@ -16,7 +16,7 @@ export const getAllAssetsByClientId = async (
   const { user } = useAuthStore();
   const queryParams = {
     clientId: clientId,
-    companyId: user.companyId,
+    tenantId: user.tenantId,
   };
   const assetsApi = new Api<any>("/Asset/GetAllByClientId");
   const assets = await assetsApi.get(queryParams);

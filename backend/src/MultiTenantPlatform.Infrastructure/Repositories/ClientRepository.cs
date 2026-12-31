@@ -13,10 +13,10 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         {
         }
 
-        public async Task<Client> GetByName(string name, int companyId)
+        public async Task<Client> GetByName(string name, int tenantId)
         {
 
-            var client = await AppDbContext?.Clients.FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower() && c.CompanyId == companyId)!;
+            var client = await AppDbContext?.Clients.FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower() && c.TenantId == tenantId)!;
 
             if (client != null)
             {
@@ -24,7 +24,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             }
 
             // If no exact match is found, try to find a client with a similar sounding name.
-            var similarClient = await AppDbContext?.Clients.FirstOrDefaultAsync(c => AppDbContext.SoundsLike(c.Name.ToLower()) == AppDbContext.SoundsLike(name.ToLower()) && c.CompanyId == companyId)!;
+            var similarClient = await AppDbContext?.Clients.FirstOrDefaultAsync(c => AppDbContext.SoundsLike(c.Name.ToLower()) == AppDbContext.SoundsLike(name.ToLower()) && c.TenantId == tenantId)!;
 
             if (similarClient != null)
             {
@@ -32,7 +32,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
             }
 
             // If no match is found using similarity, fall back to a simple substring containment check.
-            var substringMatch = await AppDbContext?.Clients.FirstOrDefaultAsync(c => c.Name.ToLower().Contains(name.ToLower()) && c.CompanyId == companyId)!;
+            var substringMatch = await AppDbContext?.Clients.FirstOrDefaultAsync(c => c.Name.ToLower().Contains(name.ToLower()) && c.TenantId == tenantId)!;
 
             if (substringMatch != null)
             {

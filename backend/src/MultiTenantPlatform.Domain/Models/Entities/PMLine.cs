@@ -2,9 +2,9 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class PMLine : EntityBase, IMustHaveCompany, IActiveEntity
+    public class PMLine : EntityBase, IMustHaveTenant, IActiveEntity
     {
-        public required int CompanyId { get; set; }
+        public required int TenantId { get; set; }
 
         public required int ClientContractId { get; set; }
 

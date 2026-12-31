@@ -4,7 +4,7 @@ export interface IAssetManufacturer extends IEntityBase {
   name?: string;
   code?: string;
   description?: string;
-  companyId: number;
+  tenantId: number;
 }
 
 export default IAssetManufacturer;

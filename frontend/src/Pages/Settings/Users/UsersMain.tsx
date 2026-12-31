@@ -44,7 +44,7 @@ const UsersMain = () => {
       lastName: data.lastName,
       email: data.email,
       userRoleId: parseInt(data.role),
-      companyId: user?.companyId ?? 0,
+      tenantId: user?.tenantId ?? 0,
       createdByUserId: user?.id ?? 0,
       phone: data.phoneNumber,
       id: 0,

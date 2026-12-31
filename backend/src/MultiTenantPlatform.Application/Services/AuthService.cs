@@ -17,7 +17,7 @@ namespace MultiTenantPlatform.Application.Services
     public class AuthService : IAuthService
     {
         private readonly IUserService _userService;
-        private readonly ICompanyService _companyService;
+        private readonly ITenantService _tenantService;
         //private readonly IEmailService _emailService;
         private readonly IMapper _mapper;
         private readonly IResponseService _responseService;
@@ -26,7 +26,7 @@ namespace MultiTenantPlatform.Application.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IHttpContextAccessor _httpContextAccessor;
         public AuthService(IUserService userService,
-            ICompanyService companyService,
+            ITenantService tenantService,
             IEmailService emailService,
             IMapper mapper,
             IResponseService responseService,
@@ -38,7 +38,7 @@ namespace MultiTenantPlatform.Application.Services
             )
         {
             _userService = userService;
-            _companyService = companyService;
+            _tenantService = tenantService;
           //  _emailService = emailService;
             _mapper = mapper;
             _responseService = responseService;
@@ -54,7 +54,7 @@ namespace MultiTenantPlatform.Application.Services
             {
                 throw new InvalidOperationException("User doesn't exists.");
             }
-            var data = await _userService.GetByIdAsync(userId, "UserRole,Company");
+            var data = await _userService.GetByIdAsync(userId, "UserRole,Tenant");
             return data;
         }
         public async Task<UserDto> InitialRegister(RegisterDto registerDto)
@@ -65,11 +65,11 @@ namespace MultiTenantPlatform.Application.Services
             if (await _userService.IsExist(registerDto.Email))
                 throw new InvalidOperationException("Email already exists.");
 
-            if (await _companyService.IsNameExist(registerDto.CompanyName!))
-                throw new InvalidOperationException("Company name already exists.");
+            if (await _tenantService.IsNameExist(registerDto.TenantName!))
+                throw new InvalidOperationException("Tenant name already exists.");
 
             var confirmationToken = Guid.NewGuid().ToString();
-            var user = await CreateUserAndCompanyWithInitialRegisterAsync(registerDto, confirmationToken);
+            var user = await CreateUserAndTenantWithInitialRegisterAsync(registerDto, confirmationToken);
             //when sendgrid is implemented, uncomment the below line to send email to user
 
             // Send confirmation email
@@ -101,9 +101,9 @@ namespace MultiTenantPlatform.Application.Services
                 user.IsFirstLogin = true;
                 user.GeneratedPassword = null; // Clear the token
 
-                if (user.Company != null)
+                if (user.Tenant != null)
                 {
-                    user.Company.IsActive = true; // Activate the company
+                    user.Tenant.IsActive = true; // Activate the tenant
                 }
                 //  await _sampleDataService.GenerateSampleData(user); // Generate sample data
 
@@ -147,7 +147,7 @@ namespace MultiTenantPlatform.Application.Services
             // Only send email if user should be activated immediately
             if (registerDto.ActivateNow)
             {
-                var subject = "Welcome to " + user.Company!.Name;
+                var subject = "Welcome to " + user.Tenant!.Name;
                 string body;
 
                 if (user.UserRoleId == (int)UserRoleEnum.Admin)
@@ -175,7 +175,7 @@ namespace MultiTenantPlatform.Application.Services
 
         public async Task ActivateUser(int userId)
         {
-            var user = await _unitOfWork.UserRepository.GetByIdAsync(userId, "Company");
+            var user = await _unitOfWork.UserRepository.GetByIdAsync(userId, "Tenant");
 
             if (user == null)
                 throw new KeyNotFoundException("User not found.");
@@ -185,7 +185,7 @@ namespace MultiTenantPlatform.Application.Services
             await _unitOfWork.CommitAsync();
 
             // Send welcome email upon activation
-            var subject = "Welcome to " + user.Company!.Name;
+            var subject = "Welcome to " + user.Tenant!.Name;
 
             string body;
 
@@ -358,7 +358,7 @@ namespace MultiTenantPlatform.Application.Services
         private async Task<User> CreateUserAsync(RegisterDto dto)
         {
             var generatedPassword = GenerateTemporaryPassword();
-            var company = await _unitOfWork.CompanyRepository.GetByIdAsync(dto.CompanyId!.Value);
+            var tenant = await _unitOfWork.TenantRepository.GetByIdAsync(dto.TenantId!.Value);
             await _unitOfWork.CommitAsync();
             var user = new User
             {
@@ -369,7 +369,7 @@ namespace MultiTenantPlatform.Application.Services
                 Email = dto.Email,
                 IsActive = dto.IsActive,
                 UserRoleId = dto.UserRoleId!.Value,
-                Company = company,
+                Tenant = tenant,
                 GeneratedPassword = generatedPassword,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(generatedPassword),
             };
@@ -379,20 +379,20 @@ namespace MultiTenantPlatform.Application.Services
             return createdUser;
         }
 
-        private async Task<User> CreateUserAndCompanyWithInitialRegisterAsync(
+        private async Task<User> CreateUserAndTenantWithInitialRegisterAsync(
            RegisterDto dto,
            string confirmationToken)
         {
-            var company = new Company
+            var tenant = new Tenant
             {
-                Name = dto.CompanyName!,
+                Name = dto.TenantName!,
                 IsActive = true,
                 PrimaryIndustry = dto.PrimaryIndustry
             };
 
-            var newCompany = await _unitOfWork.CompanyRepository.AddAsync(company);
+            var newTenant = await _unitOfWork.TenantRepository.AddAsync(tenant);
 
-            // Save company to generate its ID
+            // Save tenant to generate its ID
             await _unitOfWork.CommitAsync();
 
             var user = new User
@@ -402,7 +402,7 @@ namespace MultiTenantPlatform.Application.Services
                 Email = dto.Email,
                 IsActive = true,
                 UserRoleId = (int)UserRoleEnum.Admin,
-                Company = newCompany,
+                Tenant = newTenant,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 GeneratedPassword = confirmationToken,
                 IsFirstLogin = true
@@ -415,28 +415,28 @@ namespace MultiTenantPlatform.Application.Services
                     {
                         new SLA
                         {
-                            CompanyId = newCompany.Id,
+                            TenantId = newTenant.Id,
                             Priority = "High",
                             CompletionTimeTarget = 60,
                             IsActive = true
                         },
                         new SLA
                         {
-                            CompanyId = newCompany.Id,
+                            TenantId = newTenant.Id,
                             Priority = "Medium",
                             CompletionTimeTarget = 1440,
                             IsActive = true
                         },
                         new SLA
                         {
-                            CompanyId = newCompany.Id,
+                            TenantId = newTenant.Id,
                             Priority = "Low",
                             CompletionTimeTarget = 2400,
                             IsActive = true
                         },
                         new SLA
                         {
-                            CompanyId = newCompany.Id,
+                            TenantId = newTenant.Id,
                             Priority = "NO SLA",
                             CompletionTimeTarget = 0,
                             IsActive = true
@@ -465,7 +465,7 @@ namespace MultiTenantPlatform.Application.Services
                     {
                         new Claim(ClaimTypes.Email, user.Email),
                         new Claim("userId", user.Id.ToString()),
-                        new Claim("companyId", user.CompanyId.ToString()),
+                        new Claim("tenantId", user.TenantId.ToString()),
                         new Claim("roleId", user.UserRoleId.ToString()),
                         new Claim(ClaimTypes.Role, user.UserRole.Role)
                     };
@@ -484,7 +484,7 @@ namespace MultiTenantPlatform.Application.Services
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
-        private string NewCompanyEmailBody(User user)
+        private string NewTenantEmailBody(User user)
         {
 
             var body = $@"
@@ -543,7 +543,7 @@ namespace MultiTenantPlatform.Application.Services
                                 </div>
                                 <div class='content'>
                                     <p>Dear {user.FirstName} {user.LastName},</p>
-                                    <p>We are thrilled to welcome you to MultiTenantPlatform. Your company has been successfully created.</p>
+                                    <p>We are thrilled to welcome you to MultiTenantPlatform. Your tenant has been successfully created.</p>
                                     <a href='https://ukfsstaging.azurewebsites.net/login' class='btn'>Log In</a>
                                 </div>
                                 <div class='footer'>
@@ -611,11 +611,11 @@ namespace MultiTenantPlatform.Application.Services
                         <body>
                             <div class='container'>
                                 <div class='header'>
-                                    <h1>Welcome to {user.Company.Name}</h1>
+                                    <h1>Welcome to {user.Tenant.Name}</h1>
                                 </div>
                                 <div class='content'>
                                     <p>Dear {user.FirstName} {user.LastName},</p>
-                                    <p>We are thrilled to welcome you to {user.Company.Name}. Your account has been successfully created.</p>
+                                    <p>We are thrilled to welcome you to {user.Tenant.Name}. Your account has been successfully created.</p>
                                     <p><strong>Your temporary password is:</strong> <span style='color: #00ABB6;'>{user.GeneratedPassword}</span></p>
                                     <p>Please use this password to log in to your account and make sure to change it immediately after your first login.</p>
                                     <a href='{loginUrl}' class='btn'>Log In</a>
@@ -686,11 +686,11 @@ namespace MultiTenantPlatform.Application.Services
                         <body>
                             <div class='container'>
                                 <div class='header'>
-                                    <h1>Welcome to {user.Company.Name}</h1>
+                                    <h1>Welcome to {user.Tenant.Name}</h1>
                                 </div>
                                 <div class='content'>
                                     <p>Dear {user.FirstName} {user.LastName},</p>
-                                    <p>We are thrilled to welcome you to {user.Company.Name}. Your account has been successfully created.</p>
+                                    <p>We are thrilled to welcome you to {user.Tenant.Name}. Your account has been successfully created.</p>
                                     <p><strong>Your temporary password is:</strong> <span style='color: #00ABB6;'>{user.GeneratedPassword}</span></p>
                                     <p>Please use this password to log in to your account and make sure to change it immediately after your first login.</p>
                                 </div>
@@ -765,8 +765,8 @@ namespace MultiTenantPlatform.Application.Services
                             <td>{dto.Email}</td>
                           </tr>
                           <tr>
-                            <td style=""font-weight: bold;"">Company:</td>
-                            <td>{dto.CompanyName}</td>
+                            <td style=""font-weight: bold;"">Tenant:</td>
+                            <td>{dto.TenantName}</td>
                           </tr>
                           <tr>
                             <td style=""font-weight: bold;"">Date Joined:</td>

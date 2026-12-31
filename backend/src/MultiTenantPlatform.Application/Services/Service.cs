@@ -84,22 +84,22 @@ namespace MultiTenantPlatform.Application.Services
             return entities.Select(entity => _mapper.Map<TDto>(entity));
         }
 
-        public async Task<IEnumerable<TDto>> GetAllAsync(bool? isActive = null, int? companyId = null, string? includeProperties = null)
+        public async Task<IEnumerable<TDto>> GetAllAsync(bool? isActive = null, int? tenantId = null, string? includeProperties = null)
         {
-            var entities = await _repository.GetAllAsync(isActive, companyId, includeProperties);
+            var entities = await _repository.GetAllAsync(isActive, tenantId, includeProperties);
             return entities.Select(entity => _mapper.Map<TDto>(entity));
         }
 
-        public async Task<(int, IReadOnlyList<TDto>)> GetAllPagedAsync(bool? isActive, int? companyId, string? includeProperties, int page, int size)
+        public async Task<(int, IReadOnlyList<TDto>)> GetAllPagedAsync(bool? isActive, int? tenantId, string? includeProperties, int page, int size)
         {
-            var (count, entities) = await _repository.GetAllPagedAsync(isActive, companyId, includeProperties, page, size);
+            var (count, entities) = await _repository.GetAllPagedAsync(isActive, tenantId, includeProperties, page, size);
             var dtos = entities.Select(entity => _mapper.Map<TDto>(entity)).ToList();
             return (count, dtos);
         }
 
-        public async Task<TDto> GetByIdAsync(int id,  string? includeProperties = null, int? companyId = null)
+        public async Task<TDto> GetByIdAsync(int id,  string? includeProperties = null, int? tenantId = null)
         {
-            var entity = await _repository.GetByIdAsync(id, includeProperties, companyId);
+            var entity = await _repository.GetByIdAsync(id, includeProperties, tenantId);
             return _mapper.Map<TDto>(entity);
         }
 

@@ -2,11 +2,11 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class JobMS : EntityBase, IMustHaveCompany
+    public class JobMS : EntityBase, IMustHaveTenant
     {
         public required int JobId { get; set; }
         public required int MaintenanceSheetId { get; set; }
-        public required int CompanyId { get; set; }
+        public required int TenantId { get; set; }
         public bool IsDeleted { get; set; } = false;
         public bool IsActive { get; set; } = true;
         public bool? IsCompleted { get; set; }

@@ -5,8 +5,8 @@ import Api from "./api-fetch";
 const partApi = new Api<any>("/Part");
 
 export const getAllParts = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const response = await partApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const response = await partApi.getAll(isActive, tenantId);
   return response.data;
 };
 

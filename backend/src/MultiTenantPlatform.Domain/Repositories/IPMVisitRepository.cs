@@ -10,27 +10,27 @@ namespace MultiTenantPlatform.Domain.Repositories
     {
         Task<List<PMVisit>> GetVisitsByPMLineIdAsync(
             int pmLineId,
-            int companyId);
+            int tenantId);
 
         Task<PMVisit?> GetVisitAsync(
             int id,
-            int companyId);
+            int tenantId);
 
         Task<List<PMVisit>> GetAllOccurrencesAsync(
             int pmLineId,
-            int companyId);
+            int tenantId);
 
         Task<List<PMVisit>> GetVisitsByPeriodAsync(
-            int companyId,
+            int tenantId,
             DateOnly dateFrom,
             DateOnly dateToExclusive);
 
         Task<Job?> GetGeneratedJobAsync(
             int pmVisitId,
-            int companyId);
+            int tenantId);
 
         Task<List<int>> GetJobIssueAssetIdsAsync(
     int jobIssueId,
-    int companyId);
+    int tenantId);
     }
 }

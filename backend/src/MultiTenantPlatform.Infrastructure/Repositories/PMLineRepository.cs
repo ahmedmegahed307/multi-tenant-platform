@@ -16,30 +16,30 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         {
         }
 
-        private IQueryable<PMLine> GetLineQuery(int companyId)
+        private IQueryable<PMLine> GetLineQuery(int tenantId)
         {
             return _context.Set<PMLine>()
                 .IgnoreQueryFilters()
                 .Where(x =>
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     !x.IsDeleted)
                 .Include(x => x.ClientContract)
                 .Include(x => x.JobSubType)
                 .Include(x => x.PMLineAssets
                     .Where(a =>
-                        a.CompanyId == companyId &&
+                        a.TenantId == tenantId &&
                         a.IsActive &&
                         !a.IsDeleted &&
-                        a.Asset.CompanyId == companyId))
+                        a.Asset.TenantId == tenantId))
                     .ThenInclude(a => a.Asset)
                     .ThenInclude(a => a.AssetType);
         }
 
         public async Task<List<PMLine>> GetLinesByContractIdAsync(
             int clientContractId,
-            int companyId)
+            int tenantId)
         {
-            return await GetLineQuery(companyId)
+            return await GetLineQuery(tenantId)
                 .AsNoTracking()
                 .Where(x =>
                     x.ClientContractId == clientContractId &&
@@ -50,9 +50,9 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<PMLine?> GetLineAsync(
             int id,
-            int companyId)
+            int tenantId)
         {
-            return await GetLineQuery(companyId)
+            return await GetLineQuery(tenantId)
                 .AsTracking()
                 .FirstOrDefaultAsync(x =>
                     x.Id == id &&
@@ -61,46 +61,46 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
 
         public async Task<List<PMLineAsset>> GetAssetLinksAsync(
             int pmLineId,
-            int companyId)
+            int tenantId)
         {
             return await _context.Set<PMLineAsset>()
                 .IgnoreQueryFilters()
                 .AsTracking()
                 .Where(x =>
                     x.PMLineId == pmLineId &&
-                    x.CompanyId == companyId)
+                    x.TenantId == tenantId)
                 .ToListAsync();
         }
 
         public async Task<int> GetLastExternalIdAsync(
             int clientContractId,
-            int companyId)
+            int tenantId)
         {
             var lastExternalId = await _context.Set<PMLine>()
                 .IgnoreQueryFilters()
                 .Where(x =>
                     x.ClientContractId == clientContractId &&
-                    x.CompanyId == companyId)
+                    x.TenantId == tenantId)
                 .MaxAsync(x => (int?)x.ExternalId);
 
             return lastExternalId ?? 0;
         }
 
         public async Task<List<int>> GetPlanningLineIdsAsync(
-    int companyId,
+    int tenantId,
     DateOnly throughDate)
         {
             return await _context.Set<PMLine>()
                 .IgnoreQueryFilters()
                 .AsNoTracking()
                 .Where(x =>
-                    x.CompanyId == companyId &&
+                    x.TenantId == tenantId &&
                     x.IsActive &&
                     !x.IsDeleted &&
-                    x.ClientContract.CompanyId == companyId &&
+                    x.ClientContract.TenantId == tenantId &&
                     x.ClientContract.IsActive &&
                     !x.ClientContract.IsDeleted &&
-                    x.ClientContract.Client.CompanyId == companyId &&
+                    x.ClientContract.Client.TenantId == tenantId &&
                     x.ClientContract.Client.IsActive &&
                     !x.ClientContract.Client.IsDeleted &&
                     x.FirstServiceDate <= throughDate &&

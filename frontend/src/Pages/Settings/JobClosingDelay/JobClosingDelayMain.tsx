@@ -38,7 +38,7 @@ const JobClosingDelayMain = () => {
   const handleCreateForm = async (data: FormCreateValidation) => {
     const newJobClosingDelay: IJobClosingDelay = {
       reason: data.reason,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     await createJobClosingDelayQuery.mutateAsync(newJobClosingDelay);
   };
@@ -54,7 +54,7 @@ const JobClosingDelayMain = () => {
     const updatedJobClosingDelay: IJobClosingDelay = {
       id: updateJobClosingDelay?.id,
       reason: data.reason,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     updateJobClosingDelayMutation.mutateAsync(updatedJobClosingDelay);
   };

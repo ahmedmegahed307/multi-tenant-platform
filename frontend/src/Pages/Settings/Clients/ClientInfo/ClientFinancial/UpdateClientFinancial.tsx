@@ -36,7 +36,7 @@ const schema = z.object({
 
 export type FormUpdateValidation = z.infer<typeof schema>;
 
-type CompanyFormProps = {
+type TenantFormProps = {
   onSubmit: (data: FormUpdateValidation) => void;
   initialOriginal: Partial<IClient> | undefined;
 };
@@ -45,7 +45,7 @@ const UpdateClientFinancial = ({
   onSubmit,
 
   initialOriginal,
-}: CompanyFormProps) => {
+}: TenantFormProps) => {
   const {
     register,
     handleSubmit,
@@ -122,7 +122,7 @@ const UpdateClientFinancial = ({
                     variant="outline"
                     placeholder=" Select Type"
                   >
-                    <option value="company">Company</option>
+                    <option value="tenant">Tenant</option>
                     <option value="household">Household</option>
                   </Select>
                 </FormControl> */}

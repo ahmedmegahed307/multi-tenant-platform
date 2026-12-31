@@ -29,7 +29,7 @@ namespace MultiTenantPlatform.Application.Services
                 dto.JobStatusId,
                 dto.JobPriorityId,
                 dto.ClientId,
-                dto.CompanyId);
+                dto.TenantId);
             return _mapper.Map<IEnumerable<JobQueryResultDto>>(jobs);
         }
 
@@ -38,7 +38,7 @@ namespace MultiTenantPlatform.Application.Services
         public async Task<IEnumerable<object>> GetTimeSheetReportData(TimeSheetFilterDto dto)
         {
             var filterData = await _reportRepository.GetTimeSheetReportData(
-                                                                   dto.CompanyId,
+                                                                   dto.TenantId,
                                                                    dto.DateFrom,
                                                                     dto.DateTo,
                                                                     dto.EngineersId);

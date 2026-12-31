@@ -8,7 +8,7 @@
     }
     public class SchedulerEventDto : EntityBaseDto
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public string? EventType { get; set; }
         public string? Title { get; set; }
         public DateTime? StartDate { get; set; }

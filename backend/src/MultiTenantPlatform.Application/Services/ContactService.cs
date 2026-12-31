@@ -19,7 +19,7 @@ namespace MultiTenantPlatform.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<ContactDto>> GetAllByClientId(int clientId, int companyId)
+        public async Task<IEnumerable<ContactDto>> GetAllByClientId(int clientId, int tenantId)
         {
             if (clientId <= 0)
             {
@@ -30,7 +30,7 @@ namespace MultiTenantPlatform.Application.Services
 
             try
             {
-                var contacts = await _unitOfWork.ContactRepository.GetAllContactsByClientId(clientId, companyId);
+                var contacts = await _unitOfWork.ContactRepository.GetAllContactsByClientId(clientId, tenantId);
                 return _mapper.Map<IEnumerable<ContactDto>>(contacts);
             }
             catch (Exception ex)

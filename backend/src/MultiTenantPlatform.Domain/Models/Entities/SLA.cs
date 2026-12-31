@@ -8,9 +8,9 @@ using System.Timers;
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class SLA : EntityBase, IActiveEntity, IMustHaveCompany
+    public class SLA : EntityBase, IActiveEntity, IMustHaveTenant
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public required string Priority { get; set; }
         public int? CompletionTimeTarget { get; set; } // In Minutes
     }

@@ -1,6 +1,6 @@
 export interface ISchedulerEventUpdate {
   id?: number;
-  companyId?: number;
+  tenantId?: number;
   createdByUserId?: number;
   modifiedByUserId?: number;
   eventType?: string;

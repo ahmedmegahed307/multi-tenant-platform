@@ -4,8 +4,8 @@ namespace MultiTenantPlatform.Domain.Repositories
 {
     public interface IReportRepository
     {
-        Task<IEnumerable<Job>> GetJobQueryReportData( DateTime? dateFrom, DateTime? dateTo, int? jobTypeId, int? jobSubTypeId, int? jobStatusId, int? jobPriorityId, int? clientId, int? companyId);
+        Task<IEnumerable<Job>> GetJobQueryReportData( DateTime? dateFrom, DateTime? dateTo, int? jobTypeId, int? jobSubTypeId, int? jobStatusId, int? jobPriorityId, int? clientId, int? tenantId);
 
-        Task<IEnumerable<object>> GetTimeSheetReportData(int companyId, DateTime? dateFrom, DateTime? dateTo, List<int>? engineersId);
+        Task<IEnumerable<object>> GetTimeSheetReportData(int tenantId, DateTime? dateFrom, DateTime? dateTo, List<int>? engineersId);
     }
 }

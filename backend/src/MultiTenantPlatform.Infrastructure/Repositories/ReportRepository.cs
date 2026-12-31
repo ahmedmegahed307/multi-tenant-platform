@@ -23,7 +23,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
      int? jobStatusId,
      int? jobPriorityId,
      int? clientId,
-     int? companyId)
+     int? tenantId)
         {
             var query = _context.Jobs
                 .AsNoTracking()
@@ -39,7 +39,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .AsQueryable();
 
             query = query.Where(j =>
-            j.CompanyId == companyId
+            j.TenantId == tenantId
             && (!dateFrom.HasValue ||
                 (j.ScheduleDateEnd ?? j.JobDate) >= dateFrom)
             && (!dateTo.HasValue ||
@@ -54,7 +54,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         }
 
         public async Task<IEnumerable<object>> GetTimeSheetReportData(
-    int companyId,
+    int tenantId,
     DateTime? dateFrom,
     DateTime? dateTo,
     List<int>? engineersId)
@@ -66,7 +66,7 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
                 .AsNoTracking()
                 .Where(js =>
                     js.EngineerAssignedId.HasValue &&
-                    js.EngineerAssigned!.CompanyId == companyId &&
+                    js.EngineerAssigned!.TenantId == tenantId &&
                     (js.JobSessionStatusId == 11 ||
                      js.JobSessionStatusId == 9 ||
                      js.JobSessionStatusId == 10));

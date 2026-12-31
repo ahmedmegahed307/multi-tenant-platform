@@ -1,5 +1,5 @@
 export interface ISchedulerEventCreate {
-  companyId: number;
+  tenantId: number;
   eventType?: string;
   title?: string;
   startDate: string;

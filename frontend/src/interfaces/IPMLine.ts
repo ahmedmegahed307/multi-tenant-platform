@@ -2,7 +2,7 @@ import { IEntityBase } from "./IEntityBase";
 import { IAsset } from "./IAsset";
 
 export interface IPMLine extends IEntityBase {
-  companyId?: number;
+  tenantId?: number;
   clientContractId: number;
   externalId?: number;
   description: string;

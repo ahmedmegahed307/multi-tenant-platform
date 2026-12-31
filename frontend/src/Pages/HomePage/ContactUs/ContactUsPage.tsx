@@ -60,7 +60,7 @@ function ContactFormCard() {
   const createContactUsQuery = useCreateContactUsMessage(
     setIsSubmitting,
     () => reset(),
-    setError as Parameters<typeof useCreateContactUsMessage>[2]
+    setError as Parameters<typeof useCreateContactUsMessage>[2],
   );
 
   const onSubmit: SubmitHandler<ContactFormData> = async (data) => {
@@ -107,29 +107,53 @@ function ContactFormCard() {
     >
       <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={4} mb={1}>
         <FormControl isInvalid={!!errors.fullName} mb="19px">
-          <FormLabel fontSize="13.5px" fontWeight="500" mb={2} fontFamily={BRAND.fontFamily}>
+          <FormLabel
+            fontSize="13.5px"
+            fontWeight="500"
+            mb={2}
+            fontFamily={BRAND.fontFamily}
+          >
             Name
           </FormLabel>
-          <Input {...register("fullName")} placeholder="Gary Whitfield" {...fieldStyles} />
+          <Input
+            {...register("fullName")}
+            placeholder="Gary Whitfield"
+            {...fieldStyles}
+          />
         </FormControl>
         <FormControl isInvalid={!!errors.email} mb="19px">
-          <FormLabel fontSize="13.5px" fontWeight="500" mb={2} fontFamily={BRAND.fontFamily}>
+          <FormLabel
+            fontSize="13.5px"
+            fontWeight="500"
+            mb={2}
+            fontFamily={BRAND.fontFamily}
+          >
             Email
           </FormLabel>
           <Input
             {...register("email")}
             type="email"
-            placeholder="gary@yourcompany.co.uk"
+            placeholder="gary@yourtenant.co.uk"
             {...fieldStyles}
           />
         </FormControl>
       </Grid>
 
       <FormControl mb="19px">
-        <FormLabel fontSize="13.5px" fontWeight="500" mb={2} fontFamily={BRAND.fontFamily}>
+        <FormLabel
+          fontSize="13.5px"
+          fontWeight="500"
+          mb={2}
+          fontFamily={BRAND.fontFamily}
+        >
           What best describes you?
         </FormLabel>
-        <Select {...register("role")} placeholder="Select…" {...fieldStyles} color="#adb1b7">
+        <Select
+          {...register("role")}
+          placeholder="Select…"
+          {...fieldStyles}
+          color="#adb1b7"
+        >
           {CONTACT_ROLES.map((role) => (
             <option key={role} value={role}>
               {role}
@@ -139,7 +163,12 @@ function ContactFormCard() {
       </FormControl>
 
       <FormControl mb="19px">
-        <FormLabel fontSize="13.5px" fontWeight="500" mb={2} fontFamily={BRAND.fontFamily}>
+        <FormLabel
+          fontSize="13.5px"
+          fontWeight="500"
+          mb={2}
+          fontFamily={BRAND.fontFamily}
+        >
           How many engineers are on the road?
         </FormLabel>
         <Select
@@ -157,7 +186,12 @@ function ContactFormCard() {
       </FormControl>
 
       <FormControl mb="19px">
-        <FormLabel fontSize="13.5px" fontWeight="500" mb={2} fontFamily={BRAND.fontFamily}>
+        <FormLabel
+          fontSize="13.5px"
+          fontWeight="500"
+          mb={2}
+          fontFamily={BRAND.fontFamily}
+        >
           What is costing you the most time on site?
         </FormLabel>
         <Textarea
@@ -293,7 +327,10 @@ export default function ContactUs() {
       <Box as="section" pb={{ base: 14, md: 20 }}>
         <Box maxW="1140px" mx="auto" px={{ base: 4, md: 8 }}>
           <Grid
-            templateColumns={{ base: "1fr", md: `repeat(${CONTACT_CARDS.length}, 1fr)` }}
+            templateColumns={{
+              base: "1fr",
+              md: `repeat(${CONTACT_CARDS.length}, 1fr)`,
+            }}
             bg="#f6f6f6"
             borderRadius="14px"
             overflow="hidden"
@@ -306,15 +343,28 @@ export default function ContactUs() {
                 p={{ base: 6, md: "32px 30px" }}
                 borderRight={{
                   base: "none",
-                  md: index < CONTACT_CARDS.length - 1 ? "1px solid #ececec" : "none",
+                  md:
+                    index < CONTACT_CARDS.length - 1
+                      ? "1px solid #ececec"
+                      : "none",
                 }}
                 borderBottom={{
-                  base: index < CONTACT_CARDS.length - 1 ? "1px solid #ececec" : "none",
+                  base:
+                    index < CONTACT_CARDS.length - 1
+                      ? "1px solid #ececec"
+                      : "none",
                   md: "none",
                 }}
               >
                 <Box mb="22px" opacity={0.85}>
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" strokeWidth="1.7">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="#111"
+                    strokeWidth="1.7"
+                  >
                     {CARD_ICONS[card.type]}
                   </svg>
                 </Box>

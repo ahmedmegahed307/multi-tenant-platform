@@ -205,7 +205,7 @@ const CreateJobMain = () => {
 
       const newJob: IJob = {
         id: 0,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
         clientId: parseInt(data.clientId),
         siteId: data?.siteId !== "0" ? parseInt(data.siteId) : null,
         contactId: data?.contactId !== "0" ? parseInt(data.contactId) : null,

@@ -394,7 +394,7 @@ const WorkDocketPDF = ({ job, logo }: Props) => {
           );
 
           pdf.text(
-            "Your Company Name",
+            "Your Tenant Name",
             pdfWidth / 2 + 10,
             pdf.internal.pageSize.height - 7,
             { align: "center" },

@@ -14,11 +14,11 @@ const usePMLine = (contractId: number) => {
       "pmLineList",
       {
         contractId,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       },
     ],
     queryFn: () => getPMLinesByContractId(contractId),
-    enabled: contractId > 0 && !!user?.companyId,
+    enabled: contractId > 0 && !!user?.tenantId,
   });
 };
 
@@ -30,11 +30,11 @@ export const usePMLineById = (id: number) => {
       "pmLineById",
       {
         id,
-        companyId: user?.companyId,
+        tenantId: user?.tenantId,
       },
     ],
     queryFn: () => getPMLineById(id),
-    enabled: id > 0 && !!user?.companyId,
+    enabled: id > 0 && !!user?.tenantId,
   });
 };
 

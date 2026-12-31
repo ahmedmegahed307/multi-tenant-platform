@@ -29,7 +29,7 @@ export interface JobQueryFormData {
   jobSubTypeId: string | undefined;
   jobStatusId: EJobStatus | undefined;
   clientId: string | undefined;
-  companyId: number;
+  tenantId: number;
 }
 
 const JobQuery = () => {
@@ -84,7 +84,7 @@ const JobQuery = () => {
       dateTo: data.dateTo
         ? format(new Date(data.dateTo), "yyyy-MM-dd")
         : undefined,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
 
     setMergedData(mergedData);

@@ -4,12 +4,12 @@ namespace MultiTenantPlatform.Domain.Repositories
 {
     public interface IGenericRepository<TEntity> where TEntity : class
     {
-        Task<TEntity> GetByIdAsync(int id, string? includeProperties = null, int? companyId = null);
-        Task<IEnumerable<TEntity>> GetAllAsync(bool? isActive = null, int? companyId = null, string? includeProperties = null);
+        Task<TEntity> GetByIdAsync(int id, string? includeProperties = null, int? tenantId = null);
+        Task<IEnumerable<TEntity>> GetAllAsync(bool? isActive = null, int? tenantId = null, string? includeProperties = null);
 
         Task<(int, IReadOnlyList<TEntity>)> GetAllPagedAsync(
             bool? isActive,
-            int? companyId,
+            int? tenantId,
             string? includeProperties,
             int page,
             int size

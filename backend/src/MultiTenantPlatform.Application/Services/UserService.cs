@@ -29,21 +29,21 @@ namespace MultiTenantPlatform.Application.Services
             _mapper = mapper;
             _blobService = blobService;
         }
-        public async Task<IEnumerable<UserDto>> GetAllUsers(bool isActive, int companyId)
+        public async Task<IEnumerable<UserDto>> GetAllUsers(bool isActive, int tenantId)
         {
-            var users = _unitOfWork.UserRepository.GetAllUsers(isActive, companyId).Result;
+            var users = _unitOfWork.UserRepository.GetAllUsers(isActive, tenantId).Result;
             return _mapper.Map<IEnumerable<UserDto>>(users);
 
         }
-        public async Task<IEnumerable<UserDto>> GetAllEngineers(bool isActive, int companyId)
+        public async Task<IEnumerable<UserDto>> GetAllEngineers(bool isActive, int tenantId)
         {
-           var engineers = await _unitOfWork.UserRepository.GetEngineers(isActive, companyId);
+           var engineers = await _unitOfWork.UserRepository.GetEngineers(isActive, tenantId);
            return _mapper.Map<IEnumerable<UserDto>>(engineers);
         }
 
-        public UserDto GetByEmail(string email, int companyId)
+        public UserDto GetByEmail(string email, int tenantId)
         {
-            var dto =Where(a=>a.Email ==email&& a.CompanyId==companyId).Result.Select( 
+            var dto =Where(a=>a.Email ==email&& a.TenantId==tenantId).Result.Select( 
                 x => new UserDto
                 {
                     Id = x.Id,
@@ -52,7 +52,7 @@ namespace MultiTenantPlatform.Application.Services
                     Email = x.Email,
                     Phone = x.Phone,
                     UserRoleId = x.UserRoleId,
-                    CompanyId = x.Company?.Id,
+                    TenantId = x.Tenant?.Id,
                 }
                 ).FirstOrDefault();
 
@@ -69,9 +69,9 @@ namespace MultiTenantPlatform.Application.Services
             return await _unitOfWork.UserRepository.ExistsAsync(x => x.Email == email);
         }
 
-        public async Task<UserDto> GetEngineerByName(string name, int companyId)
+        public async Task<UserDto> GetEngineerByName(string name, int tenantId)
         {
-            var engineer =   _unitOfWork.UserRepository.GetEngineerByName(name, companyId).Result;
+            var engineer =   _unitOfWork.UserRepository.GetEngineerByName(name, tenantId).Result;
             return _mapper.Map<UserDto>(engineer);
         }
         public async Task UpdatePhoto(int userId, IFormFile photo)
@@ -101,7 +101,7 @@ namespace MultiTenantPlatform.Application.Services
 
             var newUser = new User
             {
-                CompanyId = client.CompanyId,
+                TenantId = client.TenantId,
                 Email = client.PrimaryContactEmail!,
                 FirstName = client.Name,
                 LastName = client.Name,

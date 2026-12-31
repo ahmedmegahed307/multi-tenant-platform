@@ -41,7 +41,7 @@ function Privacy() {
             We collect the following types of information:
             <br />
             <strong>Personal Identification Information:</strong> Name, email
-            address, phone number, job title, and company details.
+            address, phone number, job title, and tenant details.
             <br />
             <strong>Geolocation Data:</strong> Real-time GPS coordinates of
             engineers' devices during service appointments.

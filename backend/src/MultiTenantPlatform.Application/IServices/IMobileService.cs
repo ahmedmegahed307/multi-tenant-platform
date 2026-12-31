@@ -14,6 +14,6 @@ namespace MultiTenantPlatform.Application.IServices
 
         Task CreateEngineerLocationAsync(int engineerId,EngineerLocationCreateDto dto);
 
-        Task<IEnumerable<EngineerLocationDto>> GetLatestEngineerLocationsTodayAsync(int companyId);
+        Task<IEnumerable<EngineerLocationDto>> GetLatestEngineerLocationsTodayAsync(int tenantId);
     }
 }

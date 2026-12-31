@@ -57,7 +57,12 @@ function GetStarted() {
           }}
           gridTemplateColumns={{ base: "1fr", lg: "1fr 1fr" }}
         >
-          <GridItem bg="transparent" area="form" py={{ base: 8, md: 12 }} px={{ base: 4, md: 10, xl: 16 }}>
+          <GridItem
+            bg="transparent"
+            area="form"
+            py={{ base: 8, md: 12 }}
+            px={{ base: 4, md: 10, xl: 16 }}
+          >
             <VStack w="full" align="stretch" spacing={5}>
               <HStack my={3} w="full">
                 <SimpleGrid columns={{ base: 1, md: 2 }} w="full" spacing={4}>
@@ -118,16 +123,20 @@ function GetStarted() {
 
                   <GridItem>
                     <FormControl>
-                      <FormLabel>Company Name *</FormLabel>
+                      <FormLabel>Tenant Name *</FormLabel>
                       <InputGroup>
-                        <InputLeftElement pointerEvents="none" mt={2} opacity={0.7}>
+                        <InputLeftElement
+                          pointerEvents="none"
+                          mt={2}
+                          opacity={0.7}
+                        >
                           <BsBuilding color="gray.300" />
                         </InputLeftElement>
                         <Input
                           type="text"
                           h="50px"
                           _placeholder={{ color: "Neural.500", opacity: 0.7 }}
-                          placeholder="Company name"
+                          placeholder="Tenant name"
                         />
                       </InputGroup>
                     </FormControl>
@@ -168,7 +177,11 @@ function GetStarted() {
               <FormControl>
                 <FormLabel color="#495057">Message (optional)</FormLabel>
                 <InputGroup>
-                  <InputLeftElement pointerEvents="none" paddingTop={5} paddingLeft={5}>
+                  <InputLeftElement
+                    pointerEvents="none"
+                    paddingTop={5}
+                    paddingLeft={5}
+                  >
                     <HStack w="full">
                       <Image src={document} boxSize="24px" />
                     </HStack>
@@ -190,7 +203,12 @@ function GetStarted() {
 
               <VStack w="full" alignItems="start" mt={2}>
                 <HStack spacing={0}>
-                  <Button borderRadius={5} backgroundColor="#33BCC5" color="#FFFFFF" h="40px">
+                  <Button
+                    borderRadius={5}
+                    backgroundColor="#33BCC5"
+                    color="#FFFFFF"
+                    h="40px"
+                  >
                     Submit
                   </Button>
 
@@ -236,18 +254,52 @@ function GetStarted() {
               p={{ base: 8, md: 12, xl: 16 }}
               pl={{ base: 8, lg: 24, xl: 32 }}
             >
-              <Box w="full" h="80px" border="3px dashed #FFFFFF45" bg="transparent" p={2}>
-                <HStack w="full" h="full" pl={{ base: 6, md: 16 }} justifyContent="start" backgroundColor="#FFFFFF45">
+              <Box
+                w="full"
+                h="80px"
+                border="3px dashed #FFFFFF45"
+                bg="transparent"
+                p={2}
+              >
+                <HStack
+                  w="full"
+                  h="full"
+                  pl={{ base: 6, md: 16 }}
+                  justifyContent="start"
+                  backgroundColor="#FFFFFF45"
+                >
                   <Image src={chat} boxSize="40px" />
-                  <Text color="#FFFFFF" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="bold" fontSize="16px">
+                  <Text
+                    color="#FFFFFF"
+                    fontFamily="Plus Jakarta Sans, sans-serif"
+                    fontWeight="bold"
+                    fontSize="16px"
+                  >
                     Live chat
                   </Text>
                 </HStack>
               </Box>
-              <Box w="full" h="80px" border="3px dashed #FFFFFF45" bg="transparent" p={2}>
-                <HStack w="full" h="full" pl={{ base: 6, md: 16 }} justifyContent="start" backgroundColor="#FFFFFF45">
+              <Box
+                w="full"
+                h="80px"
+                border="3px dashed #FFFFFF45"
+                bg="transparent"
+                p={2}
+              >
+                <HStack
+                  w="full"
+                  h="full"
+                  pl={{ base: 6, md: 16 }}
+                  justifyContent="start"
+                  backgroundColor="#FFFFFF45"
+                >
                   <Image src={email} boxSize="40px" />
-                  <Text color="#FFFFFF" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="bold" fontSize="16px">
+                  <Text
+                    color="#FFFFFF"
+                    fontFamily="Plus Jakarta Sans, sans-serif"
+                    fontWeight="bold"
+                    fontSize="16px"
+                  >
                     Send Us Email
                   </Text>
                 </HStack>

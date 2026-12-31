@@ -8,10 +8,10 @@ const maintenanceSheetApi = new Api<any>("/MaintenanceSheet");
 // Fetch all MaintenanceSheets
 
 export const getAllMaintenanceSheets = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const MaintenanceSheets = await maintenanceSheetApi.getAll(
     isActive,
-    companyId,
+    tenantId,
   );
   return MaintenanceSheets.data;
 };
@@ -54,7 +54,7 @@ export const getMSById = async (id: number): Promise<IMaintenanceSheet> => {
   const { user } = useAuthStore();
   const GetByIdApi = await new Api<any>("/MaintenanceSheet/" + id).getAll(
     undefined,
-    user.companyId,
+    user.tenantId,
   );
   return GetByIdApi.data;
 };

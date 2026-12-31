@@ -60,7 +60,7 @@ const ResolveJobPopup = ({ job, resolveJobModal }: Props) => {
     const notification: INotification = {
       message: `${ENotification.JOBRSOLVE} ${job?.externalId}`,
       createdByUserId: user?.id,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     };
     notificationQuery.mutateAsync(notification);
   };

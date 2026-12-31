@@ -5,6 +5,6 @@ namespace MultiTenantPlatform.Application.IServices
 {
     public interface IContactService : IService<Contact, ContactDto>
     {
-        Task<IEnumerable<ContactDto>> GetAllByClientId(int clientId, int companyId);
+        Task<IEnumerable<ContactDto>> GetAllByClientId(int clientId, int tenantId);
     }
 }

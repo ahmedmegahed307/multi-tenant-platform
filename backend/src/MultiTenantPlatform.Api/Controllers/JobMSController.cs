@@ -38,7 +38,7 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public override async Task<IActionResult> GetById(int id, int? companyId = null)
+        public override async Task<IActionResult> GetById(int id, int? tenantId = null)
         {
             var data = await _jobMSService.GetByIdAsync(id,"MSDatas,MaintenanceSheet.MSFields");
             return Execute(new ResponseDataDto

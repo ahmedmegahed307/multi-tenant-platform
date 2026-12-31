@@ -8,7 +8,7 @@ namespace MultiTenantPlatform.Application.DTOs
 {
     public class SLADto : EntityBaseDto
     {
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public required string Priority { get; set; }
         public int? CompletionTimeTarget { get; set; } // In Minutes
     }

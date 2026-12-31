@@ -22,7 +22,7 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
 
             builder.HasIndex(x => new
             {
-                x.CompanyId,
+                x.TenantId,
                 x.EngineerId,
                 x.ActionDate
             });

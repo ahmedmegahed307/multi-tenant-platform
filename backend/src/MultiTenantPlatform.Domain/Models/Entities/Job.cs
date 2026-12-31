@@ -2,7 +2,7 @@
 
 namespace MultiTenantPlatform.Domain.Models.Entities
 {
-    public class Job : EntityBase, IMustHaveCompany, IActiveEntity
+    public class Job : EntityBase, IMustHaveTenant, IActiveEntity
     {
         public Job()
         {
@@ -14,7 +14,7 @@ namespace MultiTenantPlatform.Domain.Models.Entities
           
         }
         public int? ExternalId { get; set; }
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
         public int? ClientId { get; set; }
         public int? ContactId { get; set; }
         public int? JobStatusId { get; set; }
@@ -51,7 +51,7 @@ namespace MultiTenantPlatform.Domain.Models.Entities
         public User CreatedByUser { get; set; }
         public JobStatus JobStatus { get; set; }
         public JobPriority JobPriority { get; set; }
-        public Company Company { get; set; }
+        public Tenant Tenant { get; set; }
         public Client Client { get; set; }
         public Address Address { get; set; }
         public User LeadEngineer { get; set; }

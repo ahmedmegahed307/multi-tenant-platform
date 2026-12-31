@@ -12,10 +12,10 @@ const setToken = (): void => {
 };
 
 export const getAllNotifications = async ({ queryKey }: any) => {
-  const [, { companyId, seen }] = queryKey;
+  const [, { tenantId, seen }] = queryKey;
   setToken();
   const response = await _api.get<ResponseData>(
-    `/Notification/GetAllWithSeen?companyId=${companyId}&seen=${seen}`
+    `/Notification/GetAllWithSeen?tenantId=${tenantId}&seen=${seen}`,
   );
   return response.data.data;
 };
@@ -24,7 +24,7 @@ export const markNotificationsAsRead = async (notificationIds: number[]) => {
   setToken();
   const response = await _api.put(
     `/Notification/MarkAsRead`,
-    JSON.stringify(notificationIds)
+    JSON.stringify(notificationIds),
   );
   return response;
 };
@@ -33,7 +33,7 @@ export const deleteNotifications = async (notificationIds: number[]) => {
   setToken();
   const response = await _api.put(
     `/Notification/DeleteBulk`,
-    JSON.stringify(notificationIds)
+    JSON.stringify(notificationIds),
   );
   return response;
 };
@@ -42,7 +42,7 @@ export const createNotification = async (notificationData: INotification) => {
   setToken();
   const newNotification = await _api.post(
     "/Notification",
-    JSON.stringify(notificationData)
+    JSON.stringify(notificationData),
   );
   return newNotification.data;
 };

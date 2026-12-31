@@ -48,12 +48,12 @@ const MaintenanceSheetMain = () => {
     isError,
   } = useMaintenanceSheet({
     isActive: true,
-    companyId: user?.companyId || 0,
+    tenantId: user?.tenantId || 0,
   });
 
   const { data: archivedMaintenancesheets } = useMaintenanceSheet({
     isActive: false,
-    companyId: user?.companyId || 0,
+    tenantId: user?.tenantId || 0,
   });
 
   //create
@@ -69,7 +69,7 @@ const MaintenanceSheetMain = () => {
       visibleOn: data.visibleOn,
       jobSubTypesId: data.jobSubtypesId,
       isMandatory: data.isMandatory,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       createdByUserId: user?.id || 0,
     };
     createMaintenanceSheetQuery.mutateAsync(MaintenanceSheet);

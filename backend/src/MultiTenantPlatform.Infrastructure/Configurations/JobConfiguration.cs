@@ -11,9 +11,9 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
         {
             builder.ToTable("Jobs");
 
-            // Preserve the existing CompanyId index.
-            builder.HasIndex(j => j.CompanyId)
-                .HasDatabaseName("IX_Job_CompanyId")
+            // Preserve the existing TenantId index.
+            builder.HasIndex(j => j.TenantId)
+                .HasDatabaseName("IX_Job_TenantId")
                 .IsUnique(false)
                 .HasFilter(null);
 

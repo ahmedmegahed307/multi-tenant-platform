@@ -7,15 +7,15 @@ const ClientApi = new Api<any>("/Client");
 
 // Fetch all Clients
 export const getAllClients = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const Clients = await ClientApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const Clients = await ClientApi.getAll(isActive, tenantId);
   return Clients.data;
 };
 export const getClientById = async (id: number): Promise<IClient> => {
   const { user } = useAuthStore();
   const GetByIdApi = await new Api<any>("/Client/" + id).getAll(
     undefined,
-    user.companyId,
+    user.tenantId,
   );
   return GetByIdApi.data;
 };

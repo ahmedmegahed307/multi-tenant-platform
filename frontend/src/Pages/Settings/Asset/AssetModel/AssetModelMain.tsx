@@ -38,7 +38,7 @@ const AssetModelMain = () => {
 
   const handleCreateForm = (data: CreateAssetModelValidation) => {
     const newAssetModel: AssetModel = {
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       createdByUserId: user?.id || 0,
       code: data.code,
       name: data.name,
@@ -60,7 +60,7 @@ const AssetModelMain = () => {
       name: data.name,
       description: data.description,
       assetTypeId: parseInt(data.assetTypeId),
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       id: updateAssetModel?.id || 0,
     };
     AssetModelMutation.mutate(updatedAssetModel);

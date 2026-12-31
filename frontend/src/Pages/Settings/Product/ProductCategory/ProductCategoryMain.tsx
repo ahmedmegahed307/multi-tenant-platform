@@ -40,7 +40,7 @@ const ProductCategoryMain = () => {
       code: data.code,
       name: data.name,
       description: data.description,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
     };
     createProductCategoryQuery.mutate(newProductCategory);
   };
@@ -57,7 +57,7 @@ const ProductCategoryMain = () => {
       code: data.code,
       name: data.name,
       description: data.description,
-      companyId: user?.companyId || 0,
+      tenantId: user?.tenantId || 0,
       id: updateProductCategory?.id || 0,
     };
     ProductCategoryMutation.mutate(updatedProductCategory);

@@ -18,12 +18,12 @@ namespace MultiTenantPlatform.Infrastructure.Configurations
                 .WithOne(x => x.Job)
                 .HasForeignKey<Job>(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.PMVisitId
                 })
                 .HasPrincipalKey<PMVisit>(x => new
                 {
-                    x.CompanyId,
+                    x.TenantId,
                     x.Id
                 })
                 .OnDelete(DeleteBehavior.ClientNoAction);

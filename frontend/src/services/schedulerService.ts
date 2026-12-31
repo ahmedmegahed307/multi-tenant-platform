@@ -3,10 +3,10 @@ import ResponseData from "../interfaces/IResponse";
 import Api from "./api-fetch";
 
 export const GetScheduler = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
+  const [, { isActive, tenantId }] = queryKey;
   const SchedulerApi = new Api<any>("/Scheduler/GetScheduler");
 
-  const response = await SchedulerApi.getAll(isActive, companyId);
+  const response = await SchedulerApi.getAll(isActive, tenantId);
   return response.data;
 };
 

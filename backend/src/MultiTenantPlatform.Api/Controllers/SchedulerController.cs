@@ -27,10 +27,10 @@ namespace MultiTenantPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [HttpGet("GetScheduler")]
-        public async Task<IActionResult> GetScheduler(int companyId)
+        public async Task<IActionResult> GetScheduler(int tenantId)
         {
 
-            var data = await _eventService.SchedulerData(companyId);
+            var data = await _eventService.SchedulerData(tenantId);
             return Execute(new ResponseDataDto
             {
                 Code = HttpStatusCode.OK,

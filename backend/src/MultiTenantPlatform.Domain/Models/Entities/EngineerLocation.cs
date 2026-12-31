@@ -8,7 +8,7 @@
 
         public int EngineerId { get; set; }
 
-        public int CompanyId { get; set; }
+        public int TenantId { get; set; }
 
         public decimal Latitude { get; set; }
 

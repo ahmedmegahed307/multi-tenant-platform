@@ -94,18 +94,18 @@ namespace MultiTenantPlatform.API.Controllers
         }
 
         [HttpGet("GetJobCreationData")]
-        public async Task<IActionResult> GetJobCreationData(int companyId)
+        public async Task<IActionResult> GetJobCreationData(int tenantId)
         {
             //TODO: add data service for the mapping
 
-            var engineers = await _userService.GetAllEngineers(isActive: true, companyId);
+            var engineers = await _userService.GetAllEngineers(isActive: true, tenantId);
              engineers = engineers.Select(x => new UserDto {
                  Id = x.Id,
                  Initials = x.Initials, 
                  FirstName = x.FirstName,
                  LastName = x.LastName,
                  FullName = x.FullName}).ToList();
-            var clients = await _clientService.GetAllAsync(isActive: true, companyId);
+            var clients = await _clientService.GetAllAsync(isActive: true, tenantId);
             clients = clients.Select(x => new ClientDto
             {
                 Id = x.Id,
@@ -118,14 +118,14 @@ namespace MultiTenantPlatform.API.Controllers
                 AddressLine2 = x.AddressLine2,
                 City = x.City,
             }).ToList();
-            var jobTypes = await _jobTypeService.GetAllAsync(isActive: true, companyId);
+            var jobTypes = await _jobTypeService.GetAllAsync(isActive: true, tenantId);
             jobTypes = jobTypes.Select(x => new JobTypeDto
             {
                 Id = x.Id,
                 Name = x.Name
             }).ToList();
-            var jobSubTypes = await _jobSubTypeService.GetAllAsync(isActive: true, companyId);
-            var contacts = await _contactService.GetAllAsync(isActive: true, companyId);
+            var jobSubTypes = await _jobSubTypeService.GetAllAsync(isActive: true, tenantId);
+            var contacts = await _contactService.GetAllAsync(isActive: true, tenantId);
 
             var responseData = new
             {
@@ -145,12 +145,12 @@ namespace MultiTenantPlatform.API.Controllers
         }
 
         [HttpGet("GetAssetCreationData")]
-        public async Task<IActionResult> GetAssetCreationData(int companyId)
+        public async Task<IActionResult> GetAssetCreationData(int tenantId)
         {
-            var assetModels = await _assetModelService.GetAllAsync(isActive: true, companyId);
-            var assetTypes = await _assetTypeService.GetAllAsync(isActive: true, companyId);
-            var assetManufacturers = _mapper.Map<IEnumerable<AssetManufacturerDto>>(await _assetManufacturerService.GetAllAsync(isActive: true, companyId));
-            var clients = await _clientService.GetAllAsync(isActive: true, companyId);
+            var assetModels = await _assetModelService.GetAllAsync(isActive: true, tenantId);
+            var assetTypes = await _assetTypeService.GetAllAsync(isActive: true, tenantId);
+            var assetManufacturers = _mapper.Map<IEnumerable<AssetManufacturerDto>>(await _assetManufacturerService.GetAllAsync(isActive: true, tenantId));
+            var clients = await _clientService.GetAllAsync(isActive: true, tenantId);
 
             var responseData = new
             {
@@ -169,11 +169,11 @@ namespace MultiTenantPlatform.API.Controllers
         }
 
         [HttpGet("GetMobileAssetCreationData")]
-        public async Task<IActionResult> GetMobileAssetCreationData(int companyId)
+        public async Task<IActionResult> GetMobileAssetCreationData(int tenantId)
         {
-            var assetModels = await _assetModelService.GetAllAsync(isActive: true, companyId);
-            var assetTypes = await _assetTypeService.GetAllAsync(isActive: true, companyId);
-            var assetManufacturers = _mapper.Map<IEnumerable<AssetManufacturerDto>>(await _assetManufacturerService.GetAllAsync(isActive: true, companyId));
+            var assetModels = await _assetModelService.GetAllAsync(isActive: true, tenantId);
+            var assetTypes = await _assetTypeService.GetAllAsync(isActive: true, tenantId);
+            var assetManufacturers = _mapper.Map<IEnumerable<AssetManufacturerDto>>(await _assetManufacturerService.GetAllAsync(isActive: true, tenantId));
             
 
             var responseData = new

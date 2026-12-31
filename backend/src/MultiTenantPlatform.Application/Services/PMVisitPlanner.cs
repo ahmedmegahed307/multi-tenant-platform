@@ -249,7 +249,7 @@ namespace MultiTenantPlatform.Application.Services
 
                 var visit = new PMVisit
                 {
-                    CompanyId = line.CompanyId,
+                    TenantId = line.TenantId,
                     PMLineId = line.Id,
                     PMLine = line,
 

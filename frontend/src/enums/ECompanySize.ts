@@ -1,5 +1,0 @@
-export enum ECompanySize {
-  UP_TO_5_USERS = "UP_TO_5_USERS",
-  UP_TO_10_USERS = "UP_TO_10_USERS",
-  UP_TO_11_PLUS_USERS = "UP_TO_11_PLUS_USERS",
-}

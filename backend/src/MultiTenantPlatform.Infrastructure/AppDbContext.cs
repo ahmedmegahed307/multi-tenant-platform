@@ -38,7 +38,7 @@ namespace MultiTenantPlatform.Infrastructure
         public DbSet<Client> Clients { get; set; }
         public DbSet<Contact> Contacts { get; set; }
         public DbSet<Address> Addresses { get; set; }
-        public DbSet<Company> Companies { get; set; }
+        public DbSet<Tenant> Tenants { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<EngineerLocation> EngineerLocations { get; set; }
         public DbSet<JobAttachment> JobAttachments { get; set; }
@@ -85,7 +85,7 @@ namespace MultiTenantPlatform.Infrastructure
         {
             // apply configurations
             modelBuilder.ApplyConfiguration(new AddressConfiguration());
-            modelBuilder.ApplyConfiguration(new CompanyConfiguration());
+            modelBuilder.ApplyConfiguration(new TenantConfiguration());
             modelBuilder.ApplyConfiguration(new ContactConfiguration());
             modelBuilder.ApplyConfiguration(new JobConfiguration());
             modelBuilder.ApplyConfiguration(new JobStatusConfiguration());
@@ -121,7 +121,6 @@ namespace MultiTenantPlatform.Infrastructure
             // apply seeds
 
             modelBuilder.ApplyConfiguration(new MSFieldTypeSeed());
-            modelBuilder.ApplyConfiguration(new CompanySeed());
             modelBuilder.ApplyConfiguration(new JobActionStatusSeed());
             modelBuilder.ApplyConfiguration(new JobPrioritySeed());
             modelBuilder.ApplyConfiguration(new JobSessionStatusSeed());

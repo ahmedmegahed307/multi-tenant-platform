@@ -4,7 +4,7 @@ namespace MultiTenantPlatform.Domain.Models.Entities
 {
     public class UserClient : EntityBase
     {
-        public int? CompanyId { get; set; }
+        public int? TenantId { get; set; }
         public int? UserId { get; set; }
         public int? UserRoleId { get; set; }
         public int? LoginDate { get; set; }

@@ -150,7 +150,7 @@ namespace MultiTenantPlatform.Application.Services
         {
             var currentUser = _currentUserService.GetCurrentUser();
 
-            if (currentUser.CompanyId == null)
+            if (currentUser.TenantId == null)
                 throw new UnauthorizedAccessException();
 
             var issue = await _unitOfWork.IssueRepository
@@ -161,7 +161,7 @@ namespace MultiTenantPlatform.Application.Services
             if (issue == null ||
                 issue.IsDeleted ||
                 issue.Job == null ||
-                issue.Job.CompanyId != currentUser.CompanyId.Value)
+                issue.Job.TenantId != currentUser.TenantId.Value)
             {
                 throw new Exception("Job issue not found");
             }
@@ -203,7 +203,7 @@ namespace MultiTenantPlatform.Application.Services
 
                 await _jobMSService.RemoveUnusedAssetSheetsAsync(
                     job.Id,
-                    job.CompanyId);
+                    job.TenantId);
             }
 
             return _mapper.Map<JobIssueDto>(issue);
@@ -213,7 +213,7 @@ namespace MultiTenantPlatform.Application.Services
         {
             var currentUser = _currentUserService.GetCurrentUser();
 
-            if (currentUser.CompanyId == null)
+            if (currentUser.TenantId == null)
                 throw new UnauthorizedAccessException();
 
             var issue = _unitOfWork.IssueRepository
@@ -222,7 +222,7 @@ namespace MultiTenantPlatform.Application.Services
 
             if (issue == null ||
                 issue.Job == null ||
-                issue.Job.CompanyId != currentUser.CompanyId.Value)
+                issue.Job.TenantId != currentUser.TenantId.Value)
             {
                 throw new Exception("Job issue not found");
             }
@@ -233,7 +233,7 @@ namespace MultiTenantPlatform.Application.Services
 
             _jobMSService.RemoveUnusedAssetSheetsAsync(
                 issue.JobId,
-                issue.Job.CompanyId)
+                issue.Job.TenantId)
                 .GetAwaiter().GetResult();
         }
 

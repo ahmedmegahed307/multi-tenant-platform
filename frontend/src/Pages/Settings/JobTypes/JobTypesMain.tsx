@@ -42,7 +42,7 @@ const JobTypesMain = () => {
   const handleCreateForm = (data: FormCreateValidation) => {
     createJobTypeQuery.mutateAsync({
       name: data.name,
-      companyId: user?.companyId,
+      tenantId: user?.tenantId,
     });
   };
 

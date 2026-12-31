@@ -79,8 +79,8 @@ namespace MultiTenantPlatform.Application.Mapping
 
             CreateMap<JobClosingDelay, JobClosingDelayDto>().ReverseMap();
 
-            //Company
-            CreateMap<Company, CompanyDto>().ReverseMap();
+            //Tenant
+            CreateMap<Tenant, TenantDto>().ReverseMap();
 
             //Contact
             CreateMap<Contact, ContactDto>().ReverseMap();
@@ -227,7 +227,7 @@ namespace MultiTenantPlatform.Application.Mapping
             CreateMap<ClientContractDto, ClientContract>()
                 .ForMember(dest => dest.Id,
                     opt => opt.Ignore())
-                .ForMember(dest => dest.CompanyId,
+                .ForMember(dest => dest.TenantId,
                     opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt,
                     opt => opt.Ignore())
@@ -262,7 +262,7 @@ namespace MultiTenantPlatform.Application.Mapping
                             .Where(x =>
                                 x.IsActive &&
                                 !x.IsDeleted &&
-                                x.CompanyId == src.CompanyId)
+                                x.TenantId == src.TenantId)
                             .Select(x => x.AssetId)
                             .ToList()))
                 .ForMember(dest => dest.Assets,
@@ -271,7 +271,7 @@ namespace MultiTenantPlatform.Application.Mapping
                             .Where(x =>
                                 x.IsActive &&
                                 !x.IsDeleted &&
-                                x.CompanyId == src.CompanyId &&
+                                x.TenantId == src.TenantId &&
                                 x.Asset != null)
                             .Select(x => x.Asset)
                             .ToList()))
@@ -281,7 +281,7 @@ namespace MultiTenantPlatform.Application.Mapping
             CreateMap<PMLineDto, PMLine>()
                 .ForMember(dest => dest.Id,
                     opt => opt.Ignore())
-                .ForMember(dest => dest.CompanyId,
+                .ForMember(dest => dest.TenantId,
                     opt => opt.Ignore())
                 .ForMember(dest => dest.ClientContractId,
                     opt => opt.Ignore())
@@ -324,7 +324,7 @@ namespace MultiTenantPlatform.Application.Mapping
             CreateMap<PMVisitDto, PMVisit>()
                 .ForMember(dest => dest.Id,
                     opt => opt.Ignore())
-                .ForMember(dest => dest.CompanyId,
+                .ForMember(dest => dest.TenantId,
                     opt => opt.Ignore())
                 .ForMember(dest => dest.PMLineId,
                     opt => opt.Ignore())

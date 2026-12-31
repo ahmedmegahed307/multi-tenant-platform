@@ -4,6 +4,6 @@ namespace MultiTenantPlatform.Domain.Repositories
 {
     public interface IJobTypeRepository : IGenericRepository<JobType>
     {
-        Task<JobType> GetByName(string name, int companyId);
+        Task<JobType> GetByName(string name, int tenantId);
     }
 }

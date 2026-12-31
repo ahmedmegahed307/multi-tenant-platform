@@ -12,9 +12,9 @@ namespace MultiTenantPlatform.Infrastructure.Repositories
         public AssetRepository(AppDbContext context) : base(context)
         {
         }
-        public async Task<IEnumerable<Asset>> GetAllByClientId(int clientId, int companyId)
+        public async Task<IEnumerable<Asset>> GetAllByClientId(int clientId, int tenantId)
         {
-            return await AppDbContext!.Assets.Where(a => a.ClientId == clientId && a.CompanyId == companyId && a.IsActive).Include(a=>a.AssetType).ToListAsync();
+            return await AppDbContext!.Assets.Where(a => a.ClientId == clientId && a.TenantId == tenantId && a.IsActive).Include(a=>a.AssetType).ToListAsync();
         }
         
     }

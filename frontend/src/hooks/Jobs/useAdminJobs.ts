@@ -2,14 +2,18 @@ import { useQuery } from "@tanstack/react-query";
 
 import { IJob } from "../../interfaces/IJob";
 import useAuthStore from "../../store/AuthStore";
-import { getAllAdminJobs, getAllJobs, getAllPagedJobs } from "../../services/jobService";
+import {
+  getAllAdminJobs,
+  getAllJobs,
+  getAllPagedJobs,
+} from "../../services/jobService";
 import IResponseData, { IPagedData } from "../../interfaces/IResponse";
 
 const useAdminJobs = (isActive: boolean) => {
   const { user } = useAuthStore();
 
   return useQuery<IJob[], Error>({
-    queryKey: ["jobsList", { isActive: isActive, companyId: user?.companyId }],
+    queryKey: ["jobsList", { isActive: isActive, tenantId: user?.tenantId }],
     queryFn: getAllJobs,
   });
 };
@@ -19,7 +23,7 @@ export const useAdminPagedJobs = (
   keyword: string,
   statusIds: string,
   page: number,
-  size: number
+  size: number,
 ) => {
   const { user } = useAuthStore();
 
@@ -30,11 +34,11 @@ export const useAdminPagedJobs = (
       //const isKeywordEmpty = keyword === "";
       const response = await getAllPagedJobs(
         isActive,
-        user?.companyId,
+        user?.tenantId,
         keyword,
         statusIds,
         page,
-        size
+        size,
         //!isKeywordEmpty ? 50 : size
       );
       return response.data;
@@ -45,25 +49,25 @@ export const useAdminPagedJobs = (
 export const useAdminAllJobs = (
   isActive: boolean,
   keyword: string,
-  statusIds: string
+  statusIds: string,
 ) => {
   const { user } = useAuthStore();
 
   return useQuery<any, Error>({
     queryKey: [
       "jobsExport",
-      { isActive, companyId: user?.companyId, keyword, statusIds },
+      { isActive, tenantId: user?.tenantId, keyword, statusIds },
     ],
     queryFn: async () => {
       const response = await getAllAdminJobs(
         isActive,
-        user?.companyId,
+        user?.tenantId,
         keyword,
-        statusIds
+        statusIds,
       );
       return response.data;
     },
-    enabled: false, 
+    enabled: false,
   });
 };
 export default useAdminJobs;

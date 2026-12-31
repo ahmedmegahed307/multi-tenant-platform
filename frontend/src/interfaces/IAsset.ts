@@ -11,7 +11,7 @@ export interface IAsset extends IEntityBase {
   assetTypeName?: string;
   assetManufacturerId?: number;
   assetModelId?: number;
-  companyId?: number;
+  tenantId?: number;
   clientId?: number;
 }
 

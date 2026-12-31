@@ -5,8 +5,8 @@ import Api from "./api-fetch";
 const ProductApi = new Api<any>("/Product");
 
 export const getAllProducts = async ({ queryKey }: any) => {
-  const [, { isActive, companyId }] = queryKey;
-  const Products = await ProductApi.getAll(isActive, companyId);
+  const [, { isActive, tenantId }] = queryKey;
+  const Products = await ProductApi.getAll(isActive, tenantId);
   return Products.data;
 };
 
@@ -16,7 +16,7 @@ export const updateProduct = async (ProductId: number, updatedData: any) => {
 };
 
 export const deleteProduct = async (
-  ProductId: number
+  ProductId: number,
 ): Promise<ResponseData> => {
   const responseData = await ProductApi.delete(ProductId);
   return responseData;

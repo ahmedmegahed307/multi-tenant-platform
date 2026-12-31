@@ -44,7 +44,7 @@ const useCreateJob = (isAttachmentAdded?: boolean, isPendingJob?: boolean) => {
         const notification: INotification = {
           message: `${ENotification.JOBCREATE} ${responseData.data.externalId} `,
           createdByUserId: user?.id,
-          companyId: user?.companyId,
+          tenantId: user?.tenantId,
         };
         const issue: IJobIssue = {
           jobId: responseData.data.id,
@@ -54,7 +54,7 @@ const useCreateJob = (isAttachmentAdded?: boolean, isPendingJob?: boolean) => {
           queryKey: ["jobsList"],
         });
         queryClient.invalidateQueries({
-          queryKey: ["scheduler", { companyId: user?.companyId }],
+          queryKey: ["scheduler", { tenantId: user?.tenantId }],
         });
 
         // Redirect to the newly created job's URL
